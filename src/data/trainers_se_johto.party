@@ -465,7 +465,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flash Cannon
 
 === TRAINER_SE_ORO_1_FERALIGATR ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -491,7 +491,7 @@ Level: 52
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_1_MEGANIUM ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -517,7 +517,7 @@ Level: 52
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_1_TYPHLOSION ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -543,7 +543,7 @@ Level: 52
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_2_FERALIGATR ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -573,7 +573,7 @@ Level: 60
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_2_MEGANIUM ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -603,7 +603,7 @@ Level: 60
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_2_TYPHLOSION ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -633,7 +633,7 @@ Level: 60
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_3_FERALIGATR ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -667,7 +667,7 @@ Level: 68
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_3_MEGANIUM ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -701,7 +701,7 @@ Level: 68
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_3_TYPHLOSION ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -1199,7 +1199,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 === TRAINER_SE_ORO_REMATCH_FERALIGATR ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -1266,7 +1266,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Punch
 
 === TRAINER_SE_ORO_REMATCH_MEGANIUM ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -1333,7 +1333,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Synthesis
 
 === TRAINER_SE_ORO_REMATCH_TYPHLOSION ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -2206,3 +2206,603 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sucker Punch
 - Earthquake
 
+
+=== TRAINER_SE_GEETA_SAFARI ===
+Name: Geeta
+Class: Champion
+Pic: SE Geeta
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Mugshot: Purple
+
+Gogoat
+Level: 56
+Ability: Sap Sipper
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Horn Leech
+- Earthquake
+- Bulk Up
+- Milk Drink
+
+Veluza
+Level: 56
+Ability: Sharpness
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aqua Cutter
+- Psycho Cut
+- Night Slash
+- Aqua Jet
+
+Glimmora @ Sitrus Berry
+Level: 58
+Ability: Toxic Debris
+Tera Type: Rock
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Gem
+- Sludge Wave
+- Earth Power
+- Mortal Spin
+
+=== TRAINER_SE_GEETA_ROUTE26 ===
+Name: Geeta
+Class: Champion
+Pic: SE Geeta
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: SE Boss
+Mugshot: Purple
+
+Espathra @ Life Orb
+Level: 66
+Ability: Opportunist
+Timid Nature
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Lumina Crash
+- Dazzling Gleam
+- Calm Mind
+- Roost
+
+Gogoat @ Sitrus Berry
+Level: 66
+Ability: Sap Sipper
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Horn Leech
+- Earthquake
+- Bulk Up
+- Milk Drink
+
+Veluza @ Choice Band
+Level: 66
+Ability: Sharpness
+Adamant Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aqua Cutter
+- Psycho Cut
+- Night Slash
+- Aqua Jet
+
+Avalugg @ Rocky Helmet
+Level: 66
+Ability: Sturdy
+Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Avalanche
+- Body Press
+- Recover
+- Rapid Spin
+
+Kingambit @ Black Glasses
+Level: 67
+Ability: Supreme Overlord
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Glimmora @ Focus Sash
+Level: 68
+Ability: Toxic Debris
+Tera Type: Rock
+Timid Nature
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Gem
+- Sludge Wave
+- Earth Power
+- Mortal Spin
+
+=== TRAINER_SE_ZINNIA_METEOR_FALLS ===
+Name: Zinnia
+Class: Pkmn Trainer 1
+Pic: SE Zinnia
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: SE Boss
+
+Whismur
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Ice Beam
+- Fire Blast
+- Rest
+
+Altaria
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Moonblast
+- Fire Blast
+- Roost
+
+Noivern
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Dragon Pulse
+- Flamethrower
+- Boomburst
+
+Tyrantrum
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Head Smash
+- Earthquake
+- Crunch
+
+Goodra
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Sludge Bomb
+- Thunderbolt
+- Fire Blast
+
+Salamence
+Level: 64
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Double-Edge
+- Earthquake
+- Dragon Dance
+
+=== TRAINER_SE_ZINNIA_SKY_PILLAR ===
+Name: Zinnia
+Class: Pkmn Trainer 1
+Pic: SE Zinnia
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: SE Boss
+Mugshot: Purple
+
+Whismur
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Ice Beam
+- Fire Blast
+- Rest
+
+Altaria
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Moonblast
+- Fire Blast
+- Roost
+
+Noivern
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
+- Draco Meteor
+- Flamethrower
+- Boomburst
+
+Tyrantrum
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Head Smash
+- Earthquake
+- Crunch
+
+Goodra
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Sludge Bomb
+- Thunderbolt
+- Fire Blast
+
+Salamence @ Salamencite
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Dragon Claw
+- Earthquake
+- Dragon Dance
+
+=== TRAINER_SE_DREAMER_ALICE ===
+Name: Alice
+Class: Fairy Tale Girl
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Mawile
+Level: 33
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Fairy Wind
+- Bite
+- Iron Head
+- Sweet Scent
+
+Jigglypuff
+Level: 33
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Sing
+- Disarming Voice
+- Rest
+- Body Slam
+
+Chimecho
+Level: 34
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Extrasensory
+- Heal Bell
+- Yawn
+- Astonish
+
+=== TRAINER_SE_HEX_MANIAC_LUNA ===
+Name: Luna
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Shuppet
+Level: 35
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Shadow Sneak
+- Will-O-Wisp
+- Curse
+- Night Shade
+
+Misdreavus
+Level: 35
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Hex
+- Confuse Ray
+- Psybeam
+- Pain Split
+
+=== TRAINER_SE_DREAMER_STELLA ===
+Name: Stella
+Class: Fairy Tale Girl
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Azumarill
+Level: 35
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Play Rough
+- Aqua Tail
+- Aqua Ring
+- Defense Curl
+
+Gardevoir
+Level: 35
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Draining Kiss
+- Psychic
+- Wish
+- Calm Mind
+
+
+=== TRAINER_SE_DREAMER_LUCY ===
+Name: Lucy
+Class: Fairy Tale Girl
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Swablu
+Level: 22
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sing
+- Peck
+- Round
+- Disarming Voice
+
+Marill
+Level: 22
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Aqua Tail
+- Play Rough
+- Bubble Beam
+- Rollout
+
+Kirlia
+Level: 23
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Dream Eater
+- Hypnosis
+- Confusion
+- Draining Kiss
+
+=== TRAINER_SE_DREAMER_IVY ===
+Name: Ivy
+Class: Fairy Tale Girl
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Hypno
+Level: 52
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hypnosis
+- Dream Eater
+- Psychic
+- Nasty Plot
+
+Togetic
+Level: 53
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fairy Wind
+- Air Cutter
+- Yawn
+- Wish
+
+Azumarill
+Level: 52
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Play Rough
+- Aqua Tail
+- Double-Edge
+- Aqua Ring
+
+Granbull
+Level: 53
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Play Rough
+- Crunch
+- Ice Fang
+- Charm
+
+=== TRAINER_SE_DREAMER_CLARA ===
+Name: Clara
+Class: Fairy Tale Girl
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Noctowl
+Level: 53
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hypnosis
+- Air Slash
+- Extrasensory
+- Roost
+
+Wigglytuff
+Level: 53
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Play Rough
+- Hyper Voice
+- Rest
+- Sleep Talk
+
+Togekiss
+Level: 54
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fairy Wind
+- Air Slash
+- Aura Sphere
+- Yawn
+
+=== TRAINER_SE_DREAMER_BELLE ===
+Name: Belle
+Class: Fairy Tale Girl
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Snorlax
+Level: 55
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Rest
+- Snore
+- Body Slam
+- Yawn
+
+Wigglytuff
+Level: 54
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sing
+- Hyper Voice
+- Play Rough
+- Charm
+
+Mr. Mime
+Level: 54
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Dazzling Gleam
+- Psychic
+- Encore
+- Reflect
+
+=== TRAINER_SE_DREAMER_SELENE ===
+Name: Selene
+Class: Fairy Tale Girl
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Clefable
+Level: 55
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Moonblast
+- Moonlight
+- Sing
+- Cosmic Power
+
+Mr. Mime
+Level: 54
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Dazzling Gleam
+- Encore
+- Reflect
+
+Clefairy
+Level: 55
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Disarming Voice
+- Moonlight
+- Cosmic Power
+- Stored Power
+
+=== TRAINER_SE_DREAMER_MELODY ===
+Name: Melody
+Class: Fairy Tale Girl
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Ribombee
+Level: 57
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Pollen Puff
+- Dazzling Gleam
+- Stun Spore
+- Quiver Dance
+
+Shiinotic
+Level: 57
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Moonblast
+- Giga Drain
+- Spore
+- Strength Sap
+
+Comfey
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Draining Kiss
+- Giga Drain
+- Synthesis
+- Calm Mind
+
+=== TRAINER_SE_DREAMER_NINA ===
+Name: Nina
+Class: Fairy Tale Girl
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Drifblim
+Level: 71
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Shadow Ball
+- Air Cutter
+- Will-O-Wisp
+- Baton Pass
+
+Mr. Mime
+Level: 71
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Dazzling Gleam
+- Light Screen
+- Reflect
+
+Clefable
+Level: 71
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Moonblast
+- Moonlight
+- Calm Mind
+- Flamethrower
+
+Togekiss
+Level: 72
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Air Slash
+- Fairy Wind
+- Aura Sphere
+- Roost
+
+=== TRAINER_SE_DREAMER_AURORA ===
+Name: Aurora
+Class: Fairy Tale Girl
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Mismagius
+Level: 71
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Shadow Ball
+- Mystical Fire
+- Power Gem
+- Calm Mind
+
+Azumarill
+Level: 71
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Play Rough
+- Waterfall
+- Ice Punch
+- Knock Off
+
+Gardevoir
+Level: 72
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Moonblast
+- Hypnosis
+- Dream Eater

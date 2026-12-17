@@ -56,7 +56,7 @@ CeladonCity_Gym_EventScript_Bridget::
 	end
 
 CeladonCity_Gym_EventScript_Tamia::
-	trainerbattle_double TRAINER_BEAUTY_TAMIA, CeladonCity_Gym_Text_TamiaIntro, CeladonCity_Gym_Text_TamiaDefeat, SE_Text_DoubleTrainerNeedTwo
+	trainerbattle_single TRAINER_BEAUTY_TAMIA, CeladonCity_Gym_Text_TamiaIntro, CeladonCity_Gym_Text_TamiaDefeat
 	famechecker FAMECHECKER_ERIKA, 3
 	msgbox CeladonCity_Gym_Text_TamiaPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -84,7 +84,7 @@ CeladonCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 CeladonCity_Gym_Text_ErikaIntro::
-	.string "Hello…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Erika:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello…\n"
 	.string "Lovely weather, isn't it?\l"
 	.string "It's so pleasant…\p"
 	.string "…Oh, dear…\n"
@@ -107,7 +107,7 @@ CeladonCity_Gym_Text_ErikaDefeat::
 	.string "RAINBOWBADGE.$"
 
 CeladonCity_Gym_Text_ErikaPostBattle::
-	.string "You are cataloging Pokémon?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Erika:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You are cataloging Pokémon?\n"
 	.string "I must say I'm impressed.\p"
 	.string "I would never collect Pokémon if\n"
 	.string "they were unattractive.$"
@@ -227,11 +227,11 @@ CeladonCity_Gym_Text_GymStatue::
 	.string "Celadon POKéMON GYM\n"
 	.string "Leader: Erika\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Red, {RIVAL}$"
 
 CeladonCity_Gym_Text_GymStatuePlayerWon::
 	.string "Celadon POKéMON GYM\n"
 	.string "Leader: Erika\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}, {PLAYER}$"
+	.string "Red, {RIVAL}, {PLAYER}$"
 

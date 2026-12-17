@@ -61,7 +61,7 @@ GoldenrodCity_Gym_Text_BeautyVictoriaSeen::
     .string "I like you, but I won't hold back!$"
 
 GoldenrodCity_Gym_Text_WhitneyBefore::
-    .string "Hi! I'm Whitney!\p"
+    .string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Whitney:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hi! I'm Whitney!\p"
     .string "Everyone was into Pokémon, so I got\n"
     .string "into it too!\p"
     .string "Pokémon are super-cute!\p"
@@ -116,7 +116,9 @@ GoldenrodCity_Gym_EventScript_Statue::
 	end
 
 GoldenrodCity_Gym_Text_GymStatue::
-	.string "Goldenrod POKéMON GYM$"
+	.string "Goldenrod POKéMON GYM\p"
+	.string "Whitney's Certified Trainers:\n"
+	.string "Gold$"
 
 GoldenrodCity_Gym_EventScript_Statue2::
 	msgbox GoldenrodCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
@@ -127,4 +129,4 @@ GoldenrodCity_Gym_EventScript_Statue2::
 GoldenrodCity_Gym_Text_GymStatueCertified::
 	.string "Goldenrod City POKéMON GYM\p"
 	.string "Whitney's Certified Trainers:\n"
-	.string "{PLAYER}$"
+	.string "Gold, {PLAYER}$"

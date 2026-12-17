@@ -709,7 +709,7 @@ CinnabarIsland_Gym_EventScript_OpenDoor6::
 	return
 
 CinnabarIsland_Gym_Text_BlaineIntro::
-	.string "Hah!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Blaine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hah!\p"
 	.string "I am Blaine, the red-hot leader\n"
 	.string "of Cinnabar Gym!\p"
 	.string "My fiery Pokémon are all rough\n"
@@ -739,7 +739,7 @@ CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine::
 	.string "from Blaine.$"
 
 CinnabarIsland_Gym_Text_BlainePostBattle::
-	.string "TM38 contains FIRE BLAST.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Blaine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} TM38 contains FIRE BLAST.\n"
 	.string "Teach it to FIRE-type Pokémon.\p"
 	.string "Vulpix or Charmeleon would be\n"
 	.string "ideal for that move.$"
@@ -851,13 +851,13 @@ CinnabarIsland_Gym_Text_GymStatue::
 	.string "Cinnabar POKéMON GYM\n"
 	.string "Leader: Blaine\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Red, {RIVAL}$"
 
 CinnabarIsland_Gym_Text_GymStatuePlayerWon::
 	.string "Cinnabar POKéMON GYM\n"
 	.string "Leader: Blaine\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}, {PLAYER}$"
+	.string "Red, {RIVAL}, {PLAYER}$"
 
 CinnabarIsland_Gym_Text_PokemonQuizRules::
 	.string "Pokémon Quiz!\p"

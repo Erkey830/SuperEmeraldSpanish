@@ -96,7 +96,7 @@ MediumGraceSeenText::
 	.string "Defeat me if you want a hint!$"
 
 MortyIntroText::
-	.string "Good of you to have come.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Morty:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Good of you to have come.\p"
 	.string "Here in Ecruteak, Pokémon have\n"
 	.string "always been revered.\p"
 	.string "It's said that a rainbow-colored\n"
@@ -126,7 +126,9 @@ EcruteakCity_Gym_EventScript_Statue::
 	end
 
 EcruteakCity_Gym_Text_GymStatue::
-	.string "Ecruteak City POKéMON GYM$"
+	.string "Ecruteak City POKéMON GYM\p"
+	.string "Morty's Certified Trainers:\n"
+	.string "Gold$"
 
 EcruteakCity_Gym_EventScript_Statue2::
 	msgbox EcruteakCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
@@ -137,4 +139,4 @@ EcruteakCity_Gym_EventScript_Statue2::
 EcruteakCity_Gym_Text_GymStatueCertified::
 	.string "Ecruteak City POKéMON GYM\p"
 	.string "Morty's Certified Trainers:\n"
-	.string "{PLAYER}$"
+	.string "Gold, {PLAYER}$"

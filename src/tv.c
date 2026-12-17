@@ -3968,8 +3968,9 @@ void DoTVShow(void)
     // Super Emerald: the script keeps calling DoTVShow until VAR_RESULT is TRUE. A show that is
     // inactive, of an unknown kind or stuck in a state that prints nothing used to leave the
     // player pressing A on an empty screen forever, which looked like a freeze.
+    // (1.18.0 asserts here instead; a bad save must not stop the game, so it is skipped.)
     gSpecialVar_Result = FALSE;
-    if (gSpecialVar_0x8004 < TV_SHOWS_COUNT && gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.active)
+    if (gSpecialVar_0x8004 >= TV_SHOWS_COUNT || !gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.active)
     {
         TVShowDone();
         return;

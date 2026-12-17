@@ -13,9 +13,12 @@ LilycoveCity_ContestLobby_EventScript_ReceptionWelcome::
 	return
 
 LilycoveCity_ContestLobby_EventScript_GivePokeblockCase::
+	checkitem ITEM_POKEBLOCK_CASE
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_RecordPokeblockCase
 	msgbox LilycoveCity_ContestLobby_Text_ReceptionDontHavePokeblockCase, MSGBOX_DEFAULT
 	giveitem ITEM_POKEBLOCK_CASE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+SE_EventScript_RecordPokeblockCase::
 	setflag FLAG_RECEIVED_POKEBLOCK_CASE
 	msgbox LilycoveCity_ContestLobby_Text_NowThatWeveClearedThatUp, MSGBOX_DEFAULT
 	return
@@ -79,6 +82,7 @@ LilycoveCity_ContestLobby_EventScript_ExplainContestRanks::
 	end
 
 LilycoveCity_ContestLobby_EventScript_CancelEnterContest::
+	special ClearLinkContestFlags
 	msgbox LilycoveCity_ContestLobby_Text_ParticipateAnotherTime, MSGBOX_DEFAULT
 	release
 	end
@@ -131,6 +135,8 @@ LilycoveCity_ContestLobby_EventScript_EnterMasterRank::
 @ The multichoice selection IDs are equal to the CATEGORY values
 @ So rather than list the cases they just copy VAR_RESULT for a valid selection into VAR_CONTEST_CATEGORY
 LilycoveCity_ContestLobby_EventScript_ChooseContestType::
+	specialvar VAR_RESULT, SE_IsLisiaTourContest
+	goto_if_eq VAR_RESULT, TRUE, SE_LisiaTour_ChooseMon
 	message LilycoveCity_ContestLobby_Text_EnterWhichContest1
 	waitmessage
 	multichoice 0, 0, MULTI_CONTEST_TYPE, FALSE
@@ -140,6 +146,10 @@ LilycoveCity_ContestLobby_EventScript_ChooseContestType::
 	copyvar VAR_CONTEST_CATEGORY, VAR_RESULT
 	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
 	end
+
+SE_LisiaTour_ChooseMon:
+	setvar VAR_CONTEST_CATEGORY, CONTEST_CATEGORY_CUTE
+	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
 
 LilycoveCity_ContestLobby_EventScript_CantEnterLowRank::
 	msgbox LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank, MSGBOX_DEFAULT
@@ -198,6 +208,7 @@ ContestHall_EventScript_DoContest::
 	call ContestHall_EventScript_ShowContestMons
 	call ContestHall_EventScript_DoContestAppeals
 	call ContestHall_EventScript_ContestResults
+	special SE_FinishLisiaTourContest
 	call ContestHall_EventScript_GetWinnerObjEventId
 	call ContestHall_EventScript_CongratulateWinner
 	call ContestHall_EventScript_AudienceLookAround

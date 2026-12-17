@@ -1,4 +1,4 @@
-# Super Emerald: where each legendary/mythical of the National Dex waits (after the Sinnoh League)
+# Super Emerald: fixed National Dex encounters (see SE_ShouldHideLegend for their unlocks).
 PLAN={
 'PokemonMansion_B1F_Frlg':['VICTINI'],
 'Route25_Frlg':['KELDEO'],
@@ -9,7 +9,7 @@ PLAN={
 'Route9_Frlg':['TORNADUS'],
 'PowerPlant_Frlg':['THUNDURUS'],
 'DiglettsCave_B1F_Frlg':['LANDORUS'],
-'CinnabarIsland_Frlg':['RESHIRAM'],
+'VictoryRoadKanto_B2F_hns':['RESHIRAM'],
 'Route10_Frlg':['ZEKROM'],
 'SeafoamIslands_B4F_Frlg':['KYUREM'],
 'MeteorFalls_1F_1R':['JIRACHI'],
@@ -46,9 +46,10 @@ PLAN={
 'FloaromaMeadow_sinnoh':['CALYREX'],
 'Route224_sinnoh':['ENAMORUS'],
 'Route230_sinnoh':['MANAPHY'],
-'OneIsland_KindleRoad_Frlg':['BLACEPHALON', 'MARSHADOW'],
-'OneIsland_TreasureBeach_Frlg':['TAPU_FINI', 'NIHILEGO', 'POIPOLE'],
-'TwoIsland_CapeBrink_Frlg':['TAPU_LELE', 'TAPU_KOKO'],
+'OneIsland_KindleRoad_Frlg':['BLACEPHALON', 'MARSHADOW', 'TAPU_KOKO'], # Tapu Koko moved here from Cape Brink (Sevii expedition)
+'OneIsland_TreasureBeach_Frlg':['TAPU_FINI', 'POIPOLE'],
+'TwoIsland_CapeBrink_Frlg':['NIHILEGO'], # Lusamine's anomaly; Tapu Lele went to the Memorial Pillar
+'FiveIsland_MemorialPillar_Frlg':['TAPU_LELE'],
 'ThreeIsland_BerryForest_Frlg':['TAPU_BULU', 'KARTANA'],
 'SixIsland_PatternBush_Frlg':['BUZZWOLE', 'PHEROMOSA'],
 'FiveIsland_Meadow_Frlg':['ZERAORA', 'MAGEARNA'],

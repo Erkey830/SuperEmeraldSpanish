@@ -238,6 +238,7 @@ EWRAM_DATA bool8 gDisableMapMusicChangeOnMapLoad = MUSIC_DISABLE_OFF;
 static EWRAM_DATA const struct CreditsOverworldCmd *sCreditsOverworld_Script = NULL;
 static EWRAM_DATA s16 sCreditsOverworld_CmdLength = 0;
 static EWRAM_DATA s16 sCreditsOverworld_CmdIndex = 0;
+static EWRAM_DATA bool8 sSpawnRefreshedSavedObjects = FALSE;
 
 static const struct WarpData sDummyWarpData =
 {
@@ -396,6 +397,7 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
+    FlagClear(FLAG_SE_DYNAMAX_BATTLE); // Super Emerald: Dynamax is allowed per battle only
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetEliteFourEnd);
     else
@@ -412,13 +414,25 @@ void DoWhiteOut(void)
     WarpIntoMap();
 }
 
+static void ClearRegionalCruise(void)
+{
+    VarSet(VAR_SE_CRUISE_STATE, 0);
+    VarSet(VAR_SE_CRUISE_DEST, 0);
+}
+
+static void CancelCruise(void)
+{
+    FlagClear(FLAG_SYS_CRUISE_MODE);
+    ClearRegionalCruise();
+}
+
 void Overworld_ResetStateAfterFly(void)
 {
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_ON_CYCLING_ROAD); // Super Emerald: Kanto and Sinnoh cycling roads
     VarSet(VAR_MAP_SCENE_ROUTE16, 0);
-    FlagClear(FLAG_SYS_CRUISE_MODE);
+    CancelCruise();
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     ResetSafariZoneFlag();
@@ -430,7 +444,7 @@ void Overworld_ResetStateAfterTeleport(void)
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_ON_CYCLING_ROAD); // Super Emerald: Kanto and Sinnoh cycling roads
     VarSet(VAR_MAP_SCENE_ROUTE16, 0);
-    FlagClear(FLAG_SYS_CRUISE_MODE);
+    CancelCruise();
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     ResetSafariZoneFlag();
@@ -443,7 +457,7 @@ void Overworld_ResetStateAfterDigEscRope(void)
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_ON_CYCLING_ROAD); // Super Emerald: Kanto and Sinnoh cycling roads
     VarSet(VAR_MAP_SCENE_ROUTE16, 0);
-    FlagClear(FLAG_SYS_CRUISE_MODE);
+    CancelCruise();
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     ResetSafariZoneFlag();
@@ -479,7 +493,7 @@ static void Overworld_ResetStateAfterWhiteOut(void)
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_ON_CYCLING_ROAD); // Super Emerald: Kanto and Sinnoh cycling roads
     VarSet(VAR_MAP_SCENE_ROUTE16, 0);
-    FlagClear(FLAG_SYS_CRUISE_MODE);
+    CancelCruise();
     VarSet(VAR_SAFARI_WARP_STATE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
@@ -547,36 +561,39 @@ void ApplyNewEncryptionKeyToGameStats(u32 newKey)
         ApplyNewEncryptionKeyToWord(&gSaveBlock1Ptr->gameStats[i], newKey);
 }
 
+static const struct ObjectEventTemplate *GetMapObjectSource(const struct ObjectEventTemplate *object)
+{
+    if (object->kind != OBJ_KIND_CLONE)
+        return object;
+    const struct MapHeader *target = Overworld_GetMapHeaderByGroupAndId(object->targetMapGroup, object->targetMapNum);
+    const struct ObjectEventTemplate *source = FindObjectEventTemplateByLocalId(
+        object->targetLocalId, target->events->objectEvents, target->events->objectEventCount);
+    return source != NULL ? source : object;
+}
+
+static void CopyMapObjectTemplate(struct ObjectEventTemplate *saved, const struct ObjectEventTemplate *object)
+{
+    *saved = *GetMapObjectSource(object);
+    if (object->kind == OBJ_KIND_CLONE)
+    {
+        saved->localId = object->localId;
+        saved->x = object->x;
+        saved->y = object->y;
+        saved->targetLocalId = object->targetLocalId;
+        saved->targetMapNum = object->targetMapNum;
+        saved->targetMapGroup = object->targetMapGroup;
+        saved->kind = OBJ_KIND_CLONE;
+    }
+}
+
 void LoadObjEventTemplatesFromHeader(void)
 {
     SyncDuplicateItemFlags(); // Super Emerald: old pickups of removed duplicate item balls
     // Clear map object templates
     CpuFill32(0, gSaveBlock1Ptr->objectEventTemplates, sizeof(gSaveBlock1Ptr->objectEventTemplates));
 
-    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
-    {
-        if (gMapHeader.events->objectEvents[i].kind == OBJ_KIND_CLONE)
-        {
-            // load target object from the connecting map
-            u8 localId = gMapHeader.events->objectEvents[i].targetLocalId;
-            u8 mapNum = gMapHeader.events->objectEvents[i].targetMapNum;
-            u8 mapGroup = gMapHeader.events->objectEvents[i].targetMapGroup;
-            const struct MapHeader *connectionMap = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum);
-
-            gSaveBlock1Ptr->objectEventTemplates[i] = connectionMap->events->objectEvents[localId - 1];
-            gSaveBlock1Ptr->objectEventTemplates[i].localId = gMapHeader.events->objectEvents[i].localId;
-            gSaveBlock1Ptr->objectEventTemplates[i].x = gMapHeader.events->objectEvents[i].x;
-            gSaveBlock1Ptr->objectEventTemplates[i].y = gMapHeader.events->objectEvents[i].y;
-            gSaveBlock1Ptr->objectEventTemplates[i].targetLocalId = localId;
-            gSaveBlock1Ptr->objectEventTemplates[i].targetMapNum = mapNum;
-            gSaveBlock1Ptr->objectEventTemplates[i].targetMapGroup = mapGroup;
-            gSaveBlock1Ptr->objectEventTemplates[i].kind = OBJ_KIND_CLONE;
-        }
-        else
-        {
-            gSaveBlock1Ptr->objectEventTemplates[i] = gMapHeader.events->objectEvents[i];
-        }
-    }
+    for (u32 i = 0; i < gMapHeader.events->objectEventCount && i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+        CopyMapObjectTemplate(&gSaveBlock1Ptr->objectEventTemplates[i], &gMapHeader.events->objectEvents[i]);
 }
 
 void LoadSaveblockObjEventScripts(void)
@@ -585,8 +602,8 @@ void LoadSaveblockObjEventScripts(void)
     struct ObjectEventTemplate *savObjTemplates = gSaveBlock1Ptr->objectEventTemplates;
     s32 i;
 
-    for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
-        savObjTemplates[i].script = mapHeaderObjTemplates[i].script;
+    for (i = 0; i < gMapHeader.events->objectEventCount && i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+        savObjTemplates[i].script = GetMapObjectSource(&mapHeaderObjTemplates[i])->script;
 }
 
 static struct ObjectEventTemplate *GetObjectEventTemplate(u8 localId)
@@ -2304,36 +2321,32 @@ static void ShiftSavedWarp(struct WarpData *warp, u16 savedVersion)
     }
 }
 
-// Version 5: VERMILION CITY lost its second sailor (local id 9; the SEAGALLOP sailor took over his
-// trips), so the objects after him moved down one id. A save made there is renumbered to match.
-#define OLD_VERMILION_SAILOR_ID 9
-static void RemoveOldVermilionSailor(void)
+// Removing a map object shifts every subsequent local ID.
+static void RemoveSavedMapObject(u8 localId)
 {
     u32 i, j;
+    const struct WarpData *location = &gSaveBlock1Ptr->location;
     struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
 
-    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_VERMILION_CITY)
-     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_VERMILION_CITY))
-        return;
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         struct ObjectEvent *obj = &gObjectEvents[i];
         if (!obj->active || obj->isPlayer
-         || obj->mapGroup != MAP_GROUP(MAP_VERMILION_CITY) || obj->mapNum != MAP_NUM(MAP_VERMILION_CITY))
+         || obj->mapGroup != location->mapGroup || obj->mapNum != location->mapNum)
             continue;
-        if (obj->localId == OLD_VERMILION_SAILOR_ID)
+        if (obj->localId == localId)
             obj->active = FALSE;
-        else if (obj->localId > OLD_VERMILION_SAILOR_ID && obj->localId <= OBJECT_EVENT_TEMPLATES_COUNT)
+        else if (obj->localId > localId && obj->localId <= OBJECT_EVENT_TEMPLATES_COUNT)
             obj->localId--;
     }
     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
     {
-        if (templates[i].localId != OLD_VERMILION_SAILOR_ID)
+        if (templates[i].localId != localId)
             continue;
         for (j = i; j + 1 < OBJECT_EVENT_TEMPLATES_COUNT; j++)
         {
             templates[j] = templates[j + 1];
-            if (templates[j].localId > OLD_VERMILION_SAILOR_ID)
+            if (templates[j].localId > localId)
                 templates[j].localId--;
         }
         memset(&templates[OBJECT_EVENT_TEMPLATES_COUNT - 1], 0, sizeof(templates[0]));
@@ -2349,8 +2362,11 @@ static void FixSavedPositionsForMapVersion(void)
 
     if (savedVersion >= SE_MAPVIEW_VERSION)
         return;
-    if (savedVersion < 5)
-        RemoveOldVermilionSailor();
+    // Version 5 removed Vermilion's second sailor, previously local ID 9.
+    if (savedVersion < 5
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_VERMILION_CITY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_VERMILION_CITY))
+        RemoveSavedMapObject(9);
     ShiftSavedWarp(&gSaveBlock1Ptr->continueGameWarp, savedVersion);
     ShiftSavedWarp(&gSaveBlock1Ptr->dynamicWarp, savedVersion);
     ShiftSavedWarp(&gSaveBlock1Ptr->lastHealLocation, savedVersion);
@@ -2385,8 +2401,85 @@ static void FixSavedPositionsForMapVersion(void)
         gSaveBlock1Ptr->objectEventTemplates[i].y += shift->dy;
 }
 
+// Older saves can have removed objects active, or have a different object at the
+// same local ID. Keep the saved positions of the other objects (e.g. boulders).
+bool32 SE_RefreshSavedMapObjects(void)
+{
+    const struct WarpData *location = &gSaveBlock1Ptr->location;
+    const struct MapEvents *events = gMapHeader.events;
+    struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+    u16 map = ((u8)location->mapGroup << 8) | (u8)location->mapNum;
+    bool32 changed = FALSE;
+
+    if (map == MAP_CINNABAR_ISLAND)
+    {
+        for (u32 i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+        {
+            if (templates[i].flagId == FLAG_SE_LEG_RESHIRAM)
+            {
+                RemoveSavedMapObject(templates[i].localId);
+                return TRUE;
+            }
+        }
+        return FALSE;
+    }
+
+    if (map == MAP_VICTORY_ROAD_KANTO_B2F_HNS)
+    {
+        u32 slot = LOCALID_SE_LEG_RESHIRAM - 1;
+        if (templates[slot].localId == LOCALID_SE_LEG_RESHIRAM)
+            return FALSE;
+        CopyMapObjectTemplate(&templates[slot], &events->objectEvents[slot]);
+        return TRUE;
+    }
+
+    if (VarGet(VAR_SE_MAPVIEW_VERSION) >= 6)
+        return FALSE;
+
+    switch (map)
+    {
+    case MAP_MT_EMBER_EXTERIOR:
+    case MAP_MT_EMBER_SUMMIT:
+    case MAP_SIX_ISLAND_RUIN_VALLEY:
+    case MAP_TWO_ISLAND_CAPE_BRINK:
+    case MAP_FIVE_ISLAND:
+    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM4:
+    case MAP_THREE_ISLAND_BOND_BRIDGE:
+    case MAP_CELADON_CITY_RESTAURANT:
+    case MAP_VEILSTONE_CITY_DEPARTMENT_STORE_1F_SINNOH:
+    case MAP_HEARTHOME_CITY_SINNOH:
+    case MAP_BATTLE_PARK:
+        break;
+    default:
+        return FALSE;
+    }
+
+    for (u32 i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+    {
+        const struct ObjectEventTemplate *rom = i < events->objectEventCount ? &events->objectEvents[i] : NULL;
+        struct ObjectEventTemplate *saved = &templates[i];
+        u8 objectEventId;
+
+        if (rom == NULL && !saved->localId)
+            continue;
+        if (rom != NULL && saved->localId == rom->localId && saved->kind == rom->kind
+         && (rom->kind == OBJ_KIND_CLONE || (saved->graphicsId == rom->graphicsId && saved->flagId == rom->flagId)))
+            continue;
+        if (saved->localId && !TryGetObjectEventIdByLocalIdAndMap(saved->localId, location->mapNum, location->mapGroup, &objectEventId))
+            gObjectEvents[objectEventId].active = FALSE;
+        if (rom != NULL)
+            CopyMapObjectTemplate(saved, rom);
+        else
+            memset(saved, 0, sizeof(*saved));
+        changed = TRUE;
+    }
+    return changed;
+}
+
 void CB2_ContinueSavedGame(void)
 {
+    SE_MoveTMHMPocket(); // Super Emerald: the TM/HM pocket moved to SaveBlock3
+    SE_MoveItemPockets(); // Super Emerald: bigger Items and Key Items pockets
     FixSavedPositionsForMapVersion();
     u8 trainerHillMapId;
 
@@ -2395,7 +2488,35 @@ void CB2_ContinueSavedGame(void)
     if (gSaveFileStatus == SAVE_STATUS_ERROR)
         ResetWinStreaks();
 
+    if (GetBugContestFlag())
+    {
+        // A saved contest contains the original party, so end the temporary session on Continue.
+        bool32 sideGate = VarGet(VAR_TEMP_1) == 1 || VarGet(VAR_BUG_CONTEST_STATE) == 5;
+        ExitBugContestMode();
+        RemoveSportBalls();
+        VarSet(VAR_BUG_CONTEST_STATE, 0);
+        SetWarpDestination(MAP_GROUP(MAP_GATE_NATIONAL_PARK_HNS), MAP_NUM(MAP_GATE_NATIONAL_PARK_HNS),
+                           WARP_ID_NONE, sideGate ? 35 : 7, sideGate ? 7 : 2);
+        WarpIntoMap();
+        ClearContinueGameWarpStatus();
+        ResetInitialPlayerAvatarState();
+        PlayTimeCounter_Start();
+        ScriptContext_Init();
+        UnlockPlayerFieldControls();
+        InitMatchCallCounters();
+        SetMainCallback2(CB2_LoadMap);
+        return;
+    }
+
     LoadSaveblockMapHeader();
+    // Older saves could keep a regional sailing state after leaving the ship.
+    u16 savedMap = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    if (VarGet(VAR_SE_CRUISE_STATE) != 0
+     && gMapHeader.regionMapSectionId != MAPSEC_SS_AQUA
+     && (VarGet(VAR_SS_TIDAL_STATE) != 0
+      || (savedMap != MAP_SS_TIDAL_CORRIDOR && savedMap != MAP_SS_TIDAL_ROOMS && savedMap != MAP_SS_TIDAL_LOWER_DECK)))
+        ClearRegionalCruise();
+    sSpawnRefreshedSavedObjects = FALSE;
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
@@ -2404,7 +2525,9 @@ void CB2_ContinueSavedGame(void)
         LoadTrainerHillFloorObjectEventScripts();
     else
     {
+        sSpawnRefreshedSavedObjects = SE_RefreshSavedMapObjects();
         LoadSaveblockObjEventScripts();
+        SE_RemoveHiddenSavedLegends();
         RefreshSavedItemBalls(); // Super Emerald: saves from versions with duplicate item balls
         if (FlagGet(FLAG_SFR_DEXNAV_GET)) // Super Emerald: saves from versions without the DexNav detector
             FlagSet(FLAG_SFR_DEXNAV_DETECTOR);
@@ -2427,6 +2550,7 @@ void CB2_ContinueSavedGame(void)
     InitMatchCallCounters();
     if (UseContinueGameWarp() == TRUE)
     {
+        sSpawnRefreshedSavedObjects = FALSE;
         ClearContinueGameWarpStatus();
         SetWarpDestinationToContinueGameWarp();
         WarpIntoMap();
@@ -2912,6 +3036,11 @@ static void InitObjectEventsLocal(void)
 static void InitObjectEventsReturnToField(void)
 {
     SpawnObjectEventsOnReturnToField(0, 0);
+    if (sSpawnRefreshedSavedObjects)
+    {
+        sSpawnRefreshedSavedObjects = FALSE;
+        TrySpawnObjectEvents(0, 0);
+    }
     RotatingGate_InitPuzzleAndGraphics();
     RunOnReturnToFieldMapScript();
 }

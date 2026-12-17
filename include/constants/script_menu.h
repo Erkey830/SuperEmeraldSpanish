@@ -169,6 +169,8 @@ enum
     MULTI_HOF_VICTORIES_QUIT,
     MULTI_EGGS_VICTORIES_QUIT,
     MULTI_HOF_EGGS_VICTORIES_QUIT,
+    MULTI_GAME_CORNER_TMPRIZES_JOHTO,  // Super Emerald: Goldenrod's own TM prizes
+    MULTI_GAME_CORNER_TMPRIZES_SINNOH, // Super Emerald: Veilstone's own TM prizes
 };
 
 #define MULTI_NONE 255
@@ -242,7 +244,17 @@ enum
     //add new callback choices after this comment!
     
     DYN_MULTICHOICE_CB_NONE,
+    DYN_MULTICHOICE_CB_SE_QUICK_MENU,
 };
 
+enum
+{
+    SE_QUICK_MENU_PC,
+    SE_QUICK_MENU_RUN,
+    SE_QUICK_MENU_REPEL,
+    SE_QUICK_MENU_EXIT,
+    SE_QUICK_MENU_FLY,
+    SE_QUICK_MENU_COUNT,
+};
 
 #endif //GUARD_SCRIPT_MENU_CONSTANTS_H

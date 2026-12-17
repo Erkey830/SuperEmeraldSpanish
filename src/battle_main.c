@@ -18,7 +18,9 @@
 #include "battle_info.h"
 #include "battle_tower.h"
 #include "battle_z_move.h"
+#include "se_battle_presentation.h"
 #include "battle_gimmick.h"
+#include "se_pwt.h"
 #include "berry.h"
 #include "bg.h"
 #include "data.h"
@@ -437,6 +439,10 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_VETERAN] = { _("Veteran"), 20 },
     [TRAINER_CLASS_WORKER] = { _("Trainer"), 10 },
     [TRAINER_CLASS_TOWER_TYCOON] = { _("Tower Tycoon"), 5, BALL_ULTRA },
+    [TRAINER_CLASS_CAPTAIN] = { _("Captain"), 15 },
+    [TRAINER_CLASS_KAHUNA] = { _("Kahuna"), 20, BALL_ULTRA },
+    [TRAINER_CLASS_AETHER_PRESIDENT] = { _("President"), 25, BALL_LUXURY },
+    [TRAINER_CLASS_FAIRY_TALE_GIRL] = { _("Fairy Tale Girl"), 4, BALL_DREAM }, // Super Emerald
     // Super Emerald: Sinnoh end
     // Super Emerald: HnS begin
     [TRAINER_CLASS_SAGE] = { _("Sage"), 8 },
@@ -554,6 +560,13 @@ static void CB2_InitBattleInternal(void)
 
     gBattle_WIN0H = DISPLAY_WIDTH;
 
+    if (!DEBUG_OVERWORLD_MENU || (DEBUG_OVERWORLD_MENU && !gIsDebugBattle))
+        gBattleEnvironment = BattleSetup_GetEnvironmentId();
+    if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
+        gBattleEnvironment = BATTLE_ENVIRONMENT_BUILDING;
+    if (TestRunner_Battle_GetForcedEnvironment())
+        gBattleEnvironment = TestRunner_Battle_GetForcedEnvironment() - 1;
+
     if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && gPartnerTrainerId < TRAINER_PARTNER(PARTNER_NONE))
     {
         gBattle_WIN0V = DISPLAY_HEIGHT - 1;
@@ -566,7 +579,8 @@ static void CB2_InitBattleInternal(void)
         ScanlineEffect_Clear();
         if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
         {
-            for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
+            u32 splitY = GetBattleIntroSplitY();
+            for (i = 0; i < splitY; i++)
             {
                 gScanlineEffectRegBuffers[0][i] = 0xF0;
                 gScanlineEffectRegBuffers[1][i] = 0xF0;
@@ -591,13 +605,6 @@ static void CB2_InitBattleInternal(void)
     gBattle_BG2_Y = 0;
     gBattle_BG3_X = 0;
     gBattle_BG3_Y = 0;
-
-    if (!DEBUG_OVERWORLD_MENU || (DEBUG_OVERWORLD_MENU && !gIsDebugBattle))
-        gBattleEnvironment = BattleSetup_GetEnvironmentId();
-    if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
-        gBattleEnvironment = BATTLE_ENVIRONMENT_BUILDING;
-    if (TestRunner_Battle_GetForcedEnvironment())
-        gBattleEnvironment = TestRunner_Battle_GetForcedEnvironment() - 1;
 
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
@@ -1845,6 +1852,7 @@ void VBlankCB_Battle(void)
     SetGpuReg(REG_OFFSET_WIN1V, gBattle_WIN1V);
     LoadOam();
     ProcessSpriteCopyRequests();
+    SE_CommitBattleButtonPalettes();
     TransferPlttBuffer();
     ScanlineEffect_InitHBlankDmaTransfer();
 }
@@ -3555,6 +3563,12 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_SWITCH_IN_EVENTS:
+        // In the Safari Zone the trainer faces the wild Pokémon directly.
+        if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
+        {
+            gBattleStruct->eventState.beforeFirstTurn = FIRST_TURN_EVENTS_END;
+            break;
+        }
         gBattleStruct->eventState.switchIn = 0;
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
             gBattleStruct->battlerState[battler].switchIn = TRUE;
@@ -4846,6 +4860,14 @@ static bool32 TryTrainerSlideGimmick(enum BattlerId battler)
 
 static bool32 TryActivateGimmick(enum BattlerId battler)
 {
+    // Super Emerald: PWT Tactical format, the partner already used the trainer's one gimmick this turn
+    if ((gBattleStruct->gimmick.toActivate & (1u << battler))
+     && SE_PwtTacticalGimmickSpent(battler, gBattleStruct->gimmick.usableGimmick[battler]))
+    {
+        gBattleStruct->gimmick.toActivate &= ~(1u << battler);
+        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_NONE;
+        return FALSE;
+    }
     if ((gBattleStruct->gimmick.toActivate & (1u << battler)) && !(gProtectStructs[battler].noValidMoves))
     {
         if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_Z_MOVE && TryTrainerSlideGimmick(battler))
@@ -5479,15 +5501,20 @@ static void ReturnFromBattleToOverworld(void)
         UpdateRoamerHPStatus(&gParties[B_TRAINER_OPPONENT_A][0]);
         ZeroEnemyPartyMons();
 
+        if (gEncounteredRoamerIndex >= LEGACY_ROAMER_COUNT)
+            SE_ResolveSinnohRoamerBattle(gEncounteredRoamerIndex, gBattleOutcome);
+        else
+        {
 #ifndef BUGFIX
-        // Bug: When Roar is used by a roamer, gBattleOutcome is B_OUTCOME_PLAYER_TELEPORTED (5),
-        // which deactivates the roamer.
-        if ((gBattleOutcome & B_OUTCOME_WON) || gBattleOutcome == B_OUTCOME_CAUGHT)
+            // Bug: When Roar is used by a roamer, gBattleOutcome is B_OUTCOME_PLAYER_TELEPORTED (5),
+            // which deactivates the roamer.
+            if ((gBattleOutcome & B_OUTCOME_WON) || gBattleOutcome == B_OUTCOME_CAUGHT)
 #else
-        if ((gBattleOutcome == B_OUTCOME_WON) || gBattleOutcome == B_OUTCOME_CAUGHT ||
-            gBattleOutcome == B_OUTCOME_DREW)
+            if ((gBattleOutcome == B_OUTCOME_WON) || gBattleOutcome == B_OUTCOME_CAUGHT ||
+                gBattleOutcome == B_OUTCOME_DREW)
 #endif
-            SetRoamerInactive(gEncounteredRoamerIndex);
+                SetRoamerInactive(gEncounteredRoamerIndex);
+        }
     }
 
     m4aSongNumStop(SE_LOW_HEALTH);

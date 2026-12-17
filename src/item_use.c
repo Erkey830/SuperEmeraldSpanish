@@ -85,8 +85,8 @@ static void ItemUseOnFieldCB_Honey(u8 taskId);
 static bool32 IsValidLocationForVsSeeker(void);
 
 static const u8 sText_CantDismountBike[] = _("You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_ItemFinderNearby[] = _("Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}");
-static const u8 sText_ItemFinderOnTop[] = _("Oh!\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_ItemFinderNearby[] = _("Huh?\nThe Dowsing Machine responded!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_ItemFinderOnTop[] = _("Oh!\nThe Dowsing Machine is shaking wildly!{PAUSE_UNTIL_PRESS}");
 static const u8 sText_ItemFinderNothing[] = _("… … … …Nope!\nThere's no response.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_CoinCase[] = _("Your COINS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}");
 static const u8 sText_PowderQty[] = _("POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}");
@@ -282,7 +282,8 @@ void ItemUseOutOfBattle_Bike(u8 taskId)
     u8 behavior;
     PlayerGetDestCoords(&coordsX, &coordsY);
     behavior = MapGridGetMetatileBehaviorAt(coordsX, coordsY);
-    if (((FlagGet(FLAG_SYS_CYCLING_ROAD) == TRUE || FlagGet(FLAG_SYS_ON_CYCLING_ROAD) == TRUE) && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE)) || MetatileBehavior_IsVerticalRail(behavior) == TRUE || MetatileBehavior_IsHorizontalRail(behavior) == TRUE || MetatileBehavior_IsIsolatedVerticalRail(behavior) == TRUE || MetatileBehavior_IsIsolatedHorizontalRail(behavior) == TRUE)
+    if (((FlagGet(FLAG_SYS_CYCLING_ROAD) == TRUE || FlagGet(FLAG_SYS_ON_CYCLING_ROAD) == TRUE) && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE)) || ((MetatileBehavior_IsVerticalRail(behavior) == TRUE || MetatileBehavior_IsHorizontalRail(behavior) == TRUE || MetatileBehavior_IsIsolatedVerticalRail(behavior) == TRUE || MetatileBehavior_IsIsolatedHorizontalRail(behavior) == TRUE)
+     && !SE_IsPlayerUnderCyclingBridge())) // Super Emerald: under a cycling bridge the bike can be put away
     {
         DisplayCannotDismountBikeMessage(taskId, tUsingRegisteredKeyItem);
     }
@@ -445,10 +446,10 @@ bool8 ItemfinderCheckForHiddenItems(const struct MapEvents *events, u8 taskId)
 {
     s16 playerX, playerY, i, distanceX, distanceY;
     PlayerGetDestCoords(&playerX, &playerY);
-    if (I_ORAS_DOWSING_FLAG != 0)
-        gSprites[gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId].tItemFound = FALSE;
-    else
-        gTasks[taskId].tItemFound = FALSE;
+    s16 *data = I_ORAS_DOWSING_FLAG != 0
+        ? gSprites[gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId].data
+        : gTasks[taskId].data;
+    tItemFound = FALSE;
 
     for (i = 0; i < events->bgEventCount; i++)
     {
@@ -466,10 +467,7 @@ bool8 ItemfinderCheckForHiddenItems(const struct MapEvents *events, u8 taskId)
     }
 
     CheckForHiddenItemsInMapConnection(taskId);
-    if (gTasks[taskId].tItemFound == TRUE || gSprites[gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId].tItemFound)
-        return TRUE;
-    else
-        return FALSE;
+    return tItemFound == TRUE;
 }
 
 static bool8 IsHiddenItemPresentAtCoords(const struct MapEvents *events, s16 x, s16 y)

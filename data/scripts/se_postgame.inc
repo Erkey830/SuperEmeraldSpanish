@@ -367,7 +367,7 @@ SFR_Text_OakSinnohStarterIntroFour:
 	.string "EVERSTONE.$"
 
 SFR_Text_OakWhichSinnohStarter:
-	.string "Which one will you choose?$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Which one will you choose?$"
 
 SFR_Text_OakSoYouWant:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} So, you want {STR_VAR_1}?$"
@@ -523,36 +523,49 @@ SFR_EventScript_RegigigasRan::
 @ ---------------------------------------------------------------------------
 @ Event tickets after becoming Champion
 SE_EventScript_RivalEonTicket::
-	goto_if_set FLAG_SFR_RECEIVED_EON_TICKET, Common_EventScript_NopReturn
+	checkitem ITEM_EON_TICKET
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_RivalUnlockEonTicket
 	msgbox SE_Text_RivalEonTicket, MSGBOX_DEFAULT
 	giveitem ITEM_EON_TICKET
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
+SE_EventScript_RivalUnlockEonTicket:
 	setflag FLAG_SFR_RECEIVED_EON_TICKET
 	setflag FLAG_ENABLE_SHIP_SOUTHERN_ISLAND
-	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
 	return
 
 SE_EventScript_BrineyOldSeaMap::
-	goto_if_set FLAG_SFR_RECEIVED_OLD_SEA_MAP, Common_EventScript_NopReturn
+	checkitem ITEM_OLD_SEA_MAP
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_BrineyUnlockFarawayIsland
 	msgbox SE_Text_BrineyOldSeaMap, MSGBOX_DEFAULT
 	giveitem ITEM_OLD_SEA_MAP
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
+
+SE_EventScript_BrineyUnlockFarawayIsland:
 	setflag FLAG_SFR_RECEIVED_OLD_SEA_MAP
 	setflag FLAG_ENABLE_SHIP_FARAWAY_ISLAND
-	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
 	return
 
 SE_EventScript_CozmoAuroraTicket::
-	goto_if_set FLAG_SFR_RECEIVED_AURORA_TICKET, SE_EventScript_CozmoAfterTicket
-	goto_if_set FLAG_RECEIVED_AURORA_TICKET, SE_EventScript_CozmoAfterTicket
+	checkitem ITEM_AURORA_TICKET
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_CozmoUnlockBirthIsland
 	msgbox SE_Text_CozmoAuroraTicket, MSGBOX_DEFAULT
 	giveitem ITEM_AURORA_TICKET
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
-	setflag FLAG_SFR_RECEIVED_AURORA_TICKET
-	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
 	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
+	call SE_EventScript_CozmoRecordAuroraTicket
 	release
 	end
+
+SE_EventScript_CozmoUnlockBirthIsland:
+	call SE_EventScript_CozmoRecordAuroraTicket
+	goto SE_EventScript_CozmoAfterTicket
+
+SE_EventScript_CozmoRecordAuroraTicket:
+	setflag FLAG_SFR_RECEIVED_AURORA_TICKET
+	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
+	return
 
 @ Talking to COZMO again once the player has the AURORA TICKET (also from older saves)
 SE_EventScript_CozmoAfterTicket::
@@ -585,13 +598,15 @@ SE_Text_CozmoBirthIslandMet:
 	.string "something new to look for.$"
 
 SE_EventScript_WallyMysticTicket::
-	goto_if_set FLAG_SFR_RECEIVED_MYSTIC_TICKET, Common_EventScript_NopReturn
+	checkitem ITEM_MYSTIC_TICKET
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_WallyUnlockMysticTicket
 	msgbox SE_Text_WallyMysticTicket, MSGBOX_DEFAULT
 	giveitem ITEM_MYSTIC_TICKET
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
+SE_EventScript_WallyUnlockMysticTicket:
 	setflag FLAG_SFR_RECEIVED_MYSTIC_TICKET
 	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
-	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
 	return
 
 SE_Text_RivalEonTicket:
@@ -989,7 +1004,7 @@ SE_Text_VermilionOakWelcome:
 	.string "one holds an EVERSTONE.$"
 
 SE_Text_OakWhichKantoStarter:
-	.string "Which one will you choose?$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Which one will you choose?$"
 
 SE_Text_ReceivedKantoStarter:
 	.string "{PLAYER} received the {STR_VAR_1}\n"
@@ -1060,7 +1075,7 @@ SE_Text_SeaCottageBillAfterPass:
 @ ---------------------------------------------------------------------------
 @ Saffron City Dojo: four Gym Leaders of Kanto and Johto come to train each day
 @ (after the Kanto League rematch). Each one can be battled once a day, with the rematch team.
-SE_SaffronDojo_OnTransition::
+SE_SaffronDojo_OnLoad::
 	special SE_DojoSelectLeaders
 	end
 
@@ -1089,6 +1104,7 @@ SE_EventScript_DojoSlot3::
 	goto SE_EventScript_DojoLeader
 
 SE_EventScript_DojoLeader::
+	goto_if_ne VAR_TEMP_8, VAR_DAYS, SE_EventScript_DojoChangeover
 	switch VAR_0x8008
 	case 0, SE_EventScript_DojoBrock
 	case 1, SE_EventScript_DojoMisty
@@ -1108,6 +1124,16 @@ SE_EventScript_DojoLeader::
 	case 15, SE_EventScript_DojoClair
 	release
 	end
+
+SE_EventScript_DojoChangeover::
+	msgbox SE_Text_DojoChangeover, MSGBOX_DEFAULT
+	release
+	end
+
+SE_Text_DojoChangeover::
+	.string "My training for the day is done.\n"
+	.string "Step outside and come back to meet\l"
+	.string "today's group.$"
 
 SE_EventScript_DojoBrock::
 	goto_if_set FLAG_DAILY_SE_DOJO_BROCK, SE_EventScript_DojoDoneToday
@@ -1370,7 +1396,7 @@ SE_EventScript_LucasRematchNo::
 	end
 
 SE_Text_OroRematch:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Oro:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey, {PLAYER}! I knew you'd\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey, {PLAYER}! I knew you'd\n"
 	.string "show up here sooner or later.\p"
 	.string "I've been training on Mt. Silver.\n"
 	.string "My team's never been stronger!\p"
@@ -1380,11 +1406,11 @@ SE_Text_OroRematchDefeat:
 	.string "Argh! You're still ahead of me!$"
 
 SE_Text_OroRematchDone:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Oro:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That was awesome! I'll be here\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That was awesome! I'll be here\n"
 	.string "again tomorrow. Don't keep me waiting!$"
 
 SE_Text_OroRematchNo:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Oro:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Huh? Not today? Fine, I'll be\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Huh? Not today? Fine, I'll be\n"
 	.string "right here!$"
 
 SE_Text_LucasRematch:

@@ -37,6 +37,7 @@ SE_EventScript_WonderPokefan_Jubilife::
 	end
 
 SE_EventScript_WonderPokefan::
+	setflag FLAG_SE_JOURNAL_WONDER_TRADE
 	specialvar VAR_RESULT, SE_WonderTradeState
 	goto_if_eq VAR_RESULT, SE_WT_STATE_LOCKED, SE_EventScript_WonderLocked
 	goto_if_eq VAR_RESULT, SE_WT_STATE_WAIT_DAY, SE_EventScript_WonderWaitDay
@@ -51,7 +52,6 @@ SE_EventScript_WonderPokefan::
 	goto_if_eq VAR_RESULT, NO, SE_EventScript_WonderBye
 	msgbox SE_Text_WonderChooseMon, MSGBOX_DEFAULT
 	special ChoosePartyMon
-	waitstate
 	goto_if_ge VAR_0x8004, PARTY_SIZE, SE_EventScript_WonderBye
 	specialvar VAR_RESULT, SE_WonderTradeCheckMon
 	goto_if_eq VAR_RESULT, SE_WT_MON_EGG, SE_EventScript_WonderNoEgg
@@ -64,7 +64,6 @@ SE_EventScript_WonderPokefan::
 	setvar VAR_0x8005, 0
 	msgbox SE_Text_WonderSending, MSGBOX_DEFAULT
 	special DoInGameTradeScene
-	waitstate
 	special SE_WonderTradeDone
 	lock
 	faceplayer
@@ -150,7 +149,7 @@ SE_EventScript_WonderBye::
 
 SE_Text_WonderIntro:
 	.string "I'm a WONDER POKéFAN! I do\n"
-	.string "WONDER TRADES: you send a POKéMON\l"
+	.string "WONDER TRADES: You send a POKéMON\l"
 	.string "and get a surprise one back.\p"
 	.string "I trade once a day, so choose well!$"
 
@@ -189,7 +188,7 @@ SE_Text_WonderWaitDay:
 
 SE_Text_WonderNowBattles:
 	.string "Okay! From now on I'll count\n"
-	.string "battles: ten after each trade.$"
+	.string "battles: Ten after each trade.$"
 
 SE_Text_WonderWaitBattles:
 	.string "We traded not long ago. Come\n"
@@ -234,7 +233,7 @@ SE_Text_WonderHint_Johto:
 
 SE_Text_WonderHint_Kanto:
 	.string "KANTO trainers send classics:\n"
-	.string "the POKéMON of the old routes.$"
+	.string "The POKéMON of the old routes.$"
 
 SE_Text_WonderHint_Sevii:
 	.string "Out here, people send POKéMON\n"

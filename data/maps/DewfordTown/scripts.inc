@@ -73,6 +73,8 @@ DewfordTown_EventScript_OldRodFisherman::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_OLD_ROD, DewfordTown_EventScript_HowsFishing
+	checkitem ITEM_OLD_ROD
+	goto_if_eq VAR_RESULT, TRUE, DewfordTown_EventScript_HowsFishing
 	msgbox DewfordTown_Text_GettingItchToFish, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, DewfordTown_EventScript_GiveOldRod
 	goto_if_eq VAR_RESULT, NO, DewfordTown_EventScript_NotGettingItchToFish
@@ -628,9 +630,12 @@ DewfordTown_EventScript_PhraseNotTrendyEnough::
 	end
 
 DewfordTown_Text_TinyIslandCommunity:
-	.string "Dewford is a tiny island community.\n"
-	.string "If something gets trendy here,\l"
-	.string "everyone picks up on it right away.$"
+	.string "Dewford is a tiny island community.\p"
+	.string "My grandpa says that long ago, ships\n"
+	.string "from a faraway place called Alola\l"
+	.string "stopped at islands like ours.\p"
+	.string "They sailed on to the Sevii Islands,\n"
+	.string "near Kanto. Some never came back!$"
 
 DewfordTown_Text_TownSign:
 	.string "Dewford Town\n"

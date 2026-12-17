@@ -108,7 +108,7 @@ EternaCity_Gym_EventScript_Gardenia::
 	end
 
 EternaCity_Gym_Text_GardeniaPost::
-	.string "Yup! If there's one thing I can tell\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gardenia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Yup! If there's one thing I can tell\n"
 	.string "about you, it's this!\p"
 	.string "You and your Pokémon are gonna get\n"
 	.string "even tougher, and I mean seriously!$"
@@ -160,7 +160,7 @@ EternaCity_Gym_Text_GardeniaDefeat::
 	.string "you this!$"
 
 EternaCity_Gym_Text_GardeniaIntro::
-	.string "You kept me waiting!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gardenia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You kept me waiting!\p"
 	.string "I'm Eterna's gym leader, Gardenia, the\n"
 	.string "Grass-type master!\p"
 	.string "When I first saw you, I was convinced\n"
@@ -230,7 +230,7 @@ EternaCity_Gym_Text_SNGuideInfo::
 	.string "It only opens once you've beaten\n"
 	.string "her three gardeners.\p"
 	.string "Each one tends a different corner:\n"
-	.string "the Red roses by the white bench,\l"
+	.string "The Red roses by the white bench,\l"
 	.string "the tall YELLOW sunflowers, and the\l"
 	.string "Blue flowers around the lily pond.\p"
 	.string "The notice in the clearing tells you\n"
@@ -263,7 +263,9 @@ EternaCity_Gym_EventScript_GymStatue::
 
 EternaCity_Gym_Text_GymStatue::
 	.string "Eterna City POKéMON GYM\n"
-	.string "Leader: Gardenia$"
+	.string "Leader: Gardenia\p"
+	.string "Certified TRAINERS:\n"
+	.string "Barry, Lucas$"
 
 EternaCity_Gym_EventScript_GymStatuePostVictory::
 	msgbox EternaCity_Gym_Text_GymStatuePlayerWon, MSGBOX_DEFAULT
@@ -274,4 +276,4 @@ EternaCity_Gym_Text_GymStatuePlayerWon::
 	.string "Eterna City POKéMON GYM\n"
 	.string "Leader: Gardenia\p"
 	.string "Certified TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "Barry, Lucas, {PLAYER}$"

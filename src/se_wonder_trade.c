@@ -100,6 +100,10 @@ static const u16 sSinnoh0[] = {
 static const u16 sSinnoh1[] = {
     SPECIES_GIBLE, SPECIES_MUNCHLAX, SPECIES_MANTYKE, SPECIES_SNOVER, SPECIES_SKORUPI, SPECIES_HIPPOPOTAS,
     SPECIES_CARNIVINE, SPECIES_BURMY_SANDY, SPECIES_BURMY_TRASH,
+    // Hisuian forms living in Sinnoh
+    SPECIES_GROWLITHE_HISUI, SPECIES_VOLTORB_HISUI, SPECIES_QWILFISH_HISUI, SPECIES_SNEASEL_HISUI,
+    SPECIES_ZORUA_HISUI, SPECIES_PETILIL, SPECIES_RUFFLET, SPECIES_GOOMY, SPECIES_BERGMITE,
+    SPECIES_BASCULIN_WHITE_STRIPED, SPECIES_STANTLER,
 };
 
 static const struct SeWtPhase sPhases[SE_WT_COUNT][3] = {
@@ -343,4 +347,10 @@ const u16 *SE_WonderTradeGetTable(u32 fan, u32 phase, u32 *count, u32 *minLevel,
 s32 SE_WonderTradeGetPhase(u32 fan)
 {
     return GetPhase(fan);
+}
+
+// Super Emerald: the travel journal reads each Pokéfan's state (SE_WT_STATE_*) without changing it
+u32 SE_WonderTradeFanState(u32 fan)
+{
+    return GetState(fan);
 }

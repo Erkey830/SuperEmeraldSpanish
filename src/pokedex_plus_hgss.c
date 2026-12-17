@@ -1251,7 +1251,8 @@ static void CreateStatBarsBg(void) //stat bars background text
 // Hack to destroy sprites when a Pokémon data is being loaded in
 static bool32 IsMonInfoBeingLoaded(void)
 {
-    return (gSprites[sPokedexView->selectedMonSpriteId].callback == SpriteCB_MoveMonForInfoScreen);
+    u16 spriteId = sPokedexView->selectedMonSpriteId;
+    return spriteId < MAX_SPRITES && gSprites[spriteId].callback == SpriteCB_MoveMonForInfoScreen;
 }
 static void SpriteCB_StatBars(struct Sprite *sprite)
 {
@@ -3311,9 +3312,9 @@ static void Task_HandleEvolutionScreenInput(u8 taskId)
 // Super Emerald: evolution guide helpers
 static bool32 SE_IsRegionInGame(u32 region)
 {
-    // Alola stands for the Sevii Islands in evolution conditions (GetEvolutionRegion)
+    // Alola stands for the Sevii Islands and Hisui for Sinnoh in evolution conditions (GetEvolutionRegion)
     return region == REGION_KANTO || region == REGION_JOHTO || region == REGION_HOENN || region == REGION_SINNOH
-        || region == REGION_ALOLA;
+        || region == REGION_ALOLA || region == REGION_HISUI;
 }
 
 // The ", " added before a condition that prints nothing is taken back
@@ -3927,7 +3928,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     case REGION_KALOS: StringAppend(gStringVar4, COMPOUND_STRING("Kalos")); break;
                     case REGION_ALOLA: StringAppend(gStringVar4, COMPOUND_STRING("the Sevii Islands")); break;
                     case REGION_GALAR: StringAppend(gStringVar4, COMPOUND_STRING("Galar")); break;
-                    case REGION_HISUI: StringAppend(gStringVar4, COMPOUND_STRING("Hisui")); break;
+                    case REGION_HISUI: StringAppend(gStringVar4, COMPOUND_STRING("Sinnoh")); break;
                     case REGION_PALDEA: StringAppend(gStringVar4, COMPOUND_STRING("Paldea")); break;
                     }
                     break;

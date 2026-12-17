@@ -55,7 +55,7 @@ BlackthornGym_Text_CooltrainerfLolaSeenText::
     .string "be able to beat them.$"
 
 BlackthornGym_Text_ClairIntroText::
-    .string "I am Clair.\p"
+    .string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Clair:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I am Clair.\p"
     .string "The world's best dragon master.\p"
     .string "I can hold my own against even the\n"
     .string "Pokémon League's Elite Four.\p"
@@ -136,7 +136,9 @@ BlackthornGym_EventScript_Statue::
 	end
 
 BlackthornGym_Text_GymStatue::
-	.string "Blackthorn City POKéMON GYM$"
+	.string "Blackthorn City POKéMON GYM\p"
+	.string "Clair's Certified Trainers:\n"
+	.string "Gold$"
 
 BlackthornGym_EventScript_Statue2::
 	msgbox BlackthornGym_Text_GymStatueCertified, MSGBOX_DEFAULT
@@ -147,7 +149,7 @@ BlackthornGym_EventScript_Statue2::
 BlackthornGym_Text_GymStatueCertified::
 	.string "Blackthorn City POKéMON GYM\p"
 	.string "Clair's Certified Trainers:\n"
-	.string "{PLAYER}$"
+	.string "Gold, {PLAYER}$"
 
 @ Super Emerald: gym puzzle from Heart & Soul
 BlackthornGym_OnLoad::

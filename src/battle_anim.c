@@ -3,9 +3,11 @@
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
 #include "battle_controllers.h"
+#include "battle_dynamax.h"
 #include "battle_environment.h"
 #include "battle_interface.h"
 #include "battle_util.h"
+#include "battle_z_move.h"
 #include "bg.h"
 #include "contest.h"
 #include "decompress.h"
@@ -374,7 +376,8 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
         }
     }
 
-    sAnimHideHpBoxes = !(animType == ANIM_TYPE_MOVE && animId == MOVE_TRANSFORM);
+    // Keep HP readable through regular moves, including background flashes.
+    sAnimHideHpBoxes = animType == ANIM_TYPE_MOVE && (IsZMove(animId) || IsMaxMove(animId));
     if (animType != ANIM_TYPE_MOVE)
     {
         switch (animId)
@@ -1255,21 +1258,25 @@ void MoveBattlerSpriteToBG(enum BattlerId battler, bool8 toBG_2, bool8 setSprite
     if (!toBG_2)
     {
         enum BattlerPosition battlerPosition;
+        u16 blankTile;
+
+        GetBattleAnimBg1Data(&animBg);
+        // Use the last tile of the cleared animation area, not a tile from BG0's windows.
+        blankTile = animBg.tilesOffset + 0xFF;
 
         if (IsContest() == TRUE)
         {
             RequestDma3Fill(0, (void *)(BG_SCREEN_ADDR(16)), 0x2000, 1);
-            RequestDma3Fill(0xFF, (void *)(BG_SCREEN_ADDR(30)), 0x1000, 0);
+            RequestDma3Fill(blankTile, (void *)(BG_SCREEN_ADDR(30)), 0x1000, 0);
         }
         else
         {
             RequestDma3Fill(0, (void *)(BG_SCREEN_ADDR(8)), 0x2000, 1);
-            RequestDma3Fill(0xFF, (void *)(BG_SCREEN_ADDR(28)), 0x1000, 0);
+            RequestDma3Fill(blankTile, (void *)(BG_SCREEN_ADDR(28)), 0x1000, 0);
         }
 
-        GetBattleAnimBg1Data(&animBg);
         CpuFill16(0, animBg.bgTiles, 0x1000);
-        CpuFill16(0xFF, animBg.bgTilemap, 0x800);
+        CpuFill16(blankTile, animBg.bgTilemap, 0x800);
 
         SetAnimBgAttribute(1, BG_ANIM_PRIORITY, 2);
         SetAnimBgAttribute(1, BG_ANIM_SCREEN_SIZE, 1);
@@ -1303,11 +1310,13 @@ void MoveBattlerSpriteToBG(enum BattlerId battler, bool8 toBG_2, bool8 setSprite
     }
     else
     {
-        RequestDma3Fill(0, (void *)(BG_SCREEN_ADDR(12)), 0x2000, 1);
-        RequestDma3Fill(0, (void *)(BG_SCREEN_ADDR(30)), 0x1000, 1);
         GetBattleAnimBgData(&animBg, 2);
+        u16 blankTile = animBg.tilesOffset + 0xFF;
+
+        RequestDma3Fill(0, (void *)(BG_SCREEN_ADDR(12)), 0x2000, 1);
+        RequestDma3Fill(blankTile, (void *)(BG_SCREEN_ADDR(30)), 0x1000, 0);
         CpuFill16(0, animBg.bgTiles + 0x1000, 0x1000);
-        CpuFill16(0, animBg.bgTilemap + 0x400, 0x800);
+        CpuFill16(blankTile, animBg.bgTilemap + 0x400, 0x800);
         SetAnimBgAttribute(2, BG_ANIM_PRIORITY, 2);
         SetAnimBgAttribute(2, BG_ANIM_SCREEN_SIZE, 1);
         SetAnimBgAttribute(2, BG_ANIM_AREA_OVERFLOW_MODE, 0);

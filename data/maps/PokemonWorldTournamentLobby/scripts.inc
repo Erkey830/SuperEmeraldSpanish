@@ -111,6 +111,7 @@ PokemonWorldTournamentLobby_EventScript_EndChallenge::
 	end
 
 PokemonWorldTournamentLobby_EventScript_ResumeChallenge::
+	special SE_ResumeChallengeFormat @ Super Emerald: the paused challenge's format and records
 	lockall
 	msgbox PokemonWorldTournamentLobby_Text_WeveBeenWaitingForYou, MSGBOX_DEFAULT
 	message PokemonWorldTournamentLobby_Text_OkayToSaveBeforeChallenge2
@@ -125,6 +126,7 @@ PokemonWorldTournamentLobby_EventScript_ResumeChallenge::
 PokemonWorldTournamentLobby_EventScript_SinglesAttendant::
 	lock
 	faceplayer
+	call SE_EventScript_CheckFrontierPass
 	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_DOME
 	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES
 	goto PokemonWorldTournamentLobby_EventScript_AttendantWelcome
@@ -133,6 +135,7 @@ PokemonWorldTournamentLobby_EventScript_SinglesAttendant::
 PokemonWorldTournamentLobby_EventScript_DoublesAttendant::
 	lock
 	faceplayer
+	call SE_EventScript_CheckFrontierPass
 	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_DOME
 	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES
 	goto PokemonWorldTournamentLobby_EventScript_AttendantWelcome
@@ -465,11 +468,11 @@ PokemonWorldTournamentLobby_Text_ExplainSinglesChallenge:
 	.string "with their whole party, six against\l"
 	.string "six, one Pokémon at a time.\p"
 	.string "Every Pokémon battles at Level 50.\p"
-	.string "The leaders cups and the champions\n"
-	.string "CUP have eight trainers: win the\l"
+	.string "The LEADERS CUPS and the CHAMPIONS\n"
+	.string "CUP have eight trainers: Win the\l"
 	.string "quarterfinal, semifinal and final.\p"
 	.string "The WORLD CUP has sixteen trainers:\n"
-	.string "it takes four wins.\p"
+	.string "It takes four wins.\p"
 	.string "Battle Points are awarded to\n"
 	.string "the tournament winner.\p"
 	.string "If you want to interrupt your\n"
@@ -573,11 +576,11 @@ PokemonWorldTournamentLobby_Text_ExplainDoublesChallenge:
 	.string "with their whole party, six against\l"
 	.string "six, two Pokémon at a time.\p"
 	.string "Every Pokémon battles at Level 50.\p"
-	.string "The leaders cups and the champions\n"
-	.string "CUP have eight trainers: win the\l"
+	.string "The LEADERS CUPS and the CHAMPIONS\n"
+	.string "CUP have eight trainers: Win the\l"
 	.string "quarterfinal, semifinal and final.\p"
 	.string "The WORLD CUP has sixteen trainers:\n"
-	.string "it takes four wins.\p"
+	.string "It takes four wins.\p"
 	.string "Battle Points are awarded to\n"
 	.string "the tournament winner.\p"
 	.string "If you want to interrupt your\n"

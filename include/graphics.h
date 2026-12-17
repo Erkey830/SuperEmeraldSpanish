@@ -2000,6 +2000,7 @@ extern const u32 gPokenavLeftHeaderCondition_Gfx[];
 extern const u32 gPokenavLeftHeaderRibbons_Gfx[];
 extern const u32 gPokenavLeftHeaderMatchCall_Gfx[];
 extern const u32 gPokenavLeftHeaderParty_Gfx[];
+extern const u32 gPokenavLeftHeaderJournal_Gfx[]; // Super Emerald
 extern const u32 gPokenavLeftHeaderSearch_Gfx[];
 extern const u32 gPokenavLeftHeaderCool_Gfx[];
 extern const u32 gPokenavLeftHeaderBeauty_Gfx[];
@@ -2104,6 +2105,7 @@ extern const u16 gTitleScreenEmeraldVersionPal[];
 // Battle Dome
 extern const u32 gDomeTourneyInfoCard_Gfx[];
 extern const u32 gDomeTourneyInfoCard_Tilemap[];
+extern const u32 gSEPwtInfoCard_Tilemap[];
 extern const u32 gDomeTourneyInfoCardBg_Tilemap[];
 extern const u16 gDomeTourneyTree_Pal[];
 extern const u16 gDomeTourneyTreeButtons_Pal[];

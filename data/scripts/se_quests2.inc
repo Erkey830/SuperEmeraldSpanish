@@ -23,6 +23,7 @@ SE_EventScript_RocketOfficer::
 	end
 SE_EventScript_RocketOfficer0::
 	msgbox SE_Text_RocketOfficer0, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_ROCKET_OFFICER
 	release
 	end
 SE_EventScript_RocketOfficer1::
@@ -117,6 +118,7 @@ SE_EventScript_MoomooMiltank::
 	goto_if_ge VAR_SE_MOOMOO, 7, SE_EventScript_MoomooHealthy
 	playmoncry SPECIES_MILTANK, CRY_MODE_WEAK
 	msgbox SE_Text_MoomooSick, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_MOOMOO
 	waitmoncry
 	checkitem ITEM_ORAN_BERRY
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_MoomooNoBerry
@@ -156,6 +158,7 @@ SE_EventScript_MoomooTwins::
 	faceplayer
 	goto_if_ge VAR_SE_MOOMOO, 7, SE_EventScript_MoomooTwinsHappy
 	msgbox SE_Text_MoomooTwinsSick, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_MOOMOO
 	release
 	end
 SE_EventScript_MoomooTwinsHappy::
@@ -369,6 +372,7 @@ SE_EventScript_LookerCase::
 	end
 SE_EventScript_LookerBeforeLeague::
 	msgbox SE_Text_LookerBeforeLeague, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_LOOKER_MET
 	release
 	end
 
@@ -422,7 +426,7 @@ SE_EventScript_LookerKeepsOvalCharm::
 	return
 
 SE_Text_LookerKeepsOvalCharm:
-	.string "I'll hold on to the Oval Charm until\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Looker:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'll hold on to the Oval Charm until\n"
 	.string "you have space for it.$"
 
 SE_EventScript_LookerCase6::
@@ -457,7 +461,7 @@ SE_EventScript_LookerCyrusReward::
 	return
 
 SE_Text_LookerCyrusReward:
-	.string "Cyrus left something for you. I've\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Looker:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Cyrus left something for you. I've\n"
 	.string "been keeping it safe.$"
 
 SE_EventScript_Mars::
@@ -508,6 +512,7 @@ SE_EventScript_RotomCollector::
 	faceplayer
 	goto_if_set FLAG_SE_RECEIVED_ROTOM_CATALOG, SE_EventScript_RotomCollectorDone
 	msgbox SE_Text_RotomCollector, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_ROTOM
 	checkspecies SPECIES_ROTOM
 	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_RotomCollectorShow
 	checkspecies SPECIES_ROTOM_HEAT
@@ -874,7 +879,7 @@ SE_Text_Looker5:
 	.string "Please, accept this.$"
 
 SE_Text_LookerOvalCharmEffect:
-	.string "With that charm, Pokémon eggs will\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Looker:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} With that charm, Pokémon eggs will\n"
 	.string "be found more often at the Day Care.$"
 
 SE_Text_LookerNext:

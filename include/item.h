@@ -92,6 +92,8 @@ struct ItemInfo
 struct ALIGNED(2) BagPocket
 {
     struct ItemSlot *itemSlots;
+    struct ItemSlot *extraSlots;
+    u16 primaryCapacity;
     u16 capacity:10;
     enum Pocket id:6;
 };
@@ -237,6 +239,8 @@ static inline struct ItemSlot GetBagItemIdAndQuantity(enum Pocket pocketId, u32 
 
 void ApplyNewEncryptionKeyToBagItems(u32 newKey);
 void SetBagItemsPointers(void);
+void SE_MoveTMHMPocket(void);
+void SE_MoveItemPockets(void);
 u8 *CopyItemName(enum Item itemId, u8 *dst);
 u8 *CopyItemNameHandlePlural(enum Item itemId, u8 *dst, u32 quantity);
 bool32 IsBagPocketNonEmpty(enum Pocket pocketId);

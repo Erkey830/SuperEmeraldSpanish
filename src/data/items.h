@@ -8457,7 +8457,7 @@ const struct ItemInfo gItemsInfo[] =
             "Latias' Psychic- &\n"
             "Dragon-type moves."),
         #else
-            "Held item: boosts\n"
+            "Held item: Boosts\n"
             "Sp. Atk & Sp. Def of\n"
             "Latios & Latias."),
         #endif
@@ -13637,7 +13637,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("TM93"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING(
+            "Tera Blast. Its\n"
+            "type becomes the\n"
+            "user's Tera Type."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15225,9 +15228,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Tera Orb"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "When charged, it\n"
-            "can cause Pokémon\n"
-            "to Terastallize."),
+            "Lets one Pokémon\n"
+            "Terastallize per\n"
+            "battle."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16421,7 +16424,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Rydel's best bike.\n"
             "Press A while riding\n"
-            "for Mach/Acro mode."),
+            "to swap bike modes."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,

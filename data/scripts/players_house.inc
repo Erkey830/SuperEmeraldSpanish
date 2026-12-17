@@ -97,10 +97,22 @@ PlayersHouse_2F_EventScript_MomComesUpstairsFemale::
 
 PlayersHouse_2F_EventScript_CheckWallClock::
 	incrementgamestat GAME_STAT_CHECKED_CLOCK
+	msgbox PlayersHouse_2F_Text_AdjustClock, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PlayersHouse_2F_EventScript_AdjustWallClock
 	fadescreen FADE_TO_BLACK
 	special Special_ViewWallClock
 	releaseall
 	end
+
+@ Super Emerald: the clock can be set again (flash carts may lose the time); the game's day is kept
+PlayersHouse_2F_EventScript_AdjustWallClock::
+	call PlayersHouse_2F_EventScript_SetWallClock
+	releaseall
+	end
+
+PlayersHouse_2F_Text_AdjustClock:
+	.string "It's the clock. Would you like to\n"
+	.string "set the time?$"
 
 PlayersHouse_2F_EventScript_SetWallClock::
 	fadescreen FADE_TO_BLACK
@@ -314,11 +326,17 @@ PlayersHouse_1F_EventScript_CheckSSTicket::
 	goto_if_eq VAR_RESULT, TRUE, PlayersHouse_1F_EventScript_DontPushYourselfTooHard
 	msgbox PlayersHouse_1F_Text_DadLeftSSTicket, MSGBOX_DEFAULT
 	call PlayersHouse_1F_EventScript_TryGiveSSTicket
+	call_if_eq VAR_RESULT, TRUE, PlayersHouse_1F_EventScript_MomExplainFerry
 	release
 	end
 
+PlayersHouse_1F_EventScript_MomExplainFerry::
+	setspeaker SP_NAME_MOM
+	msgbox PlayersHouse_1F_Text_PortsInSlateportLilycove, MSGBOX_DEFAULT
+	return
+
 PlayersHouse_1F_Text_DadLeftSSTicket:
-	.string "Your dad left a ferry ticket here\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your dad left a ferry ticket here\n"
 	.string "for you.$"
 
 PlayersHouse_1F_EventScript_DontPushYourselfTooHard::
@@ -444,6 +462,7 @@ PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV::
 	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_DadApproachPlayerFemale
 	msgbox PlayersHouse_1F_Text_TicketFromBrineyCameForYou, MSGBOX_DEFAULT
 	call PlayersHouse_1F_EventScript_TryGiveSSTicket
+	call_if_eq VAR_RESULT, TRUE, PlayersHouse_1F_EventScript_DadExplainFerry
 	closemessage
 	delay 20
 	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_MomApproachDadMale
@@ -495,8 +514,15 @@ PlayersHouse_1F_EventScript_TryGiveSSTicket::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 PlayersHouse_1F_EventScript_ConfirmSSTicket::
 	setflag FLAG_RECEIVED_SS_TICKET
+	return
+
+PlayersHouse_1F_EventScript_DadExplainFerry::
+	setspeaker PlayersHouse_1F_Text_DadName
 	msgbox PlayersHouse_1F_Text_PortsInSlateportLilycove, MSGBOX_DEFAULT
 	return
+
+PlayersHouse_1F_Text_DadName:
+	.string "Dad$"
 
 @ Never called.
 PlayersHouse_1F_EventScript_AirLatiBroadcast::

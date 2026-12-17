@@ -262,6 +262,7 @@
       "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_SUN_STONE"
     },
     {
+      "type": "object",
       "local_id": "LOCALID_SE_LEG_COSMOG",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(COSMOG)",
       "x": 11,
@@ -276,6 +277,7 @@
       "flag": "FLAG_SE_LEG_COSMOG"
     },
     {
+      "type": "object",
       "local_id": "LOCALID_SE_LEG_NECROZMA",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(NECROZMA)",
       "x": 39,
@@ -288,6 +290,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SE_EventScript_Leg_NECROZMA",
       "flag": "FLAG_SE_LEG_NECROZMA"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 35,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SE_ZQ_EventScript_ItemGroundium",
+      "flag": "FLAG_SE_ZC_GROUNDIUM"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SE_OLIVIA",
+      "x": 21,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SE_ZQ_EventScript_Olivia",
+      "flag": "FLAG_SE_ZOBJ_TRIAL_CAPTAIN"
     }
   ],
   "warp_events": [
@@ -308,6 +338,22 @@
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SixIsland_RuinValley_EventScript_DottedHoleDoor"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SE_ZQ_EventScript_MarkSun"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SE_ZQ_EventScript_MarkMoon"
     }
   ]
 }

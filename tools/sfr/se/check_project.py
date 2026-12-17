@@ -292,6 +292,12 @@ if len(set(pwt_variants.CHAMPIONS_CUP)) < 7:
 world = {r[0] for r in pwt_roster.R if r[6] in 'LECG'} | set(pwt_variants.EXTRA_LEADERS)
 if len(world) < 15:
     err('pwt', 'WORLD CUP: only %d trainers' % len(world))
+# The trainer enum and the facility classes follow the roster order (SE_PwtFacilityClassGfx relies on it)
+_keys = [r[0] for r in pwt_roster.R]
+if re.findall(r'SE_PWT_TRAINER_(\w+),', open('include/constants/se_pwt.h').read()) != _keys:
+    err('pwt', 'include/constants/se_pwt.h: SE_PWT_TRAINER_* enum differs from pwt_roster.py')
+if re.findall(r'FACILITY_CLASS_SE_(\w+),', open('include/constants/trainers.h').read()) != _keys:
+    err('pwt', 'include/constants/trainers.h: FACILITY_CLASS_SE_* differ from pwt_roster.py')
 import subprocess, tempfile, shutil
 gen = 'src/data/battle_frontier/se_pwt.h'
 before = open(gen).read()
@@ -311,7 +317,7 @@ ALT_LAYOUT_DIFFS = {
     ('LAYOUT_ROUTE111', 'LAYOUT_ROUTE111_NO_MIRAGE_TOWER'): 18,
     ('LAYOUT_ROUTE130', 'LAYOUT_ROUTE130_MIRAGE_ISLAND'): 955,
     ('LAYOUT_ROUTE131', 'LAYOUT_ROUTE131_SKY_PILLAR'): 332,
-    ('LAYOUT_SOOTOPOLIS_CITY', 'LAYOUT_SOOTOPOLIS_CITY_LEGENDS_BATTLE'): 645,
+    ('LAYOUT_SOOTOPOLIS_CITY', 'LAYOUT_SOOTOPOLIS_CITY_LEGENDS_BATTLE'): 637,
     ('LAYOUT_SEAFOAM_ISLANDS_B3F', 'LAYOUT_SEAFOAM_ISLANDS_B3F_CURRENT_STOPPED'): 92,
     ('LAYOUT_SEAFOAM_ISLANDS_B4F', 'LAYOUT_SEAFOAM_ISLANDS_B4F_CURRENT_STOPPED'): 176,
     ('LAYOUT_SKY_PILLAR_1F', 'LAYOUT_SKY_PILLAR_1F_CLEAN'): 21,
@@ -537,6 +543,39 @@ for j in maps.values():
         b = (int.from_bytes(a, 'little') & (0x1ff if fr else 0xff)) if a else 0
         if 0x60 <= b <= 0x65 and (v >> 10) & 3:
             err('warp', '%s: warp at (%d,%d) is a step-on warp (behavior 0x%02X) on a solid tile' % (j['name'], x, y, b))
+
+# Exterior shop and Center doors can be displaced by facade edits, and a sign event on the
+# door can intercept A. Check both the actual metatile and where the sign is placed.
+for j in maps.values():
+    if j['map_type'] not in {'MAP_TYPE_TOWN', 'MAP_TYPE_CITY', 'MAP_TYPE_ROUTE', 'MAP_TYPE_OCEAN_ROUTE'}:
+        continue
+    if _inc is not None and j['name'] not in _inc:
+        continue
+    layout = _layouts.get(j['layout'])
+    if not layout or not all(layout.get(key) in _ts_hdr for key in ('primary_tileset', 'secondary_tileset')):
+        continue
+    doors = [warp for warp in j.get('warp_events') or []
+             if re.search(r'_POKEMON_CENTER_1F(?:_|$)|_MART(?:_|$)', warp['dest_map'])]
+    if not doors:
+        continue
+    signs = {(bg['x'], bg['y']) for bg in j.get('bg_events') or [] if bg['type'] == 'sign'}
+    tiles = open(layout['blockdata_filepath'], 'rb').read()
+    primary, secondary = (_ts_attr[_ts_hdr[layout[key]]] for key in ('primary_tileset', 'secondary_tileset'))
+    frlg = layout.get('layout_version') == 'frlg'
+    stride, first_secondary = (4, 640) if frlg else (2, 512)
+    for warp in doors:
+        x, y = warp['x'], warp['y']
+        if not (0 <= x < layout['width'] and 0 <= y < layout['height']):
+            continue
+        index = 2 * (y * layout['width'] + x)
+        metatile = int.from_bytes(tiles[index:index + 2], 'little') & 0x3ff
+        attrs = primary if metatile < first_secondary else secondary
+        offset = (metatile % first_secondary) * stride
+        behavior = int.from_bytes(attrs[offset:offset + stride], 'little') & (0x1ff if frlg else 0xff)
+        if behavior not in {0x60, 0x62, 0x63, 0x64, 0x65, 0x69}:
+            err('warp', f"{j['name']}: shop/Center warp at ({x},{y}) has no door or entrance behavior")
+        if (x, y) in signs:
+            err('warp', f"{j['name']}: shop/Center warp at ({x},{y}) overlaps a sign")
 
 # Sinnoh stairs that are plain floor tiles (normal/cave/grass behaviors below 0x0D, passable) never fire their warp: the
 # player walks over them. Galactic HQ and Lost Tower had such stairs. They need a coord trigger

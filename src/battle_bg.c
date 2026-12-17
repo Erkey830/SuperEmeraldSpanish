@@ -2,13 +2,16 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_bg.h"
+#include "se_battle_presentation.h"
 #include "battle_main.h"
 #include "battle_message.h"
 #include "battle_setup.h"
+#include "battle_util.h"
 #include "battle_environment.h"
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
+#include "field_weather.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "link.h"
@@ -23,9 +26,11 @@
 #include "text_window.h"
 #include "trig.h"
 #include "window.h"
+#include "constants/maps.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
+#include "constants/opponents.h"
 #include "constants/battle_anim.h"
 #include "constants/battle_partner.h"
 #include "data/battle_environment.h"
@@ -896,16 +901,40 @@ static void SfrTintBattleEnvironmentPalette(u32 environment)
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(2)], &gPlttBufferFaded[BG_PLTT_ID(2)], 3 * PLTT_SIZE_4BPP);
 }
 
+static const struct SEBattleBackdrop *GetModernBattleBackdrop(u16 environment)
+{
+    if (TestRunner_Battle_GetForcedEnvironment()
+     || HasAnyBattleFlags(BATTLE_TYPE_RECORDED)
+     || GetCurrentMapBattleScene() != MAP_BATTLE_SCENE_NORMAL)
+        return SE_GetBattleBackdrop(environment, MAP_UNDEFINED, MAP_TYPE_NONE);
+
+    u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    return SE_GetBattleBackdrop(environment, map, gMapHeader.mapType);
+}
+
+static const struct BattleBackground *GetBattleBackground(u16 environment)
+{
+    const struct SEBattleBackdrop *modern = GetModernBattleBackdrop(environment);
+    return modern == NULL ? &gBattleEnvironmentInfo[environment].background : &modern->background;
+}
+
+static void LoadBattleEnvironmentPalette(u16 environment)
+{
+    const struct SEBattleBackdrop *modern = GetModernBattleBackdrop(environment);
+    const void *palette = modern == NULL ? gBattleEnvironmentInfo[environment].palette : modern->palette;
+    LoadPalette(palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+    SfrTintBattleEnvironmentPalette(environment);
+}
+
 // Loads the initial battle environment.
 static void LoadBattleEnvironmentGfx(u16 environment)
 {
     if (environment >= NELEMS(gBattleEnvironmentInfo))
-        environment = BATTLE_ENVIRONMENT_PLAIN;  // If higher than the number of entries in gBattleEnvironmentInfo, use the default.
-    // Copy to bg3
-    DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tileset, (void *)(BG_CHAR_ADDR(2)));
-    DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
-    LoadPalette(gBattleEnvironmentInfo[environment].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
-    SfrTintBattleEnvironmentPalette(environment);
+        environment = BATTLE_ENVIRONMENT_PLAIN;
+    const struct BattleBackground *background = GetBattleBackground(environment);
+    DecompressDataWithHeaderVram(background->tileset, (void *)BG_CHAR_ADDR(2));
+    DecompressDataWithHeaderVram(background->tilemap, (void *)BG_SCREEN_ADDR(26));
+    LoadBattleEnvironmentPalette(environment);
 }
 
 // Loads the entry associated with the battle environment.
@@ -917,6 +946,21 @@ static void LoadBattleEnvironmentEntryGfx(u16 environment)
     // Copy to bg1
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].entry.tileset, (void *)BG_CHAR_ADDR(1));
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].entry.tilemap, (void *)BG_SCREEN_ADDR(28));
+}
+
+// Super Emerald: Geeta's battles in Johto (Safari Zone gate, Route 26) use the place's background
+static bool32 SE_IsGeetaJohtoBattle(void)
+{
+    return IsTrainerBattle()
+        && (TRAINER_BATTLE_PARAM.opponentA == TRAINER_SE_GEETA_SAFARI || TRAINER_BATTLE_PARAM.opponentA == TRAINER_SE_GEETA_ROUTE26);
+}
+
+// Super Emerald: Hop's practice battle and Leon's exhibition match in Sinnoh's Battle Park use the
+// Battle Frontier's stage, not Hoenn's Champion room
+static bool32 SE_IsBattleParkExhibition(void)
+{
+    return IsTrainerBattle()
+        && (TRAINER_BATTLE_PARAM.opponentA == TRAINER_SE_LEON_BATTLE_PARK || TRAINER_BATTLE_PARAM.opponentA == TRAINER_SE_HOP_BATTLE_PARK);
 }
 
 static u8 GetBattleEnvironmentOverride(void)
@@ -948,6 +992,10 @@ static u8 GetBattleEnvironmentOverride(void)
     else if (IsTrainerBattle())
     {
         u32 trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
+        if (SE_IsBattleParkExhibition())
+            return BATTLE_ENVIRONMENT_FRONTIER;
+        if (SE_IsGeetaJohtoBattle()) // Super Emerald: where she stands, not in Hoenn's Champion room
+            trainerClass = TRAINER_CLASS_PKMN_TRAINER_1;
         if (trainerClass == TRAINER_CLASS_LEADER)
             return BATTLE_ENVIRONMENT_LEADER;
         else if (trainerClass == TRAINER_CLASS_CHAMPION)
@@ -958,6 +1006,18 @@ static u8 GetBattleEnvironmentOverride(void)
         return gBattleEnvironment;
 
     return GetBattleEnvironmentByMapScene(battleScene);
+}
+
+u32 GetBattleIntroSplitY(void)
+{
+    u16 environment = GetBattleEnvironmentOverride();
+    if (environment >= NELEMS(gBattleEnvironmentInfo))
+        environment = BATTLE_ENVIRONMENT_PLAIN;
+
+    // Modern scenery places the entire opponent platform above the player band at y=88.
+    if (GetModernBattleBackdrop(environment) != NULL)
+        return 88;
+    return DISPLAY_HEIGHT / 2;
 }
 
 void BattleInitBgsAndWindows(void)
@@ -980,7 +1040,56 @@ void BattleInitBgsAndWindows(void)
         gBattleScripting.windowsType = B_WIN_TYPE_NORMAL;
     }
 
-    InitWindows(gBattleWindowTemplates[gBattleScripting.windowsType]);
+    if (SE_UseBattleCommandButtons())
+    {
+        struct WindowTemplate windows[ARRAY_COUNT(sStandardBattleWindowTemplates)];
+        memcpy(windows, sStandardBattleWindowTemplates, sizeof(windows));
+        windows[B_WIN_MSG].tilemapLeft = 1;
+        windows[B_WIN_MSG].width = 28;
+        windows[B_WIN_MSG].paletteNum = SE_BATTLE_FRAME_PALETTE;
+        windows[B_WIN_ACTION_MENU].tilemapLeft = 14;
+        windows[B_WIN_ACTION_MENU].tilemapTop = 34;
+        windows[B_WIN_ACTION_MENU].width = 16;
+        windows[B_WIN_ACTION_MENU].height = 6;
+        windows[B_WIN_ACTION_MENU].baseBlock = 0x1e0;
+        windows[B_WIN_ACTION_PROMPT].tilemapLeft = 0;
+        windows[B_WIN_ACTION_PROMPT].tilemapTop = 34;
+        windows[B_WIN_ACTION_PROMPT].height = 6;
+        windows[B_WIN_ACTION_PROMPT].baseBlock = 0x240;
+        // Keep the 16-tile left windows for Z-Move names and descriptions.
+        const u16 moveBlocks[MAX_MON_MOVES] = {0x300, 0x330, 0x100, 0x130};
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            struct WindowTemplate *window = &windows[B_WIN_MOVE_NAME_1 + slot];
+            window->tilemapLeft = (slot & 1) * 11;
+            window->tilemapTop = 54 + (slot / 2) * 3;
+            window->width = (slot & 1) ? 11 : 16;
+            window->height = 3;
+            window->baseBlock = moveBlocks[slot];
+        }
+        windows[B_WIN_PP].tilemapLeft = 22;
+        windows[B_WIN_PP].tilemapTop = 57;
+        windows[B_WIN_PP].width = 4;
+        windows[B_WIN_PP].height = 3;
+        windows[B_WIN_PP].paletteNum = SE_BATTLE_EFFECTIVENESS_PALETTE;
+        windows[B_WIN_PP].baseBlock = 0x2d0;
+        windows[B_WIN_PP_REMAINING].tilemapLeft = 26;
+        windows[B_WIN_PP_REMAINING].tilemapTop = 57;
+        windows[B_WIN_PP_REMAINING].width = 4;
+        windows[B_WIN_PP_REMAINING].height = 3;
+        windows[B_WIN_PP_REMAINING].baseBlock = 0x2dc;
+        windows[B_WIN_MOVE_TYPE].tilemapLeft = 22;
+        windows[B_WIN_MOVE_TYPE].tilemapTop = 54;
+        windows[B_WIN_MOVE_TYPE].height = 3;
+        windows[B_WIN_MOVE_TYPE].baseBlock = 0x2e8;
+        windows[B_WIN_MOVE_DESCRIPTION].baseBlock = 0x360;
+        windows[B_CATCH_OR_NOT].baseBlock = 0x3cc;
+        InitWindows(windows);
+    }
+    else
+    {
+        InitWindows(gBattleWindowTemplates[gBattleScripting.windowsType]);
+    }
     DeactivateAllTextPrinters();
 }
 
@@ -1000,6 +1109,7 @@ void LoadBattleMenuWindowGfx(void)
     LoadUserWindowBorderGfx(2, 0x12, BG_PLTT_ID(1));
     LoadUserWindowBorderGfx(2, 0x22, BG_PLTT_ID(1));
     LoadPalette(gBattleWindowTextPalette, BG_PLTT_ID(5), PLTT_SIZE_4BPP);
+    SE_LoadBattleMenuGfx();
 
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA | BATTLE_TYPE_POKEDUDE)
     || (FALSE /* Super Emerald: was IS_FRLG */ && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE)))
@@ -1337,7 +1447,12 @@ void DrawBattleEntryBackground(void)
         if (IsTrainerBattle())
         {
             enum TrainerClassID trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
-            if (trainerClass == TRAINER_CLASS_LEADER || trainerClass == TRAINER_CLASS_CHAMPION)
+            if (SE_IsBattleParkExhibition())
+            {
+                LoadBattleEnvironmentEntryGfx(BATTLE_ENVIRONMENT_BUILDING); // as in the Frontier's battles
+                return;
+            }
+            if ((trainerClass == TRAINER_CLASS_LEADER || trainerClass == TRAINER_CLASS_CHAMPION) && !SE_IsGeetaJohtoBattle())
             {
                 LoadBattleEnvironmentEntryGfx(GetBattleEnvironmentOverride());
                 return;
@@ -1365,14 +1480,13 @@ bool8 LoadChosenBattleElement(u8 caseId)
         LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         break;
     case 3:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset, (void *)(BG_CHAR_ADDR(2)));
+        DecompressDataWithHeaderVram(GetBattleBackground(GetBattleEnvironmentOverride())->tileset, (void *)(BG_CHAR_ADDR(2)));
         break;
     case 4:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
+        DecompressDataWithHeaderVram(GetBattleBackground(GetBattleEnvironmentOverride())->tilemap, (void *)(BG_SCREEN_ADDR(26)));
         break;
     case 5:
-        LoadPalette(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
-        SfrTintBattleEnvironmentPalette(GetBattleEnvironmentOverride());
+        LoadBattleEnvironmentPalette(GetBattleEnvironmentOverride());
         break;
     case 6:
         LoadBattleMenuWindowGfx();
@@ -1387,9 +1501,25 @@ bool8 LoadChosenBattleElement(u8 caseId)
 
 void DrawTerrainTypeBattleBackground(void)
 {
-    if (gFieldTimers.terrain != B_TERRAIN_NONE)
-        LoadMoveBg(gBattleTerrainInfo[gFieldTimers.terrain].battleBackground);
-    else
+    if (gFieldTimers.terrain == B_TERRAIN_NONE)
+    {
         DrawMainBattleBackground();
+        return;
+    }
+
+    // Ambient fog already has a themed backdrop here. Timed terrain from moves still uses its own scenery.
+    if (gFieldTimers.terrain == B_TERRAIN_MISTY
+     && gFieldTimers.terrainTimer == 0
+     && GetBattleTerrainFromOverworldWeather(GetCurrentWeather()) == B_TERRAIN_MISTY)
+    {
+        const struct SEBattleBackdrop *backdrop = GetModernBattleBackdrop(GetBattleEnvironmentOverride());
+        if (backdrop != NULL && backdrop->keepInOverworldFog)
+        {
+            DrawMainBattleBackground();
+            return;
+        }
+    }
+
+    LoadMoveBg(gBattleTerrainInfo[gFieldTimers.terrain].battleBackground);
 }
 

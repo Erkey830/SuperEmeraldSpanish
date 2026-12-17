@@ -5,7 +5,8 @@ FuchsiaCity_WardensHouse_EventScript_Warden::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_HM04, FuchsiaCity_WardensHouse_EventScript_ExplainStrength
-	goto_if_set FLAG_HIDE_SAFARI_ZONE_WEST_GOLD_TEETH, FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth
+	checkitem ITEM_GOLD_TEETH
+	goto_if_eq VAR_RESULT, TRUE, FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth
 	msgbox FuchsiaCity_WardensHouse_Text_HifFuffHefifoo, MSGBOX_YESNO
 	call_if_eq VAR_RESULT, YES, FuchsiaCity_WardensHouse_EventScript_WardenYes
 	call_if_eq VAR_RESULT, NO, FuchsiaCity_WardensHouse_EventScript_WardenNo
@@ -13,6 +14,8 @@ FuchsiaCity_WardensHouse_EventScript_Warden::
 	end
 
 FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth::
+	checkitemspace ITEM_BIG_NUGGET
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	playfanfare MUS_OBTAIN_TMHM
 	message FuchsiaCity_WardensHouse_Text_GaveGoldTeethToWarden
@@ -23,9 +26,11 @@ FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth::
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, FuchsiaCity_WardensHouse_EventScript_WardenThanksMale
 	call_if_eq VAR_RESULT, FEMALE, FuchsiaCity_WardensHouse_EventScript_WardenThanksFemale
-	giveitem_msg FuchsiaCity_WardensHouse_Text_ReceivedHM04FromWarden, ITEM_HM04
-	setflag FLAG_GOT_HM04
+	@ Super Emerald: HMs are only found in Hoenn; the warden gives a Big Nugget instead of HM04
+	giveitem ITEM_BIG_NUGGET
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	removeitem ITEM_GOLD_TEETH
+	setflag FLAG_GOT_HM04
 	release
 	end
 
@@ -98,15 +103,9 @@ FuchsiaCity_WardensHouse_Text_ThanksLassieGiveYouSomething::
 	.string "Let me give you something for your\n"
 	.string "trouble.$"
 
-FuchsiaCity_WardensHouse_Text_ReceivedHM04FromWarden::
-	.string "{PLAYER} received HM04\n"
-	.string "from the WARDEN.$"
-
 FuchsiaCity_WardensHouse_Text_ExplainStrength::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Warden:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Inside HM04 you'll find\n"
-	.string "STRENGTH.\p"
-	.string "It lets Pokémon move boulders when\n"
-	.string "you're outside of battle.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Warden:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Thanks again for\n"
+	.string "finding my teeth!\p"
 	.string "Oh yes, did you find the SECRET\n"
 	.string "HOUSE in the Safari Zone?$"
 

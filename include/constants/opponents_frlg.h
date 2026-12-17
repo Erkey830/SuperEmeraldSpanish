@@ -637,6 +637,46 @@
 #define TRAINER_CHAMPION_REMATCH_BULBASAUR         621
 #define TRAINER_CHAMPION_REMATCH_CHARMANDER        622
 #define TRAINER_CUE_BALL_PAXTON                    623
+#define TRAINER_GENTLEMAN_ALISTAIR                  624
+#define TRAINER_LADY_CAMILLE                       625
+#define TRAINER_BEAUTY_MALIA                       626
+#define TRAINER_COOLTRAINER_REN                    627
+#define TRAINER_AROMA_LADY_IVY                     628
+#define TRAINER_AGATHA_HOTEL                       629
+#define TRAINER_LORELEI_HOUSE                      630
+#define TRAINER_CHANNELER_SAKURA                   631
+#define TRAINER_BLACK_BELT_KENJI                   632
+#define TRAINER_COOLTRAINER_CLARA                  633
+#define TRAINER_PICNICKER_HANA                     634
+#define TRAINER_HIKER_GUNNAR                       635
+#define TRAINER_SWIMMER_MARINA                     636
+#define TRAINER_PSYCHIC_SELENE                     637
+#define TRAINER_RUIN_MANIAC_HECTOR                 638
+#define TRAINER_PAINTER_CARMEN                     639
+#define TRAINER_ENGINEER_GUS                       640
+#define TRAINER_RANGER_AVA                         641
+#define TRAINER_COOLTRAINER_AURELIEN               642
+#define TRAINER_BEAUTY_SYLVIE                      643
+#define TRAINER_SWIMMER_KAI                        644
+#define TRAINER_CAMPER_KEONI                       645
+#define TRAINER_PSYCHIC_OLIVER                     646
+#define TRAINER_SAILOR_NIGEL                       647
+#define TRAINER_LASS_NEMI                          648
+#define TRAINER_SCIENTIST_JACQ                     649
+#define TRAINER_HAU_PRACTICE                       650
+#define TRAINER_CAPTAIN_MALLOW                     651
+#define TRAINER_CAPTAIN_LANA                       652
+#define TRAINER_KAHUNA_OLIVIA                      653
+#define TRAINER_CAPTAIN_MINA                       654
+#define TRAINER_PROF_KUKUI                         655
+#define TRAINER_PROF_BURNET                        656
+#define TRAINER_LUSAMINE_CAPE                      657
+#define TRAINER_GLADION_FIVE_ISLAND                658
+#define TRAINER_CAPTAIN_ILIMA                      659
+#define TRAINER_CAPTAIN_KIAWE                      660
+#define TRAINER_CAPTAIN_SOPHOCLES                  661
+#define TRAINER_ELITE_FOUR_MOLAYNE                 662
+#define TRAINER_ELITE_FOUR_KAHILI                  663
 #else
 // Super Fire Red: Kanto trainers go after the Emerald ones (KANTO_TRAINER_ID_START = 864)
 #define TRAINER_YOUNGSTER_BEN                      865
@@ -1262,13 +1302,54 @@
 #define TRAINER_CHAMPION_REMATCH_BULBASAUR         1485
 #define TRAINER_CHAMPION_REMATCH_CHARMANDER        1486
 #define TRAINER_CUE_BALL_PAXTON                    1487
+// Super Emerald: Pokémon Mansion Hotel guests, Agatha (hotel) and Lorelei (Four Island)
+#define TRAINER_GENTLEMAN_ALISTAIR                  1488
+#define TRAINER_LADY_CAMILLE                       1489
+#define TRAINER_BEAUTY_MALIA                       1490
+#define TRAINER_COOLTRAINER_REN                    1491
+#define TRAINER_AROMA_LADY_IVY                     1492
+#define TRAINER_AGATHA_HOTEL                       1493
+#define TRAINER_LORELEI_HOUSE                      1494
+#define TRAINER_CHANNELER_SAKURA                   1495
+#define TRAINER_BLACK_BELT_KENJI                   1496
+#define TRAINER_COOLTRAINER_CLARA                  1497
+#define TRAINER_PICNICKER_HANA                     1498
+#define TRAINER_HIKER_GUNNAR                       1499
+#define TRAINER_SWIMMER_MARINA                     1500
+#define TRAINER_PSYCHIC_SELENE                     1501
+#define TRAINER_RUIN_MANIAC_HECTOR                 1502
+#define TRAINER_PAINTER_CARMEN                     1503
+#define TRAINER_ENGINEER_GUS                       1504
+#define TRAINER_RANGER_AVA                         1505
+#define TRAINER_COOLTRAINER_AURELIEN               1506
+#define TRAINER_BEAUTY_SYLVIE                      1507
+#define TRAINER_SWIMMER_KAI                        1508
+#define TRAINER_CAMPER_KEONI                       1509
+#define TRAINER_PSYCHIC_OLIVER                     1510
+#define TRAINER_SAILOR_NIGEL                       1511
+#define TRAINER_LASS_NEMI                          1512
+#define TRAINER_SCIENTIST_JACQ                     1513
+#define TRAINER_HAU_PRACTICE                       1514
+#define TRAINER_CAPTAIN_MALLOW                     1515
+#define TRAINER_CAPTAIN_LANA                       1516
+#define TRAINER_KAHUNA_OLIVIA                      1517
+#define TRAINER_CAPTAIN_MINA                       1518
+#define TRAINER_PROF_KUKUI                         1519
+#define TRAINER_PROF_BURNET                        1520
+#define TRAINER_LUSAMINE_CAPE                      1521
+#define TRAINER_GLADION_FIVE_ISLAND                1522
+#define TRAINER_CAPTAIN_ILIMA                      1523
+#define TRAINER_CAPTAIN_KIAWE                      1524
+#define TRAINER_CAPTAIN_SOPHOCLES                  1525
+#define TRAINER_ELITE_FOUR_MOLAYNE                 1526
+#define TRAINER_ELITE_FOUR_KAHILI                  1527
 #endif
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
 //       only space for 25 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      624
+#define TRAINERS_COUNT_FRLG                      664
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

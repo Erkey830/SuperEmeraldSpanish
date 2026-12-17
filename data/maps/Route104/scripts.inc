@@ -1035,10 +1035,9 @@ Route104_Text_LikeFillingMouthWithSeedsTakeThis:
 
 Route104_Text_TMsAreOneTimeUse:
 	.string "A word of advice!\p"
-	.string "A TM, TECHNICAL MACHINE, is good only\n"
-	.string "for one-time use.\p"
-	.string "Once you use it, it's gone.\n"
-	.string "Think twice before using it!$"
+	.string "A TM teaches a move to a Pokémon.\p"
+	.string "You can use the same TM again to\n"
+	.string "teach it to other Pokémon!$"
 
 Route104_Text_DontNeedThisTakeIt:
 	.string "This FLOWER SHOP started selling\n"
@@ -1095,7 +1094,7 @@ Route104_Text_MayHowsYourPokedex:
 	.string "how's your Pokédex coming along?$"
 
 Route104_Text_MayMinesDecentLetsBattle:
-	.string "Mine's looking pretty decent.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}May:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Mine's looking pretty decent.\n"
 	.string "So…\l"
 	.string "How about a little battle?$"
 
@@ -1141,7 +1140,7 @@ Route104_Text_BrendanHowsYourPokedex:
 	.string "Have you filled in any pages yet?$"
 
 Route104_Text_BrendanDoingGreatLetsBattle:
-	.string "Me, I'm doing great!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brendan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Me, I'm doing great!\p"
 	.string "Want to check out how good I am with\n"
 	.string "a battle?$"
 

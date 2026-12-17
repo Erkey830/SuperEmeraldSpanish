@@ -361,10 +361,12 @@ CinnabarIsland_Text_BlaineLivedHereSinceBeforeLab::
 	.string "before the LAB was built.$"
 
 CinnabarIsland_Text_ScientistsExperimentInMansion::
-	.string "Scientists conduct experiments \n"
-	.string "in the burned-out building.\p"
-	.string "You know, the one they call the\n"
-	.string "Pokémon Mansion.$"
+	.string "That old burned-out mansion is a\n"
+	.string "fancy hotel now!\p"
+	.string "Trainers from every region stay at\n"
+	.string "the Pokémon Mansion Hotel.\p"
+	.string "They say the manager is Agatha,\n"
+	.string "the old Ghost-type master!$"
 
 CinnabarIsland_Text_IslandSign::
 	.string "Cinnabar Island\n"
@@ -426,3 +428,118 @@ CinnabarIsland_Text_IfYouHaveTriPassYouCanGoAgain::
 	.string "Vermilion PORT.\p"
 	.string "All right, thanks for your company!$"
 
+
+@ Super Emerald: tourists around the island
+CinnabarIsland_EventScript_SE_Sunbather::
+	msgbox CinnabarIsland_Text_SE_Sunbather, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_SE_Fisherman::
+	msgbox CinnabarIsland_Text_SE_Fisherman, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_SE_Tuber::
+	msgbox CinnabarIsland_Text_SE_Tuber, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_SE_Camper::
+	msgbox CinnabarIsland_Text_SE_Camper, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_SE_OldWoman::
+	msgbox CinnabarIsland_Text_SE_OldWoman, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_SE_Gentleman::
+	msgbox CinnabarIsland_Text_SE_Gentleman, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_SE_HoennTourist::
+	msgbox CinnabarIsland_Text_SE_HoennTourist, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_SE_Youngster::
+	msgbox CinnabarIsland_Text_SE_Youngster, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_SE_Lass::
+	msgbox CinnabarIsland_Text_SE_Lass, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_SE_FatMan::
+	msgbox CinnabarIsland_Text_SE_FatMan, MSGBOX_NPC
+	end
+
+CinnabarIsland_Text_SE_Sunbather::
+	.string "Ahh, the sand is warm all year.\n"
+	.string "It's the volcano under the island!\p"
+	.string "I'm not leaving this beach until\n"
+	.string "my vacation is over.$"
+
+CinnabarIsland_Text_SE_Fisherman::
+	.string "I came for the hotel, but I stay\n"
+	.string "for the fishing.\p"
+	.string "The water around Cinnabar is warm,\n"
+	.string "so the fish bite all day long!$"
+
+CinnabarIsland_Text_SE_Tuber::
+	.string "Mommy said I can swim after lunch!\n"
+	.string "Is it lunchtime yet?$"
+
+CinnabarIsland_Text_SE_Camper::
+	.string "I walked all the way around the\n"
+	.string "island this morning.\p"
+	.string "It's small, but you can see the\n"
+	.string "sea from everywhere!$"
+
+CinnabarIsland_Text_SE_OldWoman::
+	.string "My husband and I come back to\n"
+	.string "Cinnabar every year.\p"
+	.string "The hotel beds are so soft…\n"
+	.string "I sleep like a Snorlax!$"
+
+CinnabarIsland_Text_SE_Gentleman::
+	.string "We spent our honeymoon here.\p"
+	.string "The hotel was still a mansion\n"
+	.string "back then. We never went inside!$"
+
+CinnabarIsland_Text_SE_HoennTourist::
+	.string "I'm visiting from Hoenn.\p"
+	.string "We have hot springs in Lavaridge,\n"
+	.string "but a volcano island is something\l"
+	.string "else! I'll tell everyone back home.$"
+
+CinnabarIsland_Text_SE_Youngster::
+	.string "Trainers from every region stay\n"
+	.string "at the hotel.\p"
+	.string "I'm going to battle all of them,\n"
+	.string "one region at a time!$"
+
+CinnabarIsland_Text_SE_Lass::
+	.string "Wow, look at that hotel!\p"
+	.string "I can't believe it was a burned-out\n"
+	.string "ruin full of wild Pokémon.$"
+
+CinnabarIsland_Text_SE_FatMan::
+	.string "So many tourists this season!\p"
+	.string "The Pokémon Center and the Mart\n"
+	.string "are always full of people.$"
+
+CinnabarIsland_EventScript_SE_BeachWoman::
+	msgbox CinnabarIsland_Text_SE_BeachWoman, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_SE_LittleBoy::
+	msgbox CinnabarIsland_Text_SE_LittleBoy, MSGBOX_NPC
+	end
+
+CinnabarIsland_Text_SE_BeachWoman::
+	.string "The sea breeze on this beach is\n"
+	.string "the best part of my vacation.\p"
+	.string "It's so hot everywhere else on\n"
+	.string "this island!$"
+
+CinnabarIsland_Text_SE_LittleBoy::
+	.string "I saw a Tentacool in the waves!\p"
+	.string "Daddy says I can't catch it\n"
+	.string "without a Poké Ball…$"

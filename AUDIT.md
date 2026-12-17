@@ -3322,3 +3322,926 @@ Not tested in the emulator:
 - Surf and fishing: the GUI automation kept missing the bite. These are covered by the table unit test only.
 - Exeggcute's and Vulpix-A's evolutions (covered by the unit test).
 - A real save made with the release ROM before this patch.
+
+## Pass 19: Wallace at the Sootopolis Gym door, HMs only in Hoenn (8 Dec 2026)
+
+### Wallace blocking the Gym door (tester report, screenshot)
+- Report: after Rayquaza, Wallace says "I shall be waiting for you in the gym." but stands in front of the door, so the player cannot enter.
+- That line is the branch for a player who already has HM07. In this state Wallace stands at (31,33), right in front of the door (31,32), and only `GiveWaterfall` hid him. A save that has Waterfall with Wallace still outside (any route to the item other than his gift) had no way past him.
+- Fix (`data/maps/SootopolisCity/scripts.inc`):
+  - Wallace's talk script checks `FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE` first (Maxie and Archie must have left). Then: Waterfall already in the Bag → his line, `FLAG_RECEIVED_HM_WATERFALL` set, and he goes into the Gym (same fade as after the gift); otherwise the gift.
+  - OnTransition: with `FLAG_RECEIVED_HM_WATERFALL` set, `FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE` is set, so Wallace is never at the door after the gift.
+- mGBA (prepared save, state 5, Maxie/Archie flag set by hand): the scene looks like the tester's screenshot. Talking to Wallace gave Waterfall and he left the door; flags 0x138 and 0x330 set. Not played: the branch for a save that already had Waterfall. Entering the door after a real map reload was not checked (the test save kept the door closed because the flag was set in RAM without reloading the map).
+
+### HMs only in Hoenn
+Checked against the HM lists for FireRed/LeafGreen, HeartGold/SoulSilver and Diamond/Pearl/Platinum, and a search of every `ITEM_HM` in the maps.
+
+| Place | Was | Now |
+| --- | --- | --- |
+| Celestic Town ruins, elder (Sinnoh) | HM Surf | no gift; her post-gift lines |
+| Iron Island, Riley (Sinnoh) | HM Strength | no gift; he says he trains inside and leaves |
+| Oreburgh Gate hiker (Sinnoh) | HM Rock Smash | no gift; explains that Hoenn badges allow Rock Smash |
+| Route 217 item ball (Sinnoh) | HM08 (Dive in this game) | PP Up |
+| Solaceon Ruins room 7 ball (Sinnoh) | HM05 (Flash) | Max Revive |
+| Ice Path 1F ball (Johto) | HM Waterfall | Never-Melt Ice |
+| Route 16 house, girl (Kanto) | HM02 Fly | Sharp Beak |
+| Safari Zone Secret House (Kanto) | HM03 Surf | Ability Capsule |
+| Fuchsia warden, Gold Teeth (Kanto) | HM04 Strength | Big Nugget |
+| Route 2 Oak's aide (Kanto) | HM05 Flash | Everstone |
+| S.S. Anne captain (Kanto) | HM01 Cut | unchanged: the ship has left in this game (`VAR_MAP_SCENE_VERMILION_CITY` 3), unreachable |
+
+Already without HMs: Ember Spa (Rock Smash), Icefall Cave, Ilex Forest, Cianwood, Ecruteak, Route 42, Rocket HQ, Route 36, Pallet Town, Eterna, Veilstone, Lost Tower, Great Marsh, Sunyshore. Saves that already got one of these HMs keep it.
+
+Source checks: `make check-se` 0 problems, `npc_audit.py` 0 / 26, no new text over 208 px.
+
+## Pass 20: DexNav registration can be cleared (9 Dec 2026)
+- Tester report: after registering a species with R in the DexNav there was no way to unregister it; the header kept "Search Tentacruel" in areas where it does not live.
+- Fix (`src/dexnav.c`): in the DexNav, R on the registered species or on an empty slot (X) clears the registration; the header goes back to "R REG. SELECT ITEMS".
+- mGBA (played): registered Tentacool (var set by hand) in Sootopolis, which has no Tentacool; R on an empty land slot → var 0x404E = 0, header reset. Not played: registering then clearing on the same species (the code path for registering is unchanged).
+- Detector mode (question from PokéCommunity): it is always on once the DexNav is obtained (Devon Corp 3F; older saves get it on load). Hidden Pokémon only appear on the 33 Hoenn maps with a hidden table (routes 101-134 with tables, Petalburg Woods, Granite Cave, Fiery Path, Jagged Pass, Meteor Falls, Mt. Pyre, Shoal Cave, Safari Zone South).
+
+## Pass 21: empty nickname, DexNav creeping with Auto Run, detector rate (9 Dec 2026)
+- Empty nickname: deleting the whole name and pressing OK left the Pokémon with a blank name. Upstream (#10942) changed `SaveInputText` to always copy the entry. Restored the vanilla check in `src/naming_screen.c`: an empty or all-space entry keeps the previous name (also for caught Pokémon, eggs, the player and boxes).
+- DexNav (Maxl8): the Pokémon fled as soon as the player got close. Creeping is holding A while moving, but with Auto Run on, the run branch in `src/field_player_avatar.c` came first, so the player ran even with A held and the Pokémon fled ("moved too fast"). Creeping (DexNav search + A held) is now checked before running.
+- Detector rate (Toonposter): hidden Pokémon are checked every 50 steps with a 40% chance (upstream 100 steps, 25%): about 125 steps on average instead of 400.
+- Source checks: build without warnings, `make check TESTS="SE"` 47/47, `make check-se` 0 problems. Not played in mGBA: the three changes.
+
+## Pass 22: Hisuian forms in Sinnoh (9 Dec 2026)
+Request: Hisuian forms and their evolutions live in Sinnoh as natives, in the places Legends: Arceus has them; fitting trainers use them; Pokémon that evolve in Sinnoh take the Hisuian branch.
+
+### Evolutions
+- `GetEvolutionRegion()` (include/regions.h) returns `REGION_HISUI` in Sinnoh, so the table's "in Hisui" conditions apply there:
+  - Petilil + Sun Stone → Hisuian Lilligant;
+  - Quilava 36 → Hisuian Typhlosion; Dewott 36 → Hisuian Samurott; Dartrix 36 → Hisuian Decidueye;
+  - Rufflet 54 → Hisuian Braviary; Goomy 40 → Hisuian Sliggoo; Bergmite 37 → Hisuian Avalugg.
+- Outside Sinnoh the normal branch applies. Hisuian forms keep their own evolutions anywhere:
+  - Growlithe-H + Fire Stone; Voltorb-H + Leaf Stone; Zorua-H 30;
+  - Sneasel-H with Razor Claw by day → Sneasler; Qwilfish-H knowing Barb Barrage → Overqwil; Sliggoo-H in rain or fog → Goodra-H.
+- New Legends: Arceus evolutions:
+  - Stantler using Psyshield Bash 20 times → Wyrdeer;
+  - Basculin White-Striped taking 294 recoil damage → Basculegion;
+  - Scyther + Black Augurite → Kleavor;
+  - Ursaring + Peat Block at night → Ursaluna.
+  - Black Augurite and Peat Block: Celadon Dept. Store 4F; Razor Claw: Route 224, Victory Road, Galactic HQ.
+- Stantler had no way to learn Psyshield Bash, so Wyrdeer was impossible. It now learns it at Lv 21, as in Legends: Arceus (`gen_9.h`).
+- Pokédex: the Hisui condition reads "in Sinnoh" / "outside Sinnoh".
+
+### Wild (`tools/sfr/se/sinnoh_hisui_wild.py`, from arrival in Sinnoh, normal and post-League tables)
+
+| Legends: Arceus place | Sinnoh map | Species |
+| --- | --- | --- |
+| Obsidian Fieldlands | Route 202 (grass) | Stantler |
+| Fieldlands lakes | Lake Verity (Super Rod) | Basculin White-Striped |
+| Ramanas Island | Route 205 South (Good Rod) | Qwilfish-H |
+| Tranquility Cove | Route 213 (Super Rod) | Qwilfish-H |
+| Cobalt Coastlands | Route 222 (Super Rod) | Basculin White-Striped |
+| Veilstone Cape | Route 214 (grass) | Growlithe-H |
+| Sacred Plaza | Route 210 North (grass) | Voltorb-H |
+| Celestica Trail | Route 211 East (grass) | Sneasel-H |
+| Sonorous Path | Route 211 West (grass) | Teddiursa |
+| Coronet Highlands | Mt. Coronet outside south (grass) | Rufflet |
+| Rainy marsh | Route 212 North (grass) | Goomy |
+| Cottonsedge Prairie | Route 212 South (grass) | Petilil |
+| Bonechill Wastes | Route 217 (grass) | Zorua-H |
+| Avalugg's Legacy | Route 217 (grass) | Avalugg-H |
+| Alabaster Icelands | Route 216 (grass) | Bergmite |
+| Lake Acuity | Acuity Lakefront (grass) | Braviary-H |
+
+- Each species takes a 4-5% slot (Super Rod 15%, Good Rod 20%) whose species also has another slot in that table, at that slot's levels.
+- The Iron Island Qwilfish is now the Hisuian one; normal Qwilfish stays in Johto and Kanto. Normal Sneasel stays on Route 216 and at Lake Acuity, as in Legends: Arceus's Icelands.
+- Wonder Trade (Jubilife, after 4 Sinnoh badges): added Growlithe-H, Voltorb-H, Qwilfish-H, Sneasel-H, Zorua-H, Petilil, Rufflet, Goomy, Bergmite, Basculin White-Striped, Stantler.
+- `sinnoh_wild_additions.py` was not re-run: it rebuilds the post-League tables from the normal ones and would undo later edits (it changed Route 228 and Trophy Garden in a trial run, which was reverted).
+
+### Trainers (`tools/sfr/se/sinnoh_hisui_trainers.py`)
+Gym Leaders and Elite Four, first battle: added before the ace, at the level of the second-strongest Pokémon. Rematch: replaces the weakest non-ace Pokémon, at its level.
+
+| Trainer | Hisuian Pokémon | Rematch replaces |
+| --- | --- | --- |
+| Roark | Arcanine-H 74 | Probopass |
+| Gardenia | Lilligant-H 74 | Jumpluff |
+| Maylene | Sneasler 75 | Hitmontop |
+| Wake | Basculegion 74 | Sharpedo |
+| Fantina | Zoroark-H 74 | Banette |
+| Byron | Goodra-H 74 | Skarmory |
+| Candice | Avalugg-H 74 | Mamoswine |
+| Volkner | Electrode-H 74 | Jolteon |
+| Aaron | Kleavor 79 | Yanmega |
+| Bertha | Ursaluna 80 | Whiscash |
+| Flint | Typhlosion-H 82 | Greninja |
+| Lucian | Braviary-H 83 | Mr. Mime |
+
+Cynthia, Lucas and Team Galactic are unchanged.
+
+Route trainers (37): one Hisuian Pokémon each, chosen by class. Added to teams of 1-2, or replacing the weakest non-last Pokémon in teams of 3+:
+- Black Belt / Ninja Boy: Sneasler, Zoroark-H.
+- Battle Girl, Aroma Lady, Lass: Lilligant-H.
+- Fisherman: Overqwil, Basculegion.
+- Skier: Avalugg-H, Zoroark-H.
+- Hiker: Arcanine-H, Kleavor, Ursaluna.
+- Bird Keeper: Braviary-H.
+- Ruin Maniac: Electrode-H, Kleavor.
+- Psychic: Wyrdeer, Braviary-H.
+- Ranger: Ursaluna, Wyrdeer, Decidueye-H.
+- Dragon Tamer: Goodra-H.
+- Ace Trainer: Kleavor, Decidueye-H, Goodra-H.
+- Veteran: Typhlosion-H, Samurott-H.
+
+Arcanine and Electrode on Sinnoh teams are the Hisuian ones (keeping held items). Moves are written only where the team already lists moves, and every move was checked against the species' learnsets.
+
+### Checks
+- Source: build without warnings; `make check-se` 0 problems; `make check TESTS="SE"` 52/52. New `test/se_sinnoh_hisui.c` covers:
+  - Sinnoh evolving as Hisui;
+  - Petilil in Sinnoh and in Hoenn;
+  - the level branches;
+  - Hisuian forms evolving outside Sinnoh;
+  - Psyshield Bash in Stantler's learnset.
+- Not played in mGBA: wild encounters, trainer battles, evolutions in the field.
+
+## Pass 23: TMs with no source sold in department stores (9 Dec 2026)
+Request: the 27 TMs that had no source anywhere go to the department stores of Celadon, Goldenrod, Lilycove and Veilstone.
+
+Found by the guide generator (`tools/sfr/se/gen_guide.py`): no item ball, gift, hidden item or mart had them. All are reusable and cost the price set in `src/data/items.h` (3000 for most).
+
+| Store | Clerk | TMs added |
+| --- | --- | --- |
+| Celadon Dept. Store 2F (Kanto) | TM clerk (existing list) | TM58 Endure, TM64 Explosion, TM73 Thunder Wave, TM75 Swords Dance, TM77 Psych Up, TM82 Sleep Talk, TM90 Substitute |
+| Goldenrod Dept. Store 5F (Johto) | clerk who only greeted before; now a TM shop | TM52 Focus Blast, TM54 False Swipe, TM56 Fling, TM60 Drain Punch, TM61 Will-O-Wisp, TM65 Shadow Claw, TM66 Payback |
+| Lilycove Dept. Store 4F (Hoenn) | left (attack) and right (defense) clerks | left: TM55 Brine, TM57 Charge Beam, TM68 Giga Impact, TM86 Grass Knot; right: TM51 Roost, TM67 Recycle |
+| Veilstone Dept. Store 3F (Sinnoh) | two clerks that used the generic Sinnoh mart | right: TM72 Avalanche, TM74 Gyro Ball, TM76 Stealth Rock, TM91 Flash Cannon; left: TM78 Captivate, TM83 Natural Gift, TM88 Pluck |
+
+Also: the two redundant `waitstate` after `special ChoosePartyMon` in `data/scripts/se_wonder_trade.inc` are removed. The macro already ignored them (build warning), so the ROM is byte-identical for that part.
+
+Status: source and build checked (CRC32 F862F2CB, `make check-se` 0 problems, 52/52 SE tests). Prepared: not yet played in the emulator.
+
+## Pass 24: GitHub issues #4 and #5, Feebas, nature and gender Psychic (9 Dec 2026)
+
+### Issue #5: no experience when a Pokémon faints from poison (ModernSilver)
+- Cause (pokeemerald-expansion): `DoEndTurnEffects` skips to the trainer slides as soon as `gBattleOutcome` is set. Residual damage (poison, Toxic, burn, Leech Seed...) runs `checkteamslost`, which sets `B_OUTCOME_WON` when the last wild Pokémon faints, so `ENDTURN_FAINTED_MON_ACTIONS` (the experience step) never ran.
+- Fix (`src/battle_end_turn.c`): with a decided outcome, the end of turn jumps to `ENDTURN_FAINTED_MON_ACTIONS` first (resetting the per-battler counters, otherwise the loop stepped past it), then to the slides.
+- Tests: `test/se_exp_status.c` (poison, Toxic, burn, Leech Seed in wild battles). The test runner plays trainer battles as recorded battles, which never give experience, so trainer battles are not covered by an automated test; the code path is the same.
+- Full suite: 5679 passed. Two failures not related: "Item descriptions fit" (Rydel's bike text, already failing) and "AI thinking time (doubles, no flags)" (also fails with the previous `battle_end_turn.c`).
+
+### Issue #4: Steven invisible after Petalburg Gym (ModernSilver)
+- Not invisible: after Norman, Wally's dad takes the player into his house for HM03; the Mega Ring scene starts when the player walks out of Wally's house (7,6), but Steven always walked to the Gym door (15,10), off screen.
+- Fix (`data/maps/PetalburgCity/scripts.inc`): at Wally's door Steven starts at (7,10) and walks up to (7,7); at any other place, the old Gym-door scene. Path checked walkable in the layout.
+- Steven now also says that a few stones fell on Route 114 and that the starter's stone may be there (Sceptilite, Blazikenite and Swampertite are there).
+- Prepared: test ROM warping a real save (f9nut's, Route 102) to Wally's door with `VAR_SE_MEGA_RING_STATE` 1: Steven walks up visible and the dialogue starts.
+
+### Feebas (question)
+- Route 119: 1% with the Super Rod anywhere, plus Emerald's six Feebas tiles (50%, any rod). Source.
+
+### Nature and gender Psychic (zztung11's suggestion; one NPC, outside Hoenn)
+- Goldenrod Pokémon Center (10,3), Psychic (`OBJ_EVENT_GFX_PSYCHIC_M_HNS`). Free. Choose a party Pokémon, then Nature (list of the 25 with their effects, like a mint: hidden nature, stats recalculated) or Gender.
+- Gender: `SE_SetBoxMonPersonality` (`src/pokemon.c`) changes the low byte of the personality and moves the four substructures to their new order; shininess and the hidden nature are set again; the checksum is a sum and stays valid. Species with one gender or none are refused; Eggs are refused.
+- Tests: `test/se_trait_changer.c`. Prepared: nature change played in the test ROM (list, message, new nature).
+
+### Feebas on Route 119 (ModernSilver's request)
+- Like Omega Ruby and Alpha Sapphire: on Route 119, any rod has a 5% chance of a Feebas (Lv 20–25) anywhere (`SE_IsRoute119FeebasBite`, `src/wild_encounter.c`). Emerald's six Feebas tiles (50%) and the 1% in the Super Rod table stay.
+- Test: `test/se_feebas.c`.
+
+## Pass 25: pokeemerald-expansion 1.18.0 (9 Dec 2026)
+
+Merged tag `expansion/1.18.0` (d3a8882). The repository already had upstream up to 10 Nov 2026 (83dc0468d6, Mining minigame); 71 commits were new.
+
+### Conflicts (4)
+| File | Resolution |
+| --- | --- |
+| `src/battle_script_commands.c` (Master Ball vs Ultra Beasts) | 1.18.0's fix, which is the same as ours (`ballId != BALL_MASTER`). |
+| `src/tv.c` (`DoTVShow`) | Kept the Super Emerald guard (skip a show that is out of range or inactive, never loop); 1.18.0 uses an `assertf` there, which shows a blue screen in our builds. |
+| `data/scripts/tv.inc` | 1.18.0's script: the slot stays in `VAR_0x8004` (same fix as ours); `GetSelectedTVShow` no longer exists. |
+| `src/frontier_util.c` (`GetFrontierTrainerName`) | Kept the PWT names (`SE_PwtCopyTrainerName`); the partner branch moved elsewhere in 1.18.0 ("partner cleanup"). |
+
+### Saves
+- No change to `SaveBlock1`/`SaveBlock2` in the 71 commits (`include/global*.h` untouched; the Safari rework was already merged).
+- Played: a Hoenn save (Route 102), a Sinnoh save (Valor Lakefront) and a Johto save (Goldenrod Pokémon Center) load, walk and open the menu.
+
+### Tests
+- Full suite: 5717 passed of 6138, 60/60 Super Emerald tests. Only failure: "Item descriptions fit" (Rydel's bike text, already failing). "AI thinking time (doubles, no flags)" passes again (1.18.0 speeds up the AI).
+
+### Played in mGBA (test ROMs with a warp or a battle started from a map script)
+- Double battle (Twins Gina & Mia) with status moves: Will-O-Wisp burn, burn damage, Growth, Absorb, sleep from disobedience (Lv 30, no badges: `B_OBEDIENCE_MECHANICS` unchanged).
+- PWT: a paused challenge resumes; save, walk to the room, opponent card, "Ready to start", arena intro, 6-against-6 battle against Lorelei, a faint and the party menu.
+- Hoenn Safari Zone: without a Pokéblock Case the attendant refuses (Emerald behaviour); with one, the player pays and enters the Safari Zone. Not reached: a Safari encounter.
+- TV with no show on the air: "Dad might like this program", then the TV closes. Not reached: a show on the air.
+- Note: an NPC added to a map is missing when a save made inside that same map is loaded (objects come from the save); it appears after leaving and entering again. Goldenrod Pokémon Center's Psychic is in the map file.
+- Test ROMs are not committed. A battle started from a map script with `LOCALID_NONE` shows an `applymovement` error screen (press START to continue); real trainers start from their own object and do not.
+
+## Pass 26: Pokémon Mansion Hotel, Lorelei's Sevii teams, no assert screens (10 Dec 2026)
+
+### Pokémon Mansion Hotel (Cinnabar Island)
+The user redrew the four floors (commit cf7e1558d1: layouts, `building_frlg` and `pokemon_mansion_frlg` tilesets, warps). The story: Agatha left the Elite Four, came to Cinnabar after the eruption, met the mansion's old owner and turned the ruin into the Pokémon Mansion Hotel, the start of the island's rebuilding.
+- Region map name: "Mansion Hotel" (16-character limit). Dialogue says "Pokémon Mansion Hotel".
+- Removed the old secret-switch `OnLoad` scripts on all floors: with `FLAG_POKEMON_MANSION_SWITCH_STATE` set in an old save they would have drawn the old gates over the new layout. `data/scripts/pokemon_mansion.inc` stays (no map calls it); its texts stay in the 2F script.
+- Removed the seven Burglar/Scientist trainers and all wild Pokémon (8 tables). Every species of those tables is found elsewhere (checked).
+- Kept the item balls and hidden items. Statues and diaries are now a plaque, a vase, a guest book, a postcard, a portrait, crates and a staff roster.
+- Ground floor: bellhop, 12 guests from Kalos, Alola, Galar, Johto, Sinnoh, Paldea, Unova and Cinnabar, a waiter and a waitress in the dining room, and a maid.
+- First floor: 6 guests in the bedrooms, 2 maids and the terrace guests (below).
+- Top floor: the great hall with the book "The Rebirth of the Mansion" (3 pages), readers, a painter, the mansion's old owner, a maid, and Agatha's room.
+- Basement: cook, chef and a second cook in the kitchen, a porter in the storeroom, a maid in the laundry, a waiter and a waitress on break, and a cook who talks about the macarons that vanish from the back storeroom (Victini, `SE_EventScript_Leg_VICTINI`, unchanged).
+- Agatha (`TRAINER_AGATHA_HOTEL`, Lv 71-74): Spiritomb, Banette, Marowak-Alola, Chandelure, Mimikyu, Gengar. Five of six differ from her PWT team (Gengar is her signature). After the battle she mentions the little guest in the cellar.
+- Terrace guests (user's request): 24 trainers, 3 per region (Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Paldea), Lv 59-61, 3-4 Pokémon each. Each day `SE_HotelSelectGuests` (`src/se_hotel.c`) draws five regions with the daily seed and one guest of each; the five terrace objects use `OBJ_EVENT_GFX_VAR_0-4`. Each one battles once a day (`FLAG_DAILY_SE_HOTEL_GUEST_0-4`, 0x3254-0x3258, cleared in `DoDailyEvents`). They are talked to, not sight trainers (their trainer changes each day).
+- New Kanto trainer IDs 1488-1513 (FRLG numbering 624-649); `TRAINERS_COUNT_FRLG` 650 of 768, so no new save space.
+- Staff sprites: `SINNOH_WAITER`, `SINNOH_WAITRESS`, `SINNOH_MAID`, `COOK`, `COOK_HNS`, `CHEF`, `SINNOH_WORKER`.
+
+### Lorelei
+- PWT (`tools/sfr/se/pwt_roster.py`, regenerated with `pwt_gen_data.py`, which now accepts an optional ability field): Alolan Ninetales (Snow Warning, Aurora Veil) and Alolan Sandslash (Slush Rush) replace Dewgong and Slowbro; Cloyster, Jynx, Lapras and Walrein stay.
+- Four Island house: after the Rocket quest (`VAR_SE_ROCKET_QUEST` >= 7) she offers a battle once (`TRAINER_LORELEI_HOUSE`, Lv 74-78): Ninetales-Alola, Sandslash-Alola, Crabominable, Dewgong, Slowbro, Lapras. Three of six are not in her PWT team.
+
+### No assert screens
+- `include/assertf.h`: unless `SE_ASSERT_SCREENS` is 1, a resumable `assertf`/`errorf` takes its recovery path silently, as in a release build, and the debug menu stays. Fatal errors still stop. Tests unchanged.
+
+### Checks
+- Played (mGBA, Johto save in Goldenrod with test ROMs that warp): tour of the four floors (NPCs and colours correct), a terrace guest (Carmen of Unova, that day) talks and battles, Agatha's story, question and battle with the boss transition. A missing-object `applymovement` (the old blue screen) now goes on without a screen.
+- Prepared: Lorelei's Four Island battle (same script pattern as Agatha's; needs the Rocket quest done).
+- Source: teams checked from the `.party` files (the test build has no game trainer data). Tests: `test/se_mansion_hotel.c` (five regions per day, guests change over 30 days, once a day, no wild Pokémon); 64/64 SE tests.
+
+### Old mansion references (follow-up, 10 Dec 2026)
+- Source: searched every Kanto/Sevii map script, `data/text` and `src` for the old mansion ("burned-out", "abandoned", "Pokémon Mansion"). Three texts still described the ruin and now mention the hotel: the Cinnabar Island NPC (`CinnabarIsland_Text_ScientistsExperimentInMansion`), the trainer in the Cinnabar Pokémon Center (`..._Text_CinnabarGymLocked`) and Swimmer Missy on Route 20 (`Route20_Text_MissyPostBattle`). All lines fit 208 px.
+- No other references: the Lab, Mr. Fuji, the Fame Checker and the Sevii islands don't mention the mansion; "Celadon Mansion" is a different building.
+- Played: not yet (text only).
+
+## Pass 27: Kukui's expedition in Sevii, Z-Moves, Tapus and Ultra Beasts (10 Dec 2026)
+User's request (block "Sete" of three). New characters drawn by the user: Kukui, Burnet, Hau, Mallow, Lana, Olivia, Mina, Gladion, Lusamine (plus Hop, Leon and Magnolia for the next blocks).
+
+### Graphics
+- `tools/sfr/se/convert_alola_gfx.py` converts the user's RPG Maker sheets (4x4 frames of 32x48, drawn at 2x; checked: 2x2 blocks match except a few detail pixels) into 9 frames of 16x32 with one 16-colour palette each (`graphics/object_events/pics/people/se/`, `palettes/se/`), and the 80x80 large sprites (Leon's 160x160 is 2x) into 64x64 trainer pics with 16 colours (`graphics/trainers/front_pics/se/`). The user chose to reduce them to 64x64. Magnolia has no large sprite (she doesn't battle).
+- 12 overworlds `OBJ_EVENT_GFX_SE_*` (appended before `NUM_OBJ_EVENT_GFX`, palette tags 0x1277-0x1282) and 11 trainer pics `TRAINER_PIC_SE_*`. New trainer classes: Captain, Kahuna, President.
+- Speaker names go in the namebox: every line starts with the coloured `Name:` prefix that `SE_MoveSpeakerNamesToNamebox` moves into the box. Agatha's hotel lines (pass 26) used a plain prefix and now use the namebox too.
+
+### Save data
+- Flags 0x2600-0x2646 (`include/constants/flags_se_sevii.h`, free part of the Johto extended block, never set by older saves); vars `VAR_SE_ZQ_STATE` 0x5062 and `VAR_SE_ZQ_KUKUI_CRYSTAL` 0x5063 (extended vars). 9 new Kanto trainers 1514-1522 (FRLG numbering 650-658, `TRAINERS_COUNT_FRLG` 659 of 768): no new save space.
+- `B_FLAG_NO_WHITEOUT` = `FLAG_SE_NO_WHITEOUT` (0x2630), set only around Hau's practice and Kukui and Burnet's double battle; the party is healed after both.
+
+### The story
+- One Island: when the player is on the island and hasn't met the expedition (`VAR_SE_ZQ_STATE` 0, not during Bill's first-arrival scene), Hau calls out by the harbor: YES, he leads the player into House2; NO, he runs ahead. The old man by the harbor points at the house until the introduction. The introduction runs on entering House2 whatever the state (direct entry, a save from before this update, or after Hau): Burnet explains how Alolan forms settled in Sevii (ships from Alola, as the harbor sailor says), Kukui explains Z-Moves (crystal held, move of the same type, Z-Power Ring, once per battle, START in the move menu), gives the Z-Power Ring and the first crystal, and Burnet presents the four trials. A full Bag keeps the gift pending with Kukui.
+- Kukui's first crystal is one of the three One Island crystals: Firium Z or Rockium Z if the party has damaging moves of that type (the most moves wins), Normalium Z otherwise. `VAR_SE_ZQ_KUKUI_CRYSTAL` records it; Mt. Ember's item ball and Olivia's reward give the two others (`SE_ZQ_PickPrimaCrystal`/`MarkPrimaCrystal`), in any order.
+- Hau waits by House2's door: he checks that a party Pokémon holds a type Z-Crystal and knows a damaging move of its type (explains how to GIVE it, or which type is missing), then battles with his own Z-Move (Raichu-Alola @ Electrium Z). Can be put off, repeated after a loss (no white-out) and after a win.
+- House2: the lass who lived there now stands outside. Kukui keeps the Alolan starters as an option of his menu (`SE_EventScript_Starters_ALOLA` unchanged: three Pokémon, room check, `FLAG_SE_GIFT_STARTERS_ALOLA`, so a save that already got them keeps them). The wall map and Burnet list the trials left; after the report they show the guardians and anomalies; Burnet's notes on the table add hints.
+- Each trial: a question about the place (Berry, Pokémon, move or painting; a wrong answer can be retried), then a battle (Lv 60-63, the captain's Z-Move on the last Pokémon). The crystal is given after the win; with a full Bag it waits for the next talk. Any order.
+- Report: Burnet, with the four trials done, sets `FLAG_SE_ZQ_REPORTED` (`VAR_SE_ZQ_STATE` 3): the Tapus and the Ultra Beasts appear, Lusamine moves to Cape Brink, and Kukui offers the double battle. Lusamine, Gladion and the double battle are not needed for the report.
+- Kukui and Burnet (`trainerbattle_two_trainers_sn`, no white-out): Kukui attacks with Lycanroc @ Rockium Z, Incineroar (Fake Out, Intimidate) and Braviary (Tailwind); Burnet supports with Musharna (Trick Room, Helping Hand, Reflect), Comfey (Floral Healing, Helping Hand) and Alolan Ninetales (Aurora Veil). Repeatable; the first win gives a Gold Bottle Cap.
+- Lusamine: Two Island, by the market, until the report; then Cape Brink, beside the anomaly where Nihilego now rests, with hints about the other Ultra Beasts and an optional battle (Lv 67-69, Milotic @ Psychium Z); first win: Psychium Z.
+- Gladion: Five Island once Team Rocket's case is closed (`VAR_SE_ROCKET_QUEST` 7); talks about the expedition and Lusamine; optional battle (Lv 64-66, Silvally @ Darkinium Z); first win: Darkinium Z.
+
+### The 18 type Z-Crystals
+| Island | Crystal | Where |
+|---|---|---|
+| One | Normalium / Firium / Rockium | Kukui's gift (suits the party), Mt. Ember exterior item ball (45,27), Olivia's trial (Mt. Ember, 24,32) |
+| Two | Electrium Z | Cape Brink item ball (6,13) |
+| Two | Psychium Z | Lusamine's first win (Cape Brink, after the report) |
+| Three | Grassium Z | Mallow's trial (Berry Forest, 41,36) |
+| Three | Buginium Z | Berry Forest item ball (29,19) |
+| Three | Poisonium Z | Bond Bridge item ball (58,10) |
+| Four | Waterium Z | Lana's trial (by Icefall Cave, 37,13) |
+| Four | Icium Z | Icefall Cave, back room item ball (9,14) |
+| Four | Dragonium Z | Four Island item ball (19,15) |
+| Five | Darkinium Z | Gladion's first win (Five Island, after the Rocket quest) |
+| Five | Ghostium Z | Lost Cave, room 4 item ball (5,5) |
+| Six | Groundium Z | Ruin Valley item ball (35,31) |
+| Six | Steelium Z | Pattern Bush item ball (20,15) |
+| Seven | Fairium Z | Mina's trial (Seven Island, 17,10) |
+| Seven | Flyinium Z | Sevault Canyon item ball (10,50) |
+| Seven | Fightinium Z | Seven Island karate fan (12,10): show a Pokémon that knows a Fighting move |
+No species crystals were added (their moves and animations were not checked).
+
+### Tapus and Ultra Beasts
+- Before: all 4 Tapus and the Ultra Beasts were static encounters from `se_dexfill`, shown after the Sinnoh League (`IsObjectTemplateHidden`). Tapu Koko and Tapu Lele were both at Cape Brink.
+- Now they also need Burnet's report (`SE_ZQ_IsGatedLegend`). A caught one stays caught (its flag hides it everywhere), so older saves keep their captures; those not caught yet wait for the report.
+- Moved: Tapu Koko Cape Brink → Kindle Road (13,51); Tapu Lele Cape Brink → Memorial Pillar (11,45); Nihilego Treasure Beach → Cape Brink (9,35), Lusamine's anomaly. Unchanged: Tapu Bulu (Berry Forest), Tapu Fini (Treasure Beach), Kartana (Berry Forest), Buzzwole and Pheromosa (Pattern Bush), Xurkitree and Celesteela (Water Path), Guzzlord and Stakataka (Sevault Canyon), Naganadel (Sevault Canyon entrance), Poipole (Treasure Beach), Blacephalon (Mt. Ember summit). Cosmog and Necrozma (Ruin Valley) are not part of the gate.
+- Retries: fleeing or knocking one out leaves the object in place (the flag is only set on a catch), so it is there again on re-entering the map; after a catch the object is removed and its flag saved, so it can't come back after saving, loading or changing maps.
+
+### Checks
+- Played (mGBA, new save with a test ROM that sets flags and warps; Lv 90 test party): Hau by the harbor, YES (led into the house) and NO (runs ahead, then direct entry with Hau inside); the full introduction (Z-Power Ring and Firium Z chosen for a party with two Fire moves); Hau's practice with Firium Z held: Garchomp used Inferno Overdrive, Hau's Raichu came next; Mallow's trial: wrong answer, right answer, battle start; Burnet's report; Kukui's menu (four options) and the double battle against Kukui and Burnet; the Mt. Ember ball gave Normalium Z when Firium was Kukui's; visibility tour before and after the report (Lusamine in town then at the cape, Nihilego and Tapu Koko only after, Tapu Lele at the Memorial Pillar, Gladion only with the Rocket quest done, the four captains).
+- Prepared: Lana's, Olivia's and Mina's trials (same script as Mallow's), Lusamine's and Gladion's battles and rewards, the other item balls, full-Bag paths.
+- Source: `test/se_zquest.c` (One Island crystals in every order, trial count, gate, object states).
+
+## Pass 28: Dynamax in Sinnoh's Battle Park (10 Dec 2026)
+User's request (block "Dinamax" of three). Characters: Magnolia (overworld only), Hop and Leon (pass 27 graphics).
+
+### Engine
+- `B_FLAG_DYNAMAX_BATTLE` = `FLAG_SE_DYNAMAX_BATTLE` (0x2500): the player can Dynamax only while it is set. Set around Hop's and Leon's battles and while the Battle Tower's Dynamax challenge is loaded; cleared after those battles, when the challenge data is swapped out (talking to the normal counters, leaving to the Battle Park) and on any white-out (`DoWhiteOut`).
+- Opponents: party trainers Dynamax only with `Dynamax Level` in their `.party` entry (unchanged engine rule; Hop's Rillaboom and Leon's Charizard). Facility trainers (`battle_frontier.c`) may Dynamax while the flag is set (Dynamax challenge, PWT formats in the next pass); one per battle, as for the player.
+- Gigantamax: `P_GIGANTAMAX_FORMS` stays FALSE (ROM space); `SE_GMAX_CHARIZARD` enables only Charizard's Gigantamax form (species entry, graphics, form tables). ROM 98.90%.
+- Flags 0x2500-0x2512 (`include/constants/flags_se_galar.h`), vars 0x5064-0x5068 (Dynamax challenge records). Trainers `TRAINER_SE_HOP_BATTLE_PARK` 2703 and `TRAINER_SE_LEON_BATTLE_PARK` 2704 (`SE_SINNOH_TRAINERS_COUNT` 52 of 1024): no new save space.
+
+### Story
+- Fight Area, after the Sinnoh League: Magnolia calls the player near the Battle Park entrance (first visit after the League, or talking to her), explains Dynamax (bigger, more HP, Max Moves for three turns, back to normal when switched out, once per battle, only where the energy allows it), gives the Dynamax Band and walks into the Battle Park.
+- Battle Park: Magnolia (explains again, mentions the Dynamax challenge) and Hop. Hop explains when to use it, Max Guard and switching, then the practice battle (both sides can Dynamax; his Rillaboom does). Can be put off and repeated after a loss (no white-out, party healed). After the first win Leon walks in.
+- Leon's exhibition (Lv 92-95: Aegislash, Dragapult, Haxorus, Seismitoad, Mr. Rime, Gigantamax Charizard). Repeatable; first win: Ability Patch. His PWT teams (next pass) are different.
+
+### Battle Tower Dynamax challenge
+- The singles counter of Sinnoh's Battle Tower asks "Single Battles / Dynamax Challenge" once the player has the Dynamax Band (the records board too). The challenge runs the normal single-battle scripts; its streaks and records (Lv 50 and Open) live in `VAR_SE_DMAX_TOWER_DATA` and are swapped into the singles slot while `FLAG_SE_TOWER_DATA_DMAX` is set (`SE_UseDmaxTowerData`/`SE_UseNormalTowerSlot`, `frontier_util.c`). The doubles counter, the normal singles choice and the Battle Park (before the Sinnoh/Hoenn swap) swap them back. A challenge saved halfway keeps the flag in the save.
+
+### Checks
+- Played (mGBA, test ROM): Magnolia's scene and the Dynamax Band; Hop's intro and practice battle (the player Dynamaxed: "Time to Dynamax!", Max Quake / Max Flare, HP raised); a Gigantamax Charizard in the player's party: "Time to Gigantamax!", G-Max Wildfire with the Gigantamax sprite; Leon's offer and battle start (Aegislash); the tower counter's new menu and the Dynamax challenge's rules text, then the normal single-battle flow.
+- Prepared: Leon's Gigantamax (same form as above, AI Dynamax via `Dynamax Level`), the challenge's battles and records.
+- Source: `test/se_dynamax.c` (records swap round trip, objects in order). `make check TESTS="SE"`: 69/69. `make check-se`: 0 problems. ROM CRC32 1C555384.
+
+## Pass 28b: Sevii and Dynamax fixes asked after review (10 Dec 2026)
+- Trial captains (Mallow, Lana, Olivia, Mina) are always on their maps now. Before Kukui's introduction (`VAR_SE_ZQ_STATE` < 2: Hau refused or never met) each one explains the Sevii challenge and sends the player to Kukui's house on One Island; no question or battle until then (`SE_ZQ_EventScript_<Captain>NotYet`).
+- Hau's greeting by the harbor: the player and Hau turn to face each other wherever the player came in from (`getdirectiontoface` + `turnobject`).
+- First visit to House2: Kukui (3,5) and Burnet (4,5) stand together in the middle of the room, facing each other, until the player leaves (`setobjectxyperm` in the map's OnTransition while state < 2). From the next visit they stand at their desks as before.
+- Magnolia is not Hop and Leon's grandmother: both are her assistants (Magnolia's, Hop's and Leon's lines).
+- Played (mGBA, test ROM): Hau greeting from the side (both turned), House2 first visit with the professors together, Mallow before the introduction (the whole message). Source: `test/se_zquest.c` updated (captains always shown).
+
+## Pass 29: PWT, Galar and Alola guests and the Standard / Tactical / Free formats (10 Dec 2026)
+User's request (block "PWT" of three). The cup decides who you face, the format decides the gimmick rules.
+
+### Roster (tools/sfr/se/pwt_roster.py, pwt_variants.py; generated src/data/battle_frontier/se_pwt.h)
+- Leon (Champion, region Galar): CHAMPIONS CUP team Aegislash, Dragapult, Haxorus, Seismitoad, Rhyperior, Gigantamax Charizard; WORLD CUP team Mr. Rime, Inteleon, Duraludon, Galarian Weezing, Toxtricity, Gigantamax Charizard. The CHAMPIONS CUP now draws 7 of 9 champions.
+- WORLD CUP guests (rank G): Hop (Galar), Hau (Aloraichium Z), Mallow (Grassium Z), Lana (Waterium Z), Olivia (Rockium Z), Mina (Fairium Z), Gladion (Lucarionite and Darkinium Z). Teams designed for Super Emerald (to review).
+- 8 new trainers appended at the end of `SE_PWT_TRAINER_*` and `FACILITY_CLASS_SE_*` (same order; saved bracket ids unchanged). Regions `SE_PWT_ALOLA` 6 and `SE_PWT_GALAR` 7. `pwt_gen_data.py` gained a 7th field `GMAX` (Gigantamax factor). `check-se` now also checks that both enums follow the roster.
+- 894 PWT sets in total. The chosen cup still picks the team list (`SE_FrontierTrainerList`), so a resumed tournament loads the same teams.
+
+### Formats (VAR_SE_PWT_FORMAT 0x5069)
+- Lobby: cup, then format (STANDARD / TACTICAL / FREE / Rules / Cancel), then a summary with the cup, the format, its rules and the key items the player still lacks (Mega Ring, Z-Power Ring, Dynamax Band), then YES/NO before the party is entered. NO goes back to the format menu.
+- STANDARD = the rules so far (Mega Evolution and Z-Moves, no Dynamax). Old saves in the middle of a tournament read 0 = Standard.
+- TACTICAL: one of Mega Evolution, Z-Move or Dynamax per trainer and battle. In doubles both Pokémon share it: the partner's pending choice already blocks the other (move menu and AI), and at activation the first one to go uses it up (`SE_PwtTacticalGimmickSpent`, `TryActivateGimmick`). Cancelling a choice clears it (engine), so the player can choose again.
+- FREE: one Mega Evolution, one Z-Move and one Dynamax per trainer and battle, on different Pokémon (engine rule: one gimmick per Pokémon).
+- Dynamax in TACTICAL and FREE: the player with the Dynamax Band (`CanDynamax` accepts `SE_PwtDynamaxAllowed`), the AI with its ace (the Gigantamax Pokémon if any, else its last one; `SE_PwtFillOpponentParty`). Same rules for both sides (`HasTrainerUsedGimmick`).
+- The rules come from the map (PWT) and the var: nothing to clear after a battle, they hold after saving and resuming, and the per-battle counters reset with every battle.
+
+### Checks
+- Played (mGBA, test ROM): lobby flow WORLD CUP → format menu → STANDARD and TACTICAL summaries, missing key items listed, confirmation, party entered.
+- Prepared: matches against the new guests; Leon's Gigantamax in the PWT.
+- Source: `test/se_pwt_formats.c` (format var and map; Tactical blocks Dynamax after a Mega Evolution and Free allows it, for the player and for the opponent; Tactical doubles share one gimmick). `make check TESTS="SE"`: 73/73. `make check-se`: 0 problems. ROM 98.92%, CRC32 7128146E.
+
+## Pass 30: Frontier Pass, BP exchange clerks and the Two Island specialties (10 Dec 2026)
+- FRONTIER PASS: the first PWT receptionist (singles or doubles) or Sinnoh Battle Tower receptionist the player talks to issues it if the player has none (`SE_EventScript_CheckFrontierPass`), and explains that the PWT, the Battle Park and the Battle Frontier are run by the same group and share Battle Points. Saves with BP but no pass get it on the next talk.
+- Battle Frontier reception: with a pass already, the greeter says so ("you've battled at the PWT in Johto or the Battle Park in Sinnoh") instead of issuing it; Scott's scene follows as before.
+- New BP exchange clerks (`data/scripts/se_bpshop.inc`), items that had no source in the game (not key items):
+  - PWT lobby (21,12): the six Power items 16 BP; Ability Shield, Clear Amulet, Covert Cloak, Loaded Dice, Punching Glove 32 BP; Safety Goggles, Protective Pads, Utility Umbrella, Room Service, Eject Pack, Terrain Extender, Adrenaline Orb, Binding Band 24 BP.
+  - Sinnoh Battle Tower lobby (21,5): Exp. Candy S/M/L/XL 2/4/8/16 BP, Dynamax Candy 8, the six feathers 1, Pomeg/Qualot/Hondew Berry 2, Jaboca/Rowap/Enigma Berry 8.
+- Two Island market: the regional specialties (Lava Cookie, Rage Candy Bar, Old Gateau, Casteliacone, Lumiose Galette, Shalour Sable, Big Malasada, Pewter Crunchies, Jubilife Muffin) in every stock level, from the first visit.
+- Played (headless mGBA, test ROMs): PWT receptionist issues the pass and the shared-points text; Frontier greeter with a pass; PWT clerk (BP window, menu, purchase of a Clear Amulet 40 → 8 BP); Battle Tower clerk welcome; Two Island market list with the specialties. `make check-se`: 0 problems. ROM 98.93%, CRC32 47A8094B.
+
+## Pass 31: STANDARD / TACTICAL / FREE in the Battle Towers and the Battle Dome; wall clock (10 Dec 2026)
+- User's choices: formats in the Hoenn and Sinnoh Battle Towers and Hoenn's Battle Dome; one streak per format; the Sinnoh Dynamax Challenge becomes FREE; the clock is set again at the wall clock at home.
+- Counters: singles and doubles counters of both towers and of the Dome ask for the rules (`SE_FMT_EventScript_ChooseFormat`: STANDARD, TACTICAL, FREE, RULES, CANCEL; summary with the missing key items; confirmation). Multi and link multi counters set STANDARD. The results boards ask which rules' records to show.
+- Records: `gSaveBlock3Ptr->seFormats` (at the end of SaveBlock3; old saves read zeros) holds the TACTICAL and FREE streaks, records and active streaks of each tower region and of the Dome (also its attempted/won flags). `SE_SetTowerFormat` / `SE_SetDomeFormat` swap them with the save's frontier fields; changing tower region and entering the PWT put the facility back on STANDARD first. A paused challenge keeps its format (lobbies don't swap when nothing changes).
+- Old Dynamax Challenge records (VAR_SE_DMAX_TOWER_DATA) move once into Sinnoh's FREE singles slot; FLAG_SE_DYNAMAX_BATTLE is cleared. The old specials still work (FREE / STANDARD).
+- Rules in battle: `SE_InFormatFacility` (PWT map, or Battle Tower / Dome battle type, not link; before the battle, the facility) for Dynamax and the TACTICAL limit; the AI Dynamaxes its ace in TACTICAL and FREE in every facility (`SE_ApplyFormatDynamaxAce`).
+- Wall clock (players' house 2F): after the first setting it asks "Would you like to set the time?"; the new time keeps the game's day (never before the last saved local time), for flash carts that lose the clock (Maggiorana, PokeCommunity).
+- Played (headless mGBA, test ROMs): Sinnoh tower singles counter → rules menu, TACTICAL summary, missing key items; wall clock question and the clock screen. Source: `test/se_dynamax.c` (tower formats round trip, regions, migration of the Dynamax records, Dome). ROM 98.93%, CRC32 726A9548.
+
+## Pass 32: TM/HM pocket and League ribbons (Raja's report, 10 Dec 2026)
+- TM/HM pocket: it had 64 slots (SaveBlock1) but the game has more than 100 TMs and HMs, so a full pocket refused new TMs ("Obtained the TM53! … Too bad! The Bag is full", Route 226). The pocket now lives in SaveBlock3 with 120 slots (`seTMsHMs`); `SE_MoveTMHMPocket` moves an old save's 64 slots there once when the game continues (new games start there). SaveBlock3 is 1516 of 1624 bytes.
+- League ribbons: besides Hoenn's Champion Ribbon, every Pokémon in the party gets a ribbon on entering the Hall of Fame of the Johto League (first Indigo Plateau Hall of Fame), the Kanto League (the rematch after the eight Kanto badges) and the Sinnoh League (`SE_GiveLeagueRibbon`). They use the unused gift ribbon slots Marine, Land and Sky; the PokéNav names them "JOHTO / KANTO / SINNOH LEAGUE CHAMPION RIBBON". Pokémon that were already in the Hall of Fame get them the next time they enter it.
+- Played (headless mGBA): an old save continues and the bag's pockets open (TM pocket empty in that save). Source: `test/se_bag.c` (move of the pocket, once, pointers).
+- Also: `SE_InFormatFacility` now also needs a Battle Tower / Dome map outside battle (VAR_FRONTIER_FACILITY is 0, the Tower, everywhere else); `ClearBag` also empties the new pocket.
+- Prepared: the three League ribbons on entering each Hall of Fame (not played through).
+- Source: `test/se_bag.c`; `test/bag.c` (every TM and HM fit). `make check TESTS="SE"`: 78/78. `make check-se`: 0 problems. ROM 98.94%, CRC32 479C9DBD.
+
+## Pass 33: more tourists on Cinnabar Island (11 Dec 2026)
+- Cinnabar is a tourist island because of the Pokémon Mansion Hotel, but only a few people were outside. Twelve new NPCs, all on walkable land (Bill and the Seagallop are disabled on this map): a sunbather (18,30), a fisherman (34,30) and a Tuber (27,29) on the beach; a camper on the west path (5,13); an old couple on the north path (24,3)/(25,3); a tourist from Hoenn (13,26) and a man on the street (21,26); a lass looking at the hotel (12,11); a youngster on the east path (41,12); on the east beach a woman enjoying the breeze (41,25) and a boy (39,29).
+- Played (headless mGBA, test ROM): the street and the beach with the new people; the man's text. Text widths checked (208 px). `make check-se`: 0 problems. ROM CRC32 369EC9DF.
+
+## Pass 34: bigger Items and Key Items pockets (11 Dec 2026)
+- Key Items had 30 slots, but the game gives about 50 key items that are kept (tickets, rods, charms, Mega Ring, Z-Power Ring, Dynamax Band, wings, Poké Flute, VS Seeker…); a full pocket would say "The Bag is full" and block story events that check for space first. Items also had only 30 slots.
+- Items now have 80 slots and Key Items 64 (`seItems`, `seKeyItems`, appended at the end of SaveBlock1: 15700 of 15872 bytes). `SE_MoveItemPockets` moves an old save's 30 + 30 slots there once when the game continues (`seItemPocketsMoved`; new games start there). `ClearBag` and Wally's tutorial bag use the new pockets.
+- Link battles (`LoadPlayerBag` / `SavePlayerBag`) now also back up and restore the three moved pockets (Items, Key Items, TMs/HMs), so the encryption-key change after a link battle can't scramble their quantities.
+- Played (headless mGBA): the user's old save continues; its Potion is in the Items pocket and every pocket opens. Source: `test/se_bag.c` (move once, pointers and capacities; 64 different key items fit). `make check TESTS="SE"`: 80/80. `make check-se`: 0 problems. ROM CRC32 79031617.
+
+## Pass 35: STANDARD / TACTICAL / FREE belong to the challenge entered (11 Dec 2026)
+- Problem: outside battle the rules came from VAR_SE_PWT_FORMAT, which the counters' menu (choice, preview, cancel) and the results boards also wrote, and inside a Tower / Dome / PWT map a format counted as active with no challenge entered. Looking at another format's records swapped that format's records in and left it as the "current" one.
+- Now three things are kept apart:
+  - Chosen: VAR_SE_PWT_FORMAT is only the menu's choice. The counters no longer load records.
+  - Entered: `tower_init` / `dome_init` call `SE_CommitTowerChallengeFormat` / `SE_CommitDomeChallengeFormat` before anything reads the streaks or makes an opponent. They load the chosen format's records (Tower: its region; Hoenn's Dome; not the PWT, which has one set of records) and keep the format in the new VAR_SE_FMT_CHALLENGE (0x506A, format + 1). Tower Multi and Link Multi are always entered in STANDARD.
+  - Looked at: the results boards ask which records, `SE_ViewTowerRecords` / `SE_ViewDomeRecords` load them for the window and `SE_EndView…` restore the format that was loaded before.
+- `SE_ActiveFormat()` returns SE_PWT_FORMAT_NONE unless a challenge is in progress (`challengeStatus` SAVING or PAUSED, VAR_FRONTIER_FACILITY Tower or Dome) and the player is in its facility (PWT, Tower or Dome maps) or in one of its battles (Tower / Dome battle type, not link). Then it returns the entered format, so STANDARD active and "no challenge" are different. Winning, losing, retiring or quitting without saving (WON / LOST / cleared status) end it, even in the lobby. The rules for Dynamax, the TACTICAL limit and the AI's Dynamax ace all use it, for both sides.
+- Resuming a paused challenge (lobby `ResumeChallenge` of the Towers, the Dome and the PWT) calls `SE_ResumeChallengeFormat`: the entered format's records are loaded again.
+- Older saves: without VAR_SE_FMT_CHALLENGE the entered format is the records slot loaded (Tower / Dome; before this change the counter loaded it when choosing) or, in the PWT, VAR_SE_PWT_FORMAT.
+- Played (headless mGBA, test ROMs with a probe reading `SE_ActiveFormat()` every overworld frame):
+  - Hoenn Tower: lobby before entering NONE; TACTICAL previewed, then NO and CANCEL: NONE, records untouched; TACTICAL entered (party, save): TACTICAL in the lobby and the elevator; game reloaded without saving: "didn't save" → NONE with the player still in the lobby.
+  - Hoenn Tower with a TACTICAL Lv. 50 singles streak of 5 (set by the test hook): FREE singles records on the board (FREE loaded, streak 0), closing it brings back TACTICAL with the streak of 5 and no active format; entering TACTICAL: TACTICAL active in the battle room, streak still 5.
+- Source: `test/se_format_lifecycle.c` (10 tests: the four facilities × three formats before and after entering; retiring, winning, cancelling, pausing, leaving and resuming; FREE records and a TACTICAL streak; Multi in STANDARD; in battle the battle type decides; the first and later opponents' Dynamax ace; older saves), `test/se_pwt_formats.c` (battles: TACTICAL limit for player and AI, singles and doubles, FREE allows one of each). `make check TESTS="SE"`: 90/90. `make check-se`: 0 problems. ROM CRC32 67367740.
+
+## Pass 36: a capital letter after a colon (11 Dec 2026)
+- User's rule: after ":" the next word always starts with a capital letter. 44 places in the game's texts (scripts, Canalave Gym lifts, PWT and Battle Frontier rules, Wonder Trade, Z-quest, Pal Park…) and five in C strings (move relearner, save error, Latios/Latias orb description, a Pokédex entry). A word that starts with a placeholder ({STR_VAR_1}, {PLAYER}…) is left as it is. No changed line is wider than 208 px.
+- `make check-se`: 0 problems. ROM CRC32 FC71AC0A.
+
+## Pass 37: under Sinnoh's cycling bridges (Raja's report, Route 227, 11 Dec 2026)
+- Problem (video): from the grass, the player stepped sideways onto the middle of a cycling bridge (multi-level rail tiles), so he was under it. From there he could go along the bridge, which looked like riding the rail, until he hit the raised ends. On the bike he couldn't turn sideways (the vertical rail rule) or get off ("You can't dismount your BIKE here"), so he was stuck. The same happened on both rails of Route 227.
+- Under a bridge (`SE_IsPlayerUnderCyclingBridge`: player below elevation 4 on a multi-level tile):
+  - The bridge can only be crossed, not followed along: `CheckAcroBikeCollision` blocks movement in the rail's direction.
+  - The bike can face any direction (`CanBikeFaceDirOnMetatile`).
+  - The bike can be put away (`ItemUseOutOfBattle_Bike`).
+  - The Combined Bike can switch modes.
+  - On top of the bridge, and on Hoenn's rails, nothing changes.
+- Map check: on Routes 212 South, 227 and 228 no ground area becomes unreachable. Only the bridge tiles themselves can no longer be walked along from below.
+- Played (headless mGBA, test ROMs, Route 227):
+  - Acro Bike from the top of the west rail (22,17): rides down over the bridge to the lower plateau.
+  - From the grass at (21,25), under the bridge, on foot and on the bike: up and down blocked, getting off the bike works, turning and leaving sideways works.
+- `make check TESTS="SE"`: 90/90. `make check-se`: 0 problems. ROM CRC32 59FD0CFA.
+
+## Pass 38: Sevii expedition encounters, Dynamax aces and Magnolia's Battle Tower directions
+- Burnet's report unlocks the four Tapus and the Ultra Beasts in Sevii independently of the Sinnoh League. Captured encounters stay hidden. Other encounters in the Sinnoh League-gated group still need that victory.
+- In TACTICAL and FREE, the PWT, Towers and Dome prefer an eligible Gigantamax Pokémon or the last eligible party member. Mega Stones and Z-Crystals stay equipped and prevent their holders from being picked. A team with no eligible Pokémon has no Dynamax ace.
+- Magnolia now points players to the Battle Tower's FREE rules and that format's separate records.
+- Automated regression coverage: before and after Burnet's report on a save without the Sinnoh League flag, a captured Tapu, and an encounter still gated by the league. Ace selection covers a teammate with a Z-Crystal, eligible Gigantamax priority and a team with no eligible Pokémon.
+- Checks: ROM compiled (98.95%, CRC32 81C1005B), `make check-se` equivalent via `tools/sfr/se/check_project.py`: 0 problems, `make check TESTS=SE`: 91/91. Full in-game routes were not replayed.
+
+## Pass 39: Hau's Z-Move practice and Lusamine's Nihilego dialogue
+- Hau checks for the Z-Power Ring before offering the first practice battle. He directs the player to Kukui when the ring is missing. A Pokémon with a matching damaging move must be conscious and have PP left for that move.
+- Lusamine acknowledges a caught Nihilego at Cape Brink and continues to give hints about the other Ultra Beasts. Her optional battle and reward remain available.
+- Checks: ROM compiled (98.96%, CRC32 CB2C799C), project audit 0 problems, `make check TESTS=SE` 92/92. Regression test covers pending ring, fainted holder, depleted PP and a ready teammate. The two conversations were not replayed manually.
+
+## Pass 40 — Safari Warden and post-Hoenn review
+
+- The Fuchsia Safari Warden checks for Gold Teeth in the Bag and room for the Big Nugget. The exchange consumes the teeth and records completion only after the reward is added. An already completed exchange keeps its saved state.
+- Prepared test in mGBA using the compiled script and Bag routines, with text and fanfares skipped. The pickup flag alone does not grant the reward. A full Items pocket leaves the teeth and the exchange pending. Freeing space allows the player to get exactly one Big Nugget. ROM CRC32 C42115B1. The project checker reported zero problems and all 92 SE tests passed.
+- Repository-wide static coverage included 5,122 map script entry points, 1,579 maps, 4,546 warps, 9,014 object placements and 590 hidden items. The manual review focused on post-Hoenn progression, retryable ferry passes, Kanto and Sevii quest state, and the four Pokémon Mansion Hotel floors and Cinnabar's other maps. All 26 hotel warps had valid configured destination indices. Static coverage did not include a continuous playthrough.
+
+### Findings from this pass
+
+- **Hotel cellar and third floor.** The cook and Agatha direct the player to Victini even if the player visited Kanto first and has yet to beat the Sinnoh League. After capture, the cook updates his dialogue, but Agatha keeps pointing to the cellar. See `PokemonMansion_B1F_Frlg/scripts.inc`, `PokemonMansion_3F_Frlg/scripts.inc` and `SE_ShouldHideLegend` in `src/se_zquest.c`.
+- **Hotel terrace rotation.** On continuing after a date change, the RTC updates the daily seed and clears daily battle flags. The saved map loads with the previous guest selection because the draw runs at the map transition. If the player battles a saved guest before leaving the floor and returning, the guest drawn for the new day can inherit the spent battle for that terrace slot. This path was traced in `src/clock.c`, `src/overworld.c`, `src/fieldmap.c`, the 2F map scripts and `src/se_hotel.c`. A full two-day save and reload in mGBA remains to be run.
+- **Hidden Sinnoh items.** The map and collision data show no ordinary adjacent approach to the following items. Coordinates are zero-based. In-game collection attempts remain to be run.
+
+| Map | Item | Coordinates |
+|---|---|---|
+| Old Chateau dining room | Honey ×3 | (2, 0) |
+| Resort Area | Thunder Stone | (34, 16) |
+| Eterna Forest | Insect Plate | (70, 1) |
+| Route 210 North | Meadow Plate | (45, 3) |
+| Route 214 | Big Mushroom | (32, 40) |
+
+- Further collision candidates were found in Sunyshore City (Zap Plate), Route 208 (Star Piece) and Mt. Coronet 1F North (Energy Powder and Nugget). Verify interactions and access in mGBA before relocating these. The already reported Stark Mountain Ultra Ball remains a map edit for the user.
+
+## Pass 41 — Victini and rotating NPCs
+
+- Agatha and the cellar cook now match Victini's three encounter states. Before the Sinnoh League they continue with hotel dialogue. Once Victini appears, they give the cellar hint. After capture, they acknowledge that the guest is gone.
+- The hotel, Saffron Dojo and Valor Lakefront restaurant now populate their daily rosters when entering or continuing from a save. Active saved objects pick up the freshly selected graphics before their sprites are recreated. The restaurant previously never called its graphics setup, so its visible diners could disagree with the trainers picked for a table.
+- If the date changes while the player stays in one of these rooms, the NPCs direct the player to leave and return for the new roster. A stale hotel battle cannot consume a new day's slot. Returning on the same day preserves each venue's existing battle limits.
+- Prepared checks in mGBA exercised the compiled dialogue branches for all three Victini states and the changeover dialogue at all three venues. Four automated regressions exercise map-load roster and sprite refresh and the hotel's battle flags. All 96 SE tests passed. The project checker reported zero problems. ROM CRC32 BACF6A41.
+- The follow-up repeated the 5,122-entry script scan and screened the 3,205 warps in the imported Johto, Kanto, Sevii and Sinnoh map families for enclosed tiles. The flagged doors included scripted or one-way League and Trainer Tower transitions, dynamic or dummy exits, and elevator entries. No additional progression block was confirmed in that check.
+- Object placements are left for the map-editing pass. In Porymap the additional coordinates are `SunyshoreCity_sinnoh` (63, 50), `Route208_sinnoh` (5, 15), `MtCoronet_1F_North_Room1_sinnoh` (8, 35) and (16, 50), and `StarkMountain_Room2_West_sinnoh` (18, 74).
+
+## Pass 42 — Item payments and daily Sinnoh activities
+
+- Bag removal subtracts the outstanding cost from each stack. Previously it attempted to subtract the original cost from every matching stack, so a charge of three Red Shards from stacks of two and five could consume five. An unaffordable payment still leaves every stack intact.
+- The Solaceon News Press keeps the first species requested that day, even if the player sees new Pokémon, leaves the area or saves and continues. The daily rollover clears the request.
+- All 21 honey tree scripts now track individual trees. Slathering another tree preserves earlier ones. Daily rollover makes the pending trees ready, and triggering an encounter clears that tree only. An older save's pending tree is recovered when revisited.
+- Regression tests cover payment across stacks, the news request's daily reset and independent honey trees, including legacy save state. Hidden item coordinates from passes 40 and 41 are unchanged here.
+
+## Pass 38: graphics of the Alola captains and the Galar and Paldea leaders (11 Dec 2026)
+- New: `tools/sfr/se/convert_pwt_gfx.py` turns Oier's art (Alola, Galar and Paldea folders) into overworlds (9 frames of 16x32, own palette) and 64x64 front pics, with the same quantizer as `convert_alola_gfx.py`.
+  - Overworld sheets drawn at 4x are reduced by 4; the 1x ones with 32x48 frames are halved.
+  - Galar's front pics are cut from the strip of full-body sprites. Leon and the last figure, which has no overworld, are left out.
+  - Paldea's are cut out of their stained-glass cards: the background is whatever can be reached from the card's edge without crossing the thickened dark outline, and the light or golden halo is then peeled off.
+- 27 characters, each with an OBJ_EVENT_GFX_SE_*, a palette tag (0x1283-0x129D) and a TRAINER_PIC_SE_*:
+  - Alola: Ilima, Kiawe, Sophocles, Molayne, Kahili.
+  - Galar: Milo, Nessa, Kabu, Bea, Allister, Opal, Bede, Gordie, Melony, Piers, Marnie, Raihan, Avery, Klara.
+  - Paldea: Katy, Brassius, Iono, Kofu, Larry, Ryme, Tulip, Grusha.
+- Not used yet (expedition, PWT and visitors follow). Checked: the converted sheets and front pics, side by side with the art. The ROM grows by about 98 KB, to 99.24%. `make check-se`: 0 problems. ROM CRC32 3BB62665.
+
+## Pass 39: seven trials in Sevii (11 Dec 2026)
+- Seven trials, one per island, in any order after Kukui's introduction:
+
+| Island | Map and place | Leader | What the trial asks | Battle | Reward |
+|---|---|---|---|---|---|
+| One | Mt. Ember | Kahuna Olivia | (as before) | Rock | One Island crystal (Normal/Fire/Rock trio) |
+| Two | Cape Brink, by the beach at the entrance (11,36) | Sophocles, with Molayne (12,36) | Check his three sensors (north tip, west path, by the rocks), Molayne reads the results, then name the Pokémon behind the odd one (Oricorio) | Electric, Vikavolt @ Electrium Z, Lv. 60-63 | Electrium Z (was Cape Brink's item ball) |
+| Three | Berry Forest | Mallow | (as before) | Grass | Grassium Z |
+| Four | by Icefall Cave | Lana | (as before) | Water | Waterium Z |
+| Five | Five Island town, by the harbor (11,13) | Ilima | Ask the lady who looks after the meadow (8,9) which Alolan Pokémon settled there (Rockruff) | Normal, Gumshoos @ Normalium Z, Lv. 60-63 | Ghostium Z (was Lost Cave's item ball) |
+| Six | Ruin Valley, east entrance (45,11) | Kiawe | Look at the ring of scorched stones in the south (35,31), then name the type of the valley's Marowak (Fire and Ghost) | Fire, Alolan Marowak @ Firium Z, Lv. 61-63 | Groundium Z (was Ruin Valley's item ball) |
+| Seven | Seven Island | Mina | (as before) | Fairy | Fairium Z |
+
+- Z-Crystals: the 18 type crystals keep one source each.
+  - Three item balls moved to the new trials: Electrium (Cape Brink) to Sophocles, Ghostium (Lost Cave room 4) to Ilima, Groundium (Ruin Valley) to Kiawe.
+  - A save that already took one of them from its ball (FLAG_SE_ZC_*) gets a Bottle Cap from that trial instead.
+  - A full Bag leaves the prize waiting: the next talk gives it (flags FLAG_SE_ZC_GOT_ILIMA/KIAWE/SOPHOCLES).
+- Losing or leaving the trial keeps its progress (started, sensors checked, neighbour asked, ring seen), and the battle can be fought again.
+- Burnet:
+  - She lists the trials left, seven in all.
+  - Her report, with the Tapus, the Ultra Beasts and Lusamine at Cape Brink, now needs the seven trials.
+  - A save that already reported with four keeps everything it unlocked. Burnet then says three more friends came, lists the new trials left, and once the seven are done gives a closing word (FLAG_SE_ZQ_SEVEN_THANKED).
+  - The wall map counts seven, and the captains' "talk to Kukui first" lines and Kukui's double-battle line no longer say "four".
+- Kahili, of Alola's Elite Four, is on Bond Bridge near Three Island (93,10) after Kukui's introduction. She talks about birds that nest on the bridge pillars and, after the report, offers a battle (Flying, Lv. 66-68, any number of times).
+- Molayne offers a battle (Steel, Lv. 65-67) after Sophocles' trial.
+- New trainers: TRAINER_CAPTAIN_ILIMA/KIAWE/SOPHOCLES and TRAINER_ELITE_FOUR_MOLAYNE/KAHILI (Kanto ids 1523-1527, Smart AI).
+- Played (headless mGBA, test ROMs):
+  - Sophocles' whole trial: intro, the three sensors, Molayne's reading, the question, the battle won, the "done" line that only follows the prize.
+  - Ilima's whole trial: intro, the neighbour's clue, the question, the battle won, the "done" line.
+  - Kiawe's trial: intro and task, the ring's clue, the question, the battle won, the "done" line.
+  - Burnet with four trials left to the report; an old save that reported four (new friends and the list); an old save with seven (closing word); a new save with seven (report).
+  - Sophocles with the Electrium already taken from the old ball (Bottle Cap), and with a full Items pocket (prize waits).
+  - Kahili's talk, offer, NO and battle start. Sophocles before Kukui's introduction (sends the player to One Island).
+- Source: `test/se_zquest.c` (seven trials counted in any order, the sensors, Kahili hidden before the introduction). `make check TESTS="SE"`: 101/101. `make check-se`: 0 problems. ROM CRC32 418A073D.
+
+## Pass 40: PWT, Galar, Paldea and Alola cups and a bigger World Cup (11 Dec 2026)
+- Three new cups in the PWT lobby, after the Kalos one:
+  - GALAR LEADERS CUP: Milo, Nessa, Kabu, Bea, Allister, Opal, Bede, Gordie, Melony, Piers, Marnie and Raihan (12; 7 drawn each edition). Prize: Galarica Wreath.
+  - PALDEA LEADERS CUP: Katy, Brassius, Iono, Kofu, Larry, Ryme, Tulip and Grusha (8; 7 drawn). Prize: Booster Energy.
+  - ALOLA TRIALS CUP: captains Ilima, Lana, Kiawe, Mallow, Sophocles and Mina, kahuna Olivia, and the Elite Four Molayne and Kahili (9; 7 drawn). Prize: N-Solarizer.
+- Unlocks. The PWT had no unlock rule (every cup always open):
+  - Galar and Paldea are open whenever the World Cup is, so always.
+  - The Alola cup is listed only after Burnet's report (FLAG_SE_ZQ_REPORTED); old saves that already reported get it straight away.
+- WORLD CUP: every new star joins the pool (Galar and Paldea leaders, the Alola captains and Elite Four, and Avery and Klara, World Cup only). The old entrants stay; the 15 rivals of an edition are always different.
+- Teams (`tools/sfr/se/pwt_roster.py` = World team, `pwt_variants.py` REGIONAL = cup team, generated by `pwt_gen_data.py`):
+  - Each new star has a cup team and a different World team (another ace or strategy, none of the six sets shared). Examples:
+    - Nessa: Gigantamax Drednaw in the cup, rain with Kingdra in the World Cup.
+    - Raihan: Gigantamax Duraludon in sand, Mega Garchomp in the World Cup.
+    - Iono: Bellibolt in the cup, Mega Ampharos in the World Cup.
+    - Kiawe: Incineroar with Firium Z in the cup, Mega Charizard X in the World Cup.
+  - Mallow, Lana, Olivia and Mina get an Alola cup team (Lurantis, Wishiwashi, Alolan Golem and Granbull with their Z-Crystals); their old team stays their World team.
+  - Leon keeps his Champions and World teams.
+  - The 27 new stars have their own pre-battle, win and loss lines (easy chat, `SPEECH` in `pwt_variants.py`).
+- Integration:
+  - Facility classes FACILITY_CLASS_SE_ILIMA…GRUSHA in roster order, with their pic and class (Captain, Elite Four, Leader, Pokémon Trainer).
+  - The region bits of the roster are u16 now (Paldea is bit 8). New cup values 7-9, so old saves keep their VAR_SE_PWT_CUP.
+- Fixes found while testing:
+  - Lobby hang. The Dome's random results tree and the Tower's opponent mons skipped every mon past FRONTIER_MONS_HIGH_TIER (849) at level 50. Those tiers are indices of gBattleFrontierMons, and the PWT list now has 1230 mons, so a PWT trainer whose six mons all lay past 849 made `GetRandomFrontierMonFromSet` loop forever: entering the lobby with a fresh save gave a black screen. The tier check is skipped in the PWT.
+  - Prize flags. The Johto and Hoenn first-win prizes used flags 0x32E9/0x32EA, shared with the L menu's auto-run and infinite repel. They now have FLAG_SE_PWT_PRIZE_JOHTO/HOENN (0x2660/0x2661; an old save that already took them may get them a second time). The new cups use 0x2662-0x2664.
+  - Rival's info card. The panel with the six Pokémon was the Dome's, with the arrows of its three; the PWT uses its own tilemap (`tourney_info_card_tilemap_pwt.bin`, from `tools/sfr/se/pwt_info_card_tilemap.py`) with a plain panel in an almost-white sky blue (BG palette 4).
+- Played (headless mGBA, test ROMs; for the editions, the player's Pokémon kept level 100 and battled with the AI, test builds only):
+  - Lobby menu with the three new cups: scrolling, cancel with B, choosing Paldea (cup and level-50 messages, rules menu).
+  - Without the report the menu has no ALOLA TRIALS; with it, the cup is between Paldea and Champions.
+  - One edition won of each new cup: Paldea (STANDARD, final against Katy, special prize), Galar (Piers, Nessa, Bea) and Alola (Komala, Electivire, Molayne's Excadrill). Also one World Cup won with the new guests (Avery in round 1, Hawlucha, Electrode; 10 BP).
+  - Rival cards with the new sprites (Tulip, Kahili, Piers, Marnie, Opal, Melony, Avery, Viola) and the plain panel.
+  - Saved and resumed tournaments: Galar TACTICAL, Paldea STANDARD and Alola FREE. After CONTINUE the active format is TACTICAL / STANDARD / FREE with the right cup (probe: format 1, cup 7; format 0, cup 8; format 2, cup 9). The resumed Galar tournament went on with Galar leaders (Bea, Nessa, Kabu).
+- Source: `test/se_pwt_cups.c`:
+  - every cup has enough different rivals for an edition;
+  - the members of the new cups and of the World Cup;
+  - cup and World teams differ;
+  - the Alola unlock;
+  - prize flags apart from the L menu;
+  - a mon of each team can be drawn at level 50.
+- `make check TESTS="SE"`: 107/107. `make check-se`: 0 problems. ROM 99.34% (about 216 KB free), CRC32 19605734.
+
+## Pass 41: PWT visitors and the Battle Park's plans (11 Dec 2026)
+- Visitors are PWT stars with no gym on the map. Maylene and Crasher Wake were tried first and replaced, since they stand in their own Sinnoh gyms. Each gives a greeting only, no battles. They are always there, in any order of regions, and stand off doors, counters and paths (checked against the collision map).
+  - Kabu (Galar) in Celadon's restaurant (3,4), beside a table: Training on Cycling Road, a big meal after a run.
+  - Kofu (Paldea) in Veilstone's department store 1F (12,6), by the right-hand display: Buying spices from every corner of Sinnoh for his seafood.
+  - Iono (Paldea) outside Hearthome's Contest Hall (31,13), off the door (29,12): A report on Sinnoh's Contests for her channel.
+- PWT line: before the player reaches Olivine City (next to Route 40 and the PWT, FLAG_SE_VISITED_OLIVINE_CITY) they talk of "a tournament in Johto"; after, they name their PWT cup (Galar or Paldea Leaders Cup).
+- Battle Park (Sinnoh): a gentleman (14,24) says there are plans to turn the Battle Park and the PWT site in Johto into Battle Frontiers.
+- Source: `data/scripts/se_visitors.inc`.
+- Played (headless mGBA, test ROMs): the three talks before and after the Olivine flag (all lines, name bar), and the Battle Park gentleman. The Maylene/Wake version was played too before the swap; Kabu and Kofu use the same scripts with new texts (checked for width and colons, not replayed).
+
+## Pass 42: Olivia in Ruin Valley, Kiawe on Mt. Ember's summit (11 Dec 2026)
+- One trial per island is kept: Olivia moves to Six Island (where Kiawe was) and Kiawe to One Island (where Olivia was); the other five trials don't move.
+
+| Island | Map and place | Leader | Trial | Reward |
+|---|---|---|---|---|
+| One | Mt. Ember summit, (10,14) beside the stairs, off the path to the Blacephalon encounter | Kiawe | Trial of flames: Kiawe shows the order of three fire vents (left (6,14), right (12,13), middle (8,13)), the player lights them in that order. A mistake puts them out (start again); the order can be shown again. Then his battle | Mt. Ember's crystal (One Island trio, Firium Z first); a Bottle Cap if it was already taken from the old item ball |
+| Six | Ruin Valley, (21,25) by the Dotted Hole's ruins, off the door and the scientist | Kahuna Olivia | Read the two carved stone pillars beside the Dotted Hole's door (sun (23,24), moon (25,24); reachable with the cave closed), then answer what they show (the sun and the moon). Wrong answer or lost battle: try again | Her One Island crystal, as before (Rockium Z first) |
+
+- Crystals:
+  - Mt. Ember's item ball (45,27) is gone: Kiawe's reward reuses its source and flag (FLAG_SE_ZC_MT_EMBER_BALL).
+  - Ruin Valley's Groundium Z is an item ball again at (35,31), the old dancing-ground sign is gone; a save that got it from Kiawe keeps it (same flag).
+  - A full Bag leaves Kiawe's prize waiting (FLAG_SE_ZC_GOT_KIAWE).
+- Old saves:
+  - Olivia already beaten: She says the trial was passed, without naming another place, and gives a pending crystal.
+  - Kiawe already beaten (Groundium Z): He gives Mt. Ember's crystal too, if its ball was never taken.
+  - The ring-of-stones flag (FLAG_SE_ZQ_KIAWE_SAW_RING) is no longer used.
+- Hints:
+  - Burnet's list of trials and the "trials left" list name the new places.
+  - Kukui adds, after the introduction, that Kiawe's trial on Mt. Ember is the closest, and that any order is fine.
+  - Kiawe before the introduction tells where Kukui's house is (down in One Island town, west of the Pokémon Center).
+- New flags 0x2636-0x2639: Olivia asked, sun read, moon read, vents lit.
+- Played (headless mGBA, test ROMs):
+  - Access: from Water Path into Ruin Valley, and from Mt. Ember's exterior up into the summit.
+  - Kiawe:
+    - Intro and demonstration; a failed sequence (middle vent first: "That wasn't the right order"), then left, right and middle lit (probe: vents 1, 2, 3).
+    - His offer (NO, then YES), the battle won, the Firium Z received (trial, prize and Mt. Ember flags set).
+    - With a full Items pocket: the battle won and the prize waiting.
+    - A defeat with a weak party: whiteout, trial not set, vents still lit.
+    - Before Kukui's introduction: The way to Kukui's house.
+    - An old save that beat him and never took Mt. Ember's ball: Firium Z given.
+  - Olivia:
+    - First talk (go and look), second talk (reminder), sun and moon stones read.
+    - A wrong answer, then the right one; the battle won and the Rockium Z received.
+    - An old save that had beaten her with the prize pending: "You already passed my trial", Rockium Z given.
+  - Not replayed: Kukui's new line in the introduction (checked for width).
+- `make check TESTS="SE"`: 107/107. `make check-se`: 0 problems. ROM 99.35% (about 213 KB free), CRC32 78DA346C.
+
+## Pass 43 — Saved Sevii maps, paused PWT brackets and visible fire vents
+
+- Map version 6 refreshes the templates in the eleven locations changed by the expanded trials and visitors. Removed or replaced objects are dropped before rebuilding their sprites. Unchanged objects keep their saved state and positions. This prevents the old Cape Brink ball from starting Sophocles's dialogue and prevents the old Ruin Valley Kiawe from running the Groundium item script with a captain's flag.
+- The continue path now resolves cloned objects' scripts from their source map. The previous loop replaced those scripts with the clone placeholders and read past the current map's object list. Regression coverage uses the Five Island border tree.
+- When resuming the PWT, each saved simulation Pokémon is resolved against its trainer and cup using its slot within the old six-member team. The bracket, round, opponent selection and player team are kept. Tests cover a pre-expansion Leon World Cup team, repeated resume and the current table's six-member alignment.
+- The summit's vents now light during the demonstration and as each correct input is made. A mistake or the end of the demonstration extinguishes them. The map load script reconstructs the saved or completed pattern without changing collision or elevation. The new lit metatile reuses the existing fire graphic.
+- The combined bike description fits in the Bag and Shop. The save size tests now pin the intentional current layouts, with the existing migration tests continuing to cover older pockets. Save structures are unchanged in this pass.
+- The ROM compiled with CRC32 8D390A48. The 111 SE tests passed. The project checker reported zero problems. The static script audit covered 5,137 entry points.
+
+## Pass 44 — Wild encounters and Sinnoh daily sightings
+
+- Great Marsh binoculars now select an actual species from the target area's current land table. The report stays consistent within each time band and can reflect nocturnal species.
+- The Trophy Garden's featured encounter requires Backlot's daily flag. After the date rolls over, the regular table applies until the next announcement.
+- Fishing checks that a map has an encounter header before reading it. Sweet Scent only starts a battle once a Pokémon has been generated. The land table in Violet City, which has grass and only empty slots, is covered by a regression test.
+- If the second generation in a wild double battle fails, the first Pokémon remains available for a single battle. The check covers the Repel case.
+- ROM CRC32 30E041ED. The 116 SE tests passed. The project checker reported zero problems. The static script audit walked 5,137 entry scripts.
+
+## Pass 45 — Cinnabar trades, fossils and ship state
+
+- Norma uses the shared NPC trade scripts for the Venonat-for-Tangela exchange. The trade table ID stays separate from the selected party slot. The post-trade animation buffers the actual received Pokémon's name, including for a PC selection. Wonder Trade uses its own result message.
+- The Cinnabar scientist checks the Bag before offering to revive the Helix Fossil, Dome Fossil or Old Amber. A fossil already spent at another lab no longer appears as an option.
+- Whiteout and the field-move exits clear the regional voyage state and destination along with the sailing flag. Continuing on land from an older save clears a stale voyage. Continuing aboard a regional ship still keeps the destination.
+- In mGBA, Norma completed the exchange from the first and second party slots. Prepared continue cases covered stale land and local S.S. Tidal states, and a valid regional voyage. The smoke checks also covered the 38 room entrances and the interregional ship unlocks.
+- ROM CRC32 678FDFBF. The link uses 33,339,388 of 33,554,432 ROM bytes, leaving 215,044 bytes. The 118 SE tests passed. The project checker reported zero problems.
+
+## Pass 46 — Sevii expedition hints and Z-Move practice
+
+- Burnet already introduced all seven trials. Kukui now repeats the number when he points to Kiawe, and the remaining trials are listed in island order.
+- A legacy four-trial report still unlocks everything it did before. The wall map now shows any outstanding trials as well as Burnet's post-report sightings. The PWT names Burnet's Sevii report as the Alola cup requirement, and Gladion's hint about Lusamine is accurate both before and after the report.
+- Hau accepts a matching status move with PP for Z-Move practice, as the battle engine does. The existing practice test now checks Z-Thunder Wave as well.
+- Headless mGBA script checks covered fresh and legacy reports, the wall map before and after the remaining trials, and the report flag after all seven. ROM CRC32 A2C792C0. The linker leaves 215,012 bytes free. The project checker reported zero problems.
+
+## Pass 47: PWT, Terastallization rules, Geeta, Alder and a trainer clean-up (12 Dec 2026)
+
+- Rules:
+  - Terastallization is allowed under **Tactical** (it is the battle's one gimmick, with Mega Evolution, Z-Moves and Dynamax) and **Free**; **Standard** forbids it (`SE_PwtTeraAllowed`, `CanTerastallize`).
+  - In a PWT or format battle the Tera Orb always counts as charged; outside, it uses FLAG_SE_TERA_ORB_CHARGED (B_FLAG_TERA_ORB_CHARGED), recharged by HealPlayerParty.
+  - The rules texts at the PWT desk and in the formats NPC name Terastallization; the rules screen lists the Tera Orb with the other three items.
+- Trainers:
+  - Geeta joins the Champions Cup (Glimmora with Tera Rock) and the World Cup (Kingambit with Tera Dark); the Paldea Leaders cup aces get a Tera Type too.
+  - Alder joins the Champions Cup (now 11 champions, 7 per cup).
+  - The roster keeps only champions, gym leaders, captains, kahunas, Elite Four, game characters and rivals. Retired (rank X, never picked, entries kept so saved brackets still resolve): Grant, Mary, Gaven, Beth, Albert, Jessica, Allen, Laura, Kelsey, Lucas (Kalos expert) and Miette.
+  - Moved to the World Cup: Serena and Calem (X and Y rivals; Serena's Pancham is now an Absol with Absolite), Emma, Sina, Zuki and Palmer.
+  - The generator accepts `TERA_<TYPE>` in a Pokémon's flags (`.teraType`); the PWT opponents without it never Terastallize.
+- PWT clerk: 5 Tera Shards for 12 BP.
+- Source: `test/se_pwt_formats.c` (Tera allowed outside Standard; Standard blocks it, Tactical counts it as the one gimmick, Free allows both) and `test/se_pwt_cups.c` (11 champions with Alder and Geeta, Geeta outside the Paldea cup, the World Cup with Serena, Calem and Palmer and without Grant or Miette).
+- Not played: a PWT cup with Geeta or Alder, an opponent Terastallizing in a cup.
+
+## Pass 48: Terastallization in Johto, Geeta and the Tera Shards researcher (12 Dec 2026)
+
+- Geeta (her own overworld and battle sprites, by the author):
+  - Johto Safari Zone gate (11,10): She came to see how the Paldean Pokémon the Academy donated are doing. She gives the Tera Orb (charged), explains Terastallization and offers a battle: Gogoat, Veluza, Glimmora (Tera Rock), levels 56-58. No whiteout; after a loss she asks for another try. A win sets FLAG_SE_TERA_GEETA_MET and she leaves the gate.
+  - Blackthorn City (29,15), after the gate: A talk (FLAG_SE_TERA_GEETA_BLACKTHORN), then she leaves.
+  - Route 26 (14,7), after the gate: A rematch (six Pokémon, Glimmora with Tera Rock, levels 66-68), then she leaves.
+  - Her Johto battles use the place's own background, not the Champion room.
+- Researcher at the gate (2,12), once the player has the Tera Orb: 10 Tera Shards of a chosen type as a gift, then a Tera Type change for 10 shards of the new type (eggs and fixed Tera Types refused).
+- Battle Park: Leon's and Hop's exhibition battles use the Battle Frontier background instead of the Champion room.
+- Flags 0x2670-0x2676, object flags 0x2680-0x2683. Trainers TRAINER_SE_GEETA_SAFARI (1919) and TRAINER_SE_GEETA_ROUTE26 (1920).
+- Played (headless mGBA, test ROMs):
+  - Gate: Geeta's whole intro with the new Academy lines, the Tera Orb given (probe: orb and charged), NO and then YES; the battle with her sprite, the gate's background, a Terastallized Mewtwo (Psychic). A win (MET); a loss with a weak party (no whiteout, LOST, "Ready for another try?").
+  - Blackthorn talk (all pages, flag set).
+  - Route 26: The rematch accepted, the battle on the route's background.
+  - Researcher: Intro, the gift (10 Normal shards), Mewtwo's Tera Type changed from Psychic to Normal (probe), the same type again ("That's already its Tera Type"), cancel in the type menu ("Come back anytime", the gift kept for later).
+  - Battle Park: Leon's battle and Hop's battle on the Frontier background.
+- `make check TESTS="SE"`: 120/120. `make check-se`: 0 problems. ROM 99.37% (211,484 bytes free), CRC32 FE7E9678.
+
+## Pass 49: each Game Corner has its own TM prizes (12 Dec 2026)
+
+- Forum report (ModernSilver1): Celadon, Goldenrod and Veilstone shared the same prize clerk, and their TMs repeated Mauville's (Ice Beam, Thunderbolt, Flamethrower). Mauville's Thunderbolt also repeated Wattson's reward in the same city.
+- Rule followed: No TM is offered by two Game Corners, and none is given out in the Game Corner's own region. TMs are reusable, so a second source added nothing.
+
+| Game Corner | Prizes (coins) |
+|---|---|
+| Mauville (Hoenn) | TM84 Poison Jab 3,000, TM81 X-Scissor 3,500, TM35 Flamethrower 4,000, TM53 Energy Ball 4,000, TM79 Dark Pulse 4,000 |
+| Celadon (Kanto) | TM13 Ice Beam 4,000, TM23 Iron Tail 3,500, TM24 Thunderbolt 4,000, TM30 Shadow Ball 4,500, TM59 Dragon Pulse 4,500 |
+| Goldenrod (Johto) | TM29 Psychic 3,500, TM36 Sludge Bomb 3,500, TM80 Rock Slide 3,500, TM89 U-turn 4,000, TM71 Stone Edge 4,500 |
+| Veilstone (Sinnoh) | TM61 Will-O-Wisp 3,000, TM75 Swords Dance 3,500, TM04 Calm Mind 3,500, TM90 Substitute 4,000, TM52 Focus Blast 4,500 |
+
+- Goldenrod and Veilstone have their own clerk scripts (`data/scripts/se_gamecorner.inc`) and menus (MULTI_GAME_CORNER_TMPRIZES_JOHTO and _SINNOH); they reuse Celadon's confirmation and payment.
+- The Goldenrod gentleman who "taught Ice Beam" now taught Psychic.
+- TMs already bought stay in the Bag.
+- Played (headless mGBA): Each clerk's menu with the new list. Mauville: Dark Pulse bought (coins 9,999 → 5,999) and a second prize. Goldenrod: Psychic (9,999 → 6,499). Veilstone: Will-O-Wisp (9,999 → 6,999). Celadon: The list with Dragon Pulse, Ice Beam bought.
+
+## Pass 50: DexNav tells how to sneak up (12 Dec 2026)
+
+- Forum report (Vodde): Every DexNav search ended in "moved too fast", even walking with the frame boost off.
+- Played (headless mGBA, a probe reading the search position): The DexNav works as designed. Within 2 tiles of the Pokémon the player has to sneak (hold A while walking; with Auto Run too, pass 21). Within 4 tiles running or biking fails. Walking normally up to the Pokémon ended the search at 2 tiles; holding A from the start reached it and the battle started.
+- Nothing in the game explained this. The message now says: "The Pokémon got away! / Up close, hold A while you walk to sneak up on it, and don't run." (checked on screen). The DexNav texts say "Pokémon" instead of "POKéMON".
+
+## Pass 49: Game Corner TM prizes without duplicates (12 Dec 2026)
+
+- Forum report (ModernSilver1): the Game Corners sold TMs found elsewhere, for example Thunderbolt at Mauville's Game Corner and from Wattson in New Mauville. Goldenrod and Veilstone also reused Celadon's list.
+- Rule: no TM is offered by two Game Corners, and no Game Corner offers a TM given out in its own region. TMs already bought stay in the Bag.
+
+| Game Corner | Before | Now |
+|---|---|---|
+| Mauville | Double Team, Psychic, Flamethrower, Thunderbolt, Ice Beam | TM84 Poison Jab 3,000, TM81 X-Scissor 3,500, TM35 Flamethrower 4,000, TM53 Energy Ball 4,000, TM79 Dark Pulse 4,000 |
+| Celadon | Ice Beam, Iron Tail, Thunderbolt, Shadow Ball, Flamethrower | Same, with TM59 Dragon Pulse (4,500) in place of Flamethrower |
+| Goldenrod | Celadon's list | TM29 Psychic, TM36 Sludge Bomb, TM80 Rock Slide (3,500 each), TM89 U-turn 4,000, TM71 Stone Edge 4,500 |
+| Veilstone | Celadon's list | TM61 Will-O-Wisp 3,000, TM75 Swords Dance 3,500, TM04 Calm Mind 3,500, TM90 Substitute 4,000, TM52 Focus Blast 4,500 |
+
+- Goldenrod and Veilstone use their own clerk scripts (`data/scripts/se_gamecorner.inc`) and menus (MULTI_GAME_CORNER_TMPRIZES_JOHTO and _SINNOH), with Celadon's confirm and payment steps. The Goldenrod gentleman now taught Psychic, not Ice Beam.
+- Played (headless mGBA, test ROMs with 9,999 coins): The four menus. A purchase in each: Psychic in Goldenrod (6,499 coins left), Will-O-Wisp in Veilstone, Ice Beam in Celadon, Dark Pulse in Mauville (4,000 coins). NO at the confirmation also tried.
+
+## Pass 50: DexNav message on getting too close (12 Dec 2026)
+
+- Forum report (Vodde): tracking always ended with "moved too fast", even after switching to walking.
+- Played with a probe in the search: Walking up normally ends the search 2 tiles from the Pokémon ("moved too fast"). Holding A while walking (creeping) reached the Pokémon and started the battle. Running within 4 tiles also ends it. So DexNav works, but nothing explained the A button.
+- The message now reads "The Pokémon got away!" and then "Up close, hold A while you walk to sneak up on it, and don't run." The other DexNav messages use "Pokémon".
+- Played: The new message after walking up normally (Route 101, Zigzagoon).
+- Passes 49-50: `make check TESTS="SE"` 120/120, `make check-se` 0 problems. ROM 99.37% (210,704 bytes free), CRC32 17C3CE9C.
+
+## Pass 51: PokéNav Travel Journal (12 Dec 2026)
+
+- Access: a new JOURNAL button in the PokéNav menu, between the other options and SWITCH OFF. The button and left header were built from the existing PokéNav pixel font with `tools/sfr/se/make_journal_gfx.py`. With all six options, the menu uses a spacing of 18 px starting at 38. The world map's SELECT hint is unchanged.
+- Screens (`src/se_journal.c`):
+  - The journal opens on the NEXT OBJECTIVE card. When several main paths are open, Left and Right switch between them (`1/3`). Objectives in the player's region come first, then the others, then paths still missing a requirement.
+  - B shows TRAVEL JOURNAL, with NEXT OBJECTIVE and the four sections and their active counts. A opens a list, and A again opens an entry's card. B goes back one level, and back to the PokéNav menu from the top.
+  - A card shows the title, a counter or a DONE, LOCKED, DISCOVERED or AVAILABLE status, the region and place in capitals, and up to four lines of text.
+  - Completed entries stay at the end of their list, in gray.
+- Data (`src/se_journal_data.c`, `src/se_journal_side.c`): Everything is rebuilt from the save each time the journal opens, and reading it changes nothing.
+  - Main Quests: Hoenn, from Mr. Stone's Letter to Norman's Johto Ticket, one step at a time.
+    - Johto: the ship, the gyms in an order from Olivine, the Indigo League, then Prof. Elm.
+    - Team Rocket's Return: the Goldenrod officer, then the seven stages, Bill's pass and the Silph Co. president.
+    - Kanto: the ship or Magnet Train, Oak, the gyms from Vermilion, the rematch, Mt. Silver and Oak's lab.
+    - Sinnoh: Birch's ticket while it's missing (LOCKED), the ship, Rowan, the gyms and the League.
+    - Looker's Last Case.
+    - Norman's epilogue, then MAIN STORY COMPLETE.
+  - Side Quests: Mega Evolution (Steven at Petalburg), Kukui's Expedition (seven trials counted from their flags, the next one in Burnet's order, then the report and Kukui's battle), Magnolia's Research, Terastallization, Wally's Journey and Steven's Journey.
+  - Helping People: Mr. Stone's Letter, Wattson's Request, Rydel's Errands, the Sick Miltank, the three Pokémon Center researchers, the Stolen Moon Stone, Restless Spirits, the Eevee Fan and the Old Chateau's TV.
+  - Activities: Trick House, Battle Tents, Trainer Hill, Game Corners, Contests, Hoenn Safari Zone, Battle Frontier, World Tournament, Johto Safari Zone, Tera Types, Type Master, Fossil Revival, Kanto Safari Zone, Mansion Hotel, Super Contests, Great Marsh, Battle Tower, Battle Park and Wonder Trade.
+    - Wonder Trade lists the Pokéfans ready today, from the state the Pokéfans themselves use.
+    - A known place that isn't open yet is shown as DISCOVERED or LOCKED: the Battle Frontier without the S.S. Ticket, Trainer Hill before the League, the Battle Park before Magnolia.
+- Discovery: Each entry appears when the game introduces it. Examples: Elm's PASS (with his news about the Magnet Train, Birch's call and the officer), the Basement Key, Rydel's errands, the quest vars.
+  - Where nothing recorded the introduction, a flag is now set by that dialogue: `include/constants/flags_se_journal.h`, 0x2684-0x268D, in the extended block. Covered: the Goldenrod officer, Looker before the League, the three researchers, the Moomoo twins or Miltank, the Rotom collector, the Eevee fan, any Wonder Pokéfan and the Type Master.
+  - Old saves rebuild their entries from the quest vars and items they already have. Badges count as proof: a save with six Hoenn badges goes straight to Mt. Pyre even if it never set a side flag. Johto, Kanto and Sinnoh skip their arrival steps once a gym badge of that region exists.
+- Not included, on purpose:
+  - Surprise encounters: the Oro and Lucas rival ambushes, Geeta's later appearances, Lusamine, Gladion and the Tapus.
+  - The vanilla Hoenn trades and small favors.
+- Played (headless mGBA, test ROMs prepared through the new-game hook; the old-save cases set only the pre-journal flags and vars):
+  - The PokéNav menu with JOURNAL. Open and B back to the menu (fixed: the PokéNav frees `free2` before `free1`).
+  - Hoenn before and after the Letter: "Deliver the Letter to Steven…", then Brawly. Mr. Stone's card changes from the request to the report.
+  - Johto League cleared without Elm's PASS: only "Visit Prof. Elm". With the PASS: three objectives (Rocket, Kanto, Sinnoh LOCKED with Birch's ticket).
+  - The Goldenrod officer, played: The objective before talking to him, his dialogue, then "Look for the Rocket executive at Slowpoke Well".
+  - Kanto and Sinnoh both started, in Jubilife: Sinnoh first. In the Sevii Islands with the Rocket case at stage 5: Bill's pass first.
+  - Kukui with Mina and Mallow won: 2/7, Kiawe next.
+  - Mid-Hoenn: Wally's house, Mega Evolution, Wattson's report step, Rydel 1/2 with the Acro errand, Trainer Hill DISCOVERED, Battle Frontier LOCKED, Wonder Trade.
+  - Main story complete: NEXT OBJECTIVE shows MAIN STORY COMPLETE, and Main Quests lists everything DONE.
+- Finding: a static 2.3 KB array in the journal tests made two double-battle experience tests hang. Explained and guarded in pass 53.
+- Source: `test/se_journal.c`, 4 tests.
+  - Rocket's appearance and the officer.
+  - Kukui's count with trials out of order.
+  - Wattson's three states.
+  - An old save with six badges.
+- Text: Every line fits 208 px (checked with the font widths).
+- Size: ROM 33,343,728 → 33,370,488 bytes (+26,760). 184 KB stay free.
+
+## Pass 52: Serena, Calem, Emma, Sina and Zuki leave the PWT (12 Dec 2026)
+
+- They used generic trainer sprites, so they leave the PWT. They are retired like the generic trainers of pass 43: rank X, no team, never picked. Their entries stay so saved brackets still resolve. Palmer stays in the World Cup.
+- `test/se_pwt_cups.c`: The World Cup picks none of the five.
+
+## Pass 53: IWRAM stack room (12 Dec 2026)
+
+- Cause of the hang seen in pass 51: Test globals go to IWRAM, not EWRAM. The 2.3 KB array pushed the end of `.iwram.bss` up to 0x03007774, so only 1.7 KB was left for the system stack, which starts at 0x03007E40 (`crt0.s`, IWRAM_END - 0x1C0). The AI double-battle path of the two experience tests then ran the stack into the variables. The malloc state was overwritten and the heap check failed. No battle code writes out of bounds.
+- Measured with arrays of 1,152, 1,728 and 2,304 bytes: The tests pass with 2,316 bytes of stack and fail with 1,740. So this path needs about 2 KB, test runner frames included. The largest frames: `BattleAI_DoAIProcessing_PredictedSwitchin` (464 B), `GetMostSuitableMonToSwitchInto` (292), `BtlController_HandleGetMonData` (288), and in tests only `TestRunner_Battle_RecordMessage` (560).
+- The game: The ROM's `.iwram.bss` ends at 0x03006E60, which leaves 4,064 bytes of stack, about twice what this path needs. The bug didn't happen in play.
+- Guard: Both linker scripts (`ld_script_modern.ld`, `ld_script_test.ld`) now refuse to link if less than 3 KB is left for the stack ("IWRAM is too full: less than 3 KB left for the stack"). Checked: The 2,304-byte array now fails to link instead of corrupting memory. The ROM and the test build link normally.
+- Journal: New side quest "The GS Ball" (from the Ruins of Alph to the Ilex Forest shrine; done once the shrine's event is over).
+
+## Pass 54: Pre-release check of the Travel Journal and the new prizes (12 Dec 2026)
+
+- Walkthrough (temporary test, not committed): The story flags and vars were set one milestone at a time, in story order, and every entry the journal builds was printed. That covered 47 steps:
+  - Hoenn, from the PokéNav to Norman's ticket, every badge and team event included.
+  - Johto: the ship, three gyms, then all eight, the League and Elm.
+  - Kanto: Oak, the gyms, Blue's gym, the rematch and Mt. Silver.
+  - Sinnoh: Birch's ticket, the ship, Rowan, the gyms and the League. Then Looker and the closed cases.
+  - Every NEXT OBJECTIVE matched the next event that actually unlocks progress. No step sends the player back.
+- Facts checked against the scripts and fixed:
+  - Trick House: It's in the middle of Route 110 (y=67 of 100, closer to Slateport). It now reads "between Slateport and Mauville".
+  - Battle Frontier: Dad gives the S.S. Ticket at home after the League, sent by Mr. Briney. Mom only hands it over later if the Bag was full. The card reads "Your dad has it for you at home in Littleroot Town".
+  - Viridian Gym: It opens with the other seven Kanto badges (`ViridianCity_EventScript_TryUnlockGym`). The card says so.
+  - Steven's Kanto stop is outdoors in Pewter City, not inside the museum.
+  - Looker's reminder before the Sinnoh League no longer takes a NEXT OBJECTIVE slot. The Sinnoh entry already points to the League.
+- Checked and correct: Cinnabar Gym is open (`se_postgame.inc` sets the Secret Key flag). Wally's last stop is Verdanturf (his own words). Whirlpool needs badge 7, but no gym in the suggested order requires it. Kukui's house, the Volunteer House, the Old Chateau collector and the researchers' Pokémon Centers match their map objects.
+- Played (headless mGBA):
+  - A save with every section full: four objectives switched with Left and Right, and each list scrolled to its end with the arrows. The last entry of each section opened: Johto DONE, Terastallization DONE, Restless Spirits DONE, Battle Park LOCKED, Wonder Trade "Ready now: Slateport, Goldenrod".
+  - Celadon's TM59 Dragon Pulse bought (4,500 coins). All five Celadon prizes have now been seen in the menu, and one purchase per Game Corner was made in pass 49.
+- Text: Every journal line fits 208 px, and no card has more than four lines.
+
+## Pass 55: Gym statues and Gold's name (12 Dec 2026)
+
+- Forum request (Atis1990): The gym statues should list the other trainers who beat the leaders.
+  - Kanto, seven gyms: "Red, Blue" before your win, "Red, Blue, {PLAYER}" after (Blue through `{RIVAL}`, as before). Viridian, Blue's own gym, keeps "Red".
+  - Johto, eight gyms: "Gold" before the badge, "Gold, {PLAYER}" after. The statue first read only the gym's name.
+  - Sinnoh, eight gyms: "Barry, Lucas" before the badge, "Barry, Lucas, {PLAYER}" after.
+- The Johto rival's in-game name is Gold everywhere: his trainer entries (`trainers_se_johto.party`), his lines in New Bark and in the postgame, his mother's line and the house sign. "Oro" was the Spanish name.
+- `make check-se`: 0 problems. The new lines fit 208 px.
+
+## Pass 56: Hoenn hints and the ancient orbs (14 Dec 2026)
+
+- Source (hints of the regions to come; existing NPCs, new lines only):
+  - Norman (Petalburg Gym, after the League rematch talk): he trained in Olivine City before the family moved to Hoenn.
+  - Mauville Pokémon Center: a businessman from Goldenrod talks about the Slateport ferry reaching Olivine someday. A second visitor says Prof. Birch got a letter from Prof. Rowan of Sinnoh.
+  - Dewford Town: the islander's grandpa remembers ships from Alola that sailed on to the Sevii Islands.
+  - Devon Corp. 1F: after the goods are recovered, Silph Co. of Kanto is named as Devon's rival, with its own thieves.
+- Source (Primal Reversion): The Mt. Pyre summit old woman, after the orbs are returned, gives the Red Orb once Groudon has been faced (`FLAG_DEFEATED_GROUDON`) and the Blue Orb once Kyogre has been faced. New flags `FLAG_SE_RECEIVED_RED_ORB` 0x268E and `FLAG_SE_RECEIVED_BLUE_ORB` 0x268F (free slots of the Johto extended block, kept by old saves). A full Bag keeps the orb for the next visit.
+- Journal: New side quest "The Ancient Orbs" (Mt. Pyre). It appears after facing Groudon or Kyogre and is done once every orb owed has been given.
+- Played (headless mGBA): Mt. Pyre summit with both legendaries faced. The old woman gave the Red Orb, then the Blue Orb, then said her usual line. (Source: the received flags stop a second gift.)
+- Prepared: Primal Reversion itself is the expansion's hold effect (`HOLD_EFFECT_PRIMAL_ORB`), covered by its own battle tests.
+- `make check-se`: 0 problems. Every new line fits 208 px.
+
+## Pass 57: May and Brendan late in Hoenn (14 Dec 2026)
+
+- Source (new rival scenes on existing maps; new flags in `flags_se_hoenn.h`, free block 0x26A0-0x26EF):
+  - Mossdeep City, outside Steven's house: from HM08 Dive until the player talks to them. The rival heard about the Space Center and gives 5 Dive Balls, then flies off. A full Bag keeps the gift for later.
+  - Ever Grande City, in front of the Victory Road entrance: with eight badges, before the Hall of Fame. One last battle (YES/NO; NO keeps them waiting). Teams follow the Lilycove ones: four Lv46 Pokémon plus the ace starter Lv48 holding its Mega Stone (Swampertite, Sceptilite or Blazikenite), two Full Restores. They fly off after the battle.
+  - The six teams use the unused trainer slots TRAINER_CINDY_2, TERRY, LUCAS_2, MIKE_1, AMY_AND_LIV_3 and GINA_AND_MIA_2 (no script, rematch table or map referred to them). Old saves never set their trainer flags.
+  - Both objects are hidden by `SE_HOENN_IsObjectHidden` (`src/se_hoenn.c`), and always after the Hall of Fame.
+  - Birch's Lab, postgame: the rival's Battle Frontier line now asks about the player's family in Johto.
+- Played (headless mGBA, male player, May):
+  - Mossdeep with HM08: May's lines, 5 Dive Balls to the Poké Balls pocket, fly-away; she is gone afterwards.
+  - Ever Grande with eight badges and Torchic as starter: YES, the battle starts (five Poké Balls on her side), the win text and her parting lines, then fly-away. The Victory Road entrance is free.
+- Prepared: Brendan's lines and the Treecko/Mudkip teams use the same branches.
+- `make check-se`: 0 problems. Every new line fits 208 px.
+
+## Pass 58: Zinnia and the meteoroid (14 Dec 2026)
+
+- Source (after the Hall of Fame, on existing maps; a short take on the Delta Episode that keeps Emerald's story, where Rayquaza already came down over Sootopolis):
+  - Meteor Falls 1F, by the Route 114 entrance: Zinnia, a Draconid Lorekeeper, warns of a meteoroid and battles (Lv60-64: Whismur, Altaria, Noivern, Tyrantrum, Goodra, Salamence).
+  - Mossdeep Space Center 1F: she explains that only Rayquaza can stop it and asks the player to meet her at Sky Pillar.
+  - Sky Pillar top, in front of Rayquaza: second battle (Lv68-72, Salamence holds Salamencite). Then Rayquaza flies up (if it is still there, it leaves and comes back, so it can still be caught), the camera shakes, and the meteoroid is gone. Zinnia gives a Meteorite (Deoxys's form item; the story ones go to Cozmo and Bill) unless the player already has one. She mentions Dragon Ascent and the Fallarbor Move Tutor for Mega Rayquaza.
+  - Epilogue: the Space Center scientist (left, 1F) tells of a signal that fell toward Birth Island and sends the player to Prof. Cozmo (Aurora Ticket, already given after the League).
+  - New: Zinnia's overworld and battle sprites (from the user's art: 2x sheet scaled to 16x32 frames, 15 colors), OBJ_EVENT_GFX_SE_ZINNIA, TRAINER_PIC_SE_ZINNIA, trainers TRAINER_SE_ZINNIA_METEOR_FALLS 1921 and _SKY_PILLAR 1922 (free Johto ids). Flags 0x26A2-0x26A5, objects 0x26B2-0x26B4 (`SE_HOENN_IsObjectHidden`).
+  - Journal: side quest "The Falling Star", from the Hall of Fame (points to Meteor Falls) to Birth Island.
+- Played (headless mGBA):
+  - Meteor Falls after the Hall of Fame: her lines, the battle, she leaves.
+  - Space Center: her six lines, she leaves.
+  - Sky Pillar with Rayquaza present: battle won, "Call it with me", Rayquaza leaves and returns, Meteorite received in Key Items, farewell, she leaves.
+  - The test screens darken gradually because the day/night tint follows the host clock (evening); not a script effect.
+- Prepared: the path where Rayquaza was already caught (no object; "a roar answered from far away"), the Meteorite skipped when one is in the Bag, and the scientist's epilogue line.
+- `make check-se`: 0 problems. Every new line fits 208 px. ROM free space: 122,900 bytes.
+
+## Pass 59: The Seventeen Plates (14 Dec 2026)
+
+- Source:
+  - Celestic Town ruins: after "Echoes of Mt. Coronet", Cynthia tells the legend of the seventeen Plates and gives the Pixie Plate (the one missing from Sinnoh's maps). Later she counts the player's Plates (`SE_CountPlates`: Bag or held by the party) and, with all seventeen, sends the player to the Hall of Origin.
+  - Hall of Origin: with every Plate, talking to Arceus (before its battle) or to the spot where it stood makes the Plates resonate and gives the Adamant Crystal, Lustrous Globe and Griseous Core (Origin Formes of Dialga, Palkia and Giratina). Arceus stays as before.
+  - Flags `FLAG_SE_PLATES_STARTED` 0x3234 and `FLAG_SE_PLATES_REWARD` 0x3235 (free Sinnoh flags).
+  - Journal: side quest "The Seventeen Plates" with a 0/17 counter.
+  - Cynthia's "Echoes of Mt. Coronet" lines now use the name bar; her old closing line was replaced by the Plates quest.
+- Played (headless mGBA):
+  - Celestic ruins with sixteen Plates: intro, Pixie Plate received, goal; talking again gives "All seventeen Plates!".
+  - Hall of Origin with all seventeen: the Plates resonate, the three items go to the Items pocket, then the Arceus battle starts as before.
+- Prepared: the counter line with fewer Plates, the empty spot after Arceus is gone, and a full Bag.
+- `make check-se`: 0 problems. Every new line fits 208 px.
+
+## Pass 60: The Dreamer class and the Mysterious Sisters (14 Dec 2026)
+
+- Source:
+  - New trainer class Dreamer (TRAINER_CLASS_DREAMER, prize 4, Dream Ball), with the user's overworld and battle sprites (2x art scaled to native size, 15 colors): OBJ_EVENT_GFX_SE_DREAMER, TRAINER_PIC_SE_DREAMER.
+  - Route 120, east of the bridge: Dreamer Alice (Munna 33, Jigglypuff 33, Chimecho 34), a normal trainer with sight 4.
+  - Mt. Pyre slope, on the way to the summit: the Mysterious Sisters, Hex Maniac Luna (Shuppet, Misdreavus Lv35) and Dreamer Stella (Munna, Spoink Lv35). Talking to either starts a two-trainer double battle; with fewer than two Pokémon able to fight, Stella says so. They do not block the path.
+  - Trainers TRAINER_SE_DREAMER_ALICE 1923, TRAINER_SE_HEX_MANIAC_LUNA 1924, TRAINER_SE_DREAMER_STELLA 1925 (free Johto ids).
+- Played (headless mGBA): Route 120, Alice sees the player, her intro and the battle start. Mt. Pyre, the sisters' lines (the name bar switches between Luna and Stella), the double battle against both, the prize, then their after-battle lines.
+- Prepared: the "two Pokémon" refusal.
+- `make check-se`: 0 problems. Every new line fits 208 px. ROM free space: 116,212 bytes.
+
+## Pass 61: Hall of Origin stays open for the Plates (14 Dec 2026)
+
+- Bug found while explaining pass 59: once Arceus was caught (`FLAG_SN_DONE_ARCEUS`), the Spear Pillar altar only said it was quiet, so a player who caught Arceus before gathering the Plates could never reach the Hall of Origin for the reward.
+- Source: `SE_EventScript_SpearPillarAltar` now still offers the stairway after Arceus while the Plates quest is open (started, reward not yet given). Otherwise it stays quiet as before.
+- Played (headless mGBA): Arceus already caught, all seventeen Plates. The altar offers the stairway, the warp leads to the Hall of Origin, and the spot where Arceus stood makes the Plates resonate and gives the three items.
+- Note: seventeen is the count for the expansion: sixteen Plates plus the Pixie Plate. The Blank Plate of Legends: Arceus (the 18th) does not exist as an item in pokeemerald-expansion.
+- `make check-se`: 0 problems.
+
+## Pass 62: Journal tests for the new quests (14 Dec 2026)
+
+- `test/se_journal.c`: three new tests. "The Falling Star" goes through its five steps. "The Ancient Orbs" is owed after Groudon or Kyogre and done once each orb owed is given. "The Seventeen Plates" counts Plates in the Bag and one held by a party Pokémon, up to 17 and done.
+- `make check TESTS="SE journal"`: 11/11 pass.
+- Not in the journal on purpose: the rival scenes in Mossdeep and Ever Grande (they stand on the main path), the new hint lines, and the Dreamer trainers (ordinary trainers).
+
+## Pass 63: Dreamers in every region (14 Dec 2026)
+
+- Source: eight more Dreamers (user's request), ordinary trainers (sight 3, looking around) on existing maps, with teams on sleep, dreams and the moon. Levels follow each route's trainers.
+  - Hoenn, Route 114: Lucy (Swablu, Lunatone, Kirlia; Lv22-23), near Meteor Falls.
+  - Johto, Route 34: Ivy (Hypno, Togetic, Jumpluff, Xatu; Lv52-53), where Drowzee appear at night. Route 38: Clara (Noctowl, Misdreavus, Jynx; Lv53-54).
+  - Kanto, Route 11: Belle (Snorlax, Wigglytuff, Hypno; Lv54-55), next to the sleeping Snorlax. Route 3: Selene (Clefable, Mr. Mime, Slowbro; Lv54-55), before Mt. Moon.
+  - Sevii, Three Island's Bond Bridge: Melody (Hypno, Xatu, Slowking; Lv57-58), recalling the Berry Forest Hypno.
+  - Sinnoh, Route 218: Nina (Drifblim, Chimecho, Clefable, Togekiss; Lv71-72), about the Canalave nightmares and Cresselia. Route 210 South: Aurora (Mismagius, Bronzong, Gardevoir; Lv71-72), in the fog.
+  - Trainers TRAINER_SE_DREAMER_LUCY..AURORA, ids 1926-1933 (free Johto ids). Spots picked away from other objects and paths, checked on the collision map.
+- Played (headless mGBA): Route 34, Ivy sees the player, her intro and the battle start.
+- Prepared: the other seven use the same script shape.
+- `make check-se`: 0 problems. Every new line fits 208 px.
+
+## Pass 64: Journal coverage check and regional legend counters (14 Dec 2026)
+
+- Checked every Super Emerald script file (`data/scripts/se_*.inc`) against the journal. Every quest and side story has an entry: the four main stories, Rocket and Galactic cases, Wally, Steven, Kukui, Magnolia, Geeta, the Mega Ring, the GS Ball, Mt. Coronet, the Plates, Zinnia, the ancient orbs, the requests, Moomoo, the museum thief, the spirits, the Eevee fan, the Rotom collector, Rydel, Wattson, Mr. Stone and the activities.
+- Gap found: the journal named only 19 legendary Pokémon, while 72 more wait on the maps (the SE legends added across the regions, the Sinnoh lake trio, Heatran, Regigigas, Cresselia, Darkrai and others, the roaming beasts, Latias and Latios, Solgaleo and Lunala).
+- Source: five counters in the Legendary section, "Legends of Hoenn" (18), "Johto" (25), "Kanto" (15), "Sevii" (21) and "Sinnoh" (29). Each counts the Pokédex catches of the legendaries met on that region's maps; the Galarian birds count by their own catch flags, since they share Kanto's Pokédex numbers. A counter shows from the region's arrival (Hoenn: the Hall of Fame) or from its first catch, and is done when the region is complete. No hints are given, only the number.
+- `test/se_journal.c`: new test for the counters. `make check TESTS="SE journal"`: 12/12 pass.
+
+## Pass 65: Full bug sweep (14 Dec 2026)
+
+Method: the full automated suite first, then static checks over the whole game that catch whole classes of bugs at once, then mGBA runs of the new paths not yet played.
+
+- Full test suite (`make check`, 6,213 tests): 5,790 pass, 3 failed, plus the known and to-do ones. The three failures, now fixed:
+  - TM93's Bag description was 113 px wide on its first line (limit 102). It now reads "Tera Blast. Its / type becomes the / user's Tera Type."
+  - `test/save.c` still had the old sizes of PokemonStorage (Box 15, packed storage that loads older saves) and SaveBlock3 (the graphical start menu's order, validated on load). Both changes were deliberate and keep old saves working; the constants now match, with a note.
+- Static sweeps (no new problems found):
+  - Text widths on every line of every script with the speaker name bar taken into account and {PLAYER}/{RIVAL} at full length: nothing over the 216 px window except two debug-menu lines.
+  - Script labels that run on into text data: none (the eight hits were mart lists and `.align` lines).
+  - Flags with no real value used in conditions: none (every FRLG fallback has a Kanto value).
+  - Duplicate item-ball flags: only the intended `FLAG_SE_DUPLICATE_ITEM_REMOVED` balls.
+  - Trainers with sight whose script does not start a battle: only the Battle Pyramid and a Space Center grunt (vanilla).
+  - New objects on blocked tiles or on top of other objects: none. Objects outside their map belong to the HGSS maps' cross-border views (Route 26, National Park and others), as imported.
+- Played (headless mGBA): Brendan's last battle at Victory Road (female player, Mudkip team): his lines, the battle and the fly-away.
+- Reruns: "Item descriptions", "SaveBlock" and "PokemonStorage" tests pass.
+- `make check-se`: 0 problems. ROM free space: 112,076 bytes.
+
+## Pass 66: Move cards in the summary's type colors (15 Dec 2026)
+
+- Source (`src/se_battle_presentation.c`, `graphics/battle_interface/modern/move.png`), following the user's reference sheet:
+  - The type colors are now the fill colors of the type icons on the Pokémon summary screen, read from `graphics/types/move_types_*.pal`. The move details badge uses them too. Fighting is red, Electric yellow and Ice pale cyan, so similar types no longer share a color.
+  - New card art (88x24): an outline, a white ring and a raised body in the type's color, lighter on top and darker below, with a white name box and a shaded bottom.
+  - The selected card changes as a whole: a flat pastel version of its type with a white name box and an outline in the type's color. Unselected cards stay raised and saturated.
+- Played (headless mGBA): the move menu with Psychic, Fire, Ice and Fighting moves. Each of the four cards selected in turn; the name stays readable and the details badge matches.
+- `make check-se`: 0 problems. ROM free space: 109,724 bytes.

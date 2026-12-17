@@ -1,4 +1,6 @@
 #include "global.h"
+#include "se_pwt.h"
+#include "constants/se_pwt.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -24,7 +26,7 @@ void ActivateTera(enum BattlerId battler)
     SetGimmickAsActivated(battler, GIMMICK_TERA);
 
     // Remove Tera Orb charge.
-    if (IsTeraOrbCharged()
+    if (!B_TERA_ORB_ALWAYS_CHARGED && IsTeraOrbCharged()
         && IsOnPlayerSide(battler)
         && !(IsDoubleBattle() && !IsPartnerMonFromSameTrainer(battler)))
     {
@@ -62,6 +64,9 @@ bool32 IsTeraOrbCharged(void)
 {
     if (FlagGet(B_FLAG_TERA_ORB_NO_COST) || B_TERA_ORB_ALWAYS_CHARGED)
         return TRUE;
+    // Super Emerald: in the PWT and the Battle Tower and Dome every match starts afresh
+    if (SE_ActiveFormat() != SE_PWT_FORMAT_NONE)
+        return TRUE;
     return FlagGet(B_FLAG_TERA_ORB_CHARGED);
 }
 
@@ -88,6 +93,10 @@ bool32 CanTerastallize(enum BattlerId battler)
     {
         return FALSE;
     }
+
+    // Super Emerald: no Terastallization under the STANDARD rules of the PWT and the Battle Tower and Dome
+    if (!SE_PwtTeraAllowed())
+        return FALSE;
 
     // Check if Trainer has already Terastallized.
     if (HasTrainerUsedGimmick(battler, GIMMICK_TERA))

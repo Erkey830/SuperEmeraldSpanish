@@ -5524,14 +5524,8 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
     ball->flatBonus = 0;
     ball->guaranteedCapture = FALSE;
 
-    // Super Emerald: the Master Ball always catches, Ultra Beasts included (the Ultra Beast
-    // branch below used to return before reaching its case)
-    if (ballId == BALL_MASTER)
-    {
-        ball->guaranteedCapture = TRUE;
-        return;
-    }
-    if (gSpeciesInfo[battleMon->species].isUltraBeast)
+    // Super Emerald: the Master Ball always catches, Ultra Beasts included (1.18.0 fixes it the same way)
+    if (gSpeciesInfo[battleMon->species].isUltraBeast && ballId != BALL_MASTER)
     {
         if (ballId == BALL_BEAST)
             ball->multiplier = 500;

@@ -422,7 +422,7 @@
 #define VAR_SE_DOME_DATA_END          0x5034
 #define VAR_SE_PWT_CUP                0x5035 // Pokemon World Tournament: chosen cup (SE_PWT_CUP_*)
 #define VAR_SE_MAPVIEW_VERSION        0x5036 // Super Emerald: version of the map data the saved screen (mapView) was taken from
-#define SE_MAPVIEW_VERSION            5      // bump when map blocks near save points change, so old saves redraw from the ROM
+#define SE_MAPVIEW_VERSION            7      // redraw Cape Brink and the Route 228/229 connection on older saves
 
 #define VAR_SE_SINNOH_STATE_VERSION   0x5040 // Super Emerald: bump SE_SINNOH_STATE_VERSION when the Sinnoh state changes
 #define SE_SINNOH_STATE_VERSION       5
@@ -454,6 +454,15 @@
 #define VAR_SE_WT_FLAGS               0x505F // Wonder Trade: bits 0-4 traded once, bits 5-9 last trade without clock, bit 15 no-clock mode chosen
 #define VAR_SE_BATTLES_DONE           0x5060 // battles finished on the field (wraps)
 #define VAR_SE_SEVII_ALOLA_STORY      0x5061 // One Island harbor: 0 not told, 1 told, 2 older save already past the arrival (told on talking)
+#define VAR_SE_ZQ_STATE               0x5062 // Kukui's expedition: 0 not met, 1 Hau met (went ahead), 2 introduction done (Z-Power Ring), 3 four trials reported
+#define VAR_SE_ZQ_KUKUI_CRYSTAL       0x5063 // the crystal Kukui gave (one of the three One Island crystals)
+#define VAR_SE_PWT_FORMAT             0x5069 // Pokemon World Tournament: chosen format (SE_PWT_FORMAT_*); 0 = Standard (also for old saves)
+#define VAR_SE_FMT_CHALLENGE          0x506A // format of the Tower / Dome / PWT challenge entered (SE_PWT_FORMAT_* + 1); 0 = older save
+#define VAR_SN_NEWSPRESS_SPECIES      0x506B // Solaceon News Press request, cleared at the next daily reset
+#define VAR_SN_HONEY_PENDING          0x506C // 21 tree bits over two variables: slathered today
+#define VAR_SN_HONEY_READY            0x506E // 21 tree bits over two variables: ready to check
+#define VAR_SE_QUICK_MENU_ORDER       0x5070 // five quick menu icons, three bits per position
+#define VAR_SE_DMAX_TOWER_DATA        0x5064 // 0x5064-0x5068: Sinnoh Battle Tower Dynamax challenge records (swapped with the singles slot)
 
 #define SPECIAL_VARS_START            0x8000
 // special vars

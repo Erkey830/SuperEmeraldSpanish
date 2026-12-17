@@ -248,7 +248,7 @@ HearthomeCity_Gym_Text_SNGuideInfo::
 	.string "Each door bears a symbol. Only one\n"
 	.string "of them leads onward.\p"
 	.string "Read the plaque by each room's\n"
-	.string "entrance: it tells you which symbol\l"
+	.string "entrance: It tells you which symbol\l"
 	.string "to choose.\p"
 	.string "A wrong door leads to a side room.\n"
 	.string "Leave it by the door you came in\l"
@@ -285,7 +285,9 @@ HearthomeCity_Gym_EventScript_PtGymStatue::
 
 HearthomeCity_Gym_Text_PtGymStatue::
 	.string "Hearthome City POKéMON GYM\n"
-	.string "Leader: Fantina$"
+	.string "Leader: Fantina\p"
+	.string "Certified TRAINERS:\n"
+	.string "Barry, Lucas$"
 
 HearthomeCity_Gym_EventScript_PtGymStatueWon::
 	msgbox HearthomeCity_Gym_Text_PtGymStatueWon, MSGBOX_DEFAULT
@@ -296,7 +298,7 @@ HearthomeCity_Gym_Text_PtGymStatueWon::
 	.string "Hearthome City POKéMON GYM\n"
 	.string "Leader: Fantina\p"
 	.string "Certified TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "Barry, Lucas, {PLAYER}$"
 
 HearthomeCity_Gym_EventScript_HintRoom1::
 	msgbox HearthomeCity_Gym_Text_HintRoom1, MSGBOX_SIGN

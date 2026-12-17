@@ -654,6 +654,53 @@ enum
     OBJ_EVENT_GFX_SE_WULFRIC,
     OBJ_EVENT_GFX_SE_KRIS,
     OBJ_EVENT_GFX_SE_HONEY_TREE,
+    OBJ_EVENT_GFX_SE_KUKUI,
+    OBJ_EVENT_GFX_SE_BURNET,
+    OBJ_EVENT_GFX_SE_HAU,
+    OBJ_EVENT_GFX_SE_MALLOW,
+    OBJ_EVENT_GFX_SE_LANA,
+    OBJ_EVENT_GFX_SE_OLIVIA,
+    OBJ_EVENT_GFX_SE_MINA,
+    OBJ_EVENT_GFX_SE_GLADION,
+    OBJ_EVENT_GFX_SE_LUSAMINE,
+    OBJ_EVENT_GFX_SE_HOP,
+    OBJ_EVENT_GFX_SE_LEON,
+    OBJ_EVENT_GFX_SE_MAGNOLIA,
+    // Super Emerald: Alola captains, Galar and Paldea leaders (PWT expansion)
+    OBJ_EVENT_GFX_SE_ILIMA,
+    OBJ_EVENT_GFX_SE_KIAWE,
+    OBJ_EVENT_GFX_SE_SOPHOCLES,
+    OBJ_EVENT_GFX_SE_MOLAYNE,
+    OBJ_EVENT_GFX_SE_KAHILI,
+    OBJ_EVENT_GFX_SE_MILO,
+    OBJ_EVENT_GFX_SE_NESSA,
+    OBJ_EVENT_GFX_SE_KABU,
+    OBJ_EVENT_GFX_SE_BEA,
+    OBJ_EVENT_GFX_SE_ALLISTER,
+    OBJ_EVENT_GFX_SE_OPAL,
+    OBJ_EVENT_GFX_SE_BEDE,
+    OBJ_EVENT_GFX_SE_GORDIE,
+    OBJ_EVENT_GFX_SE_MELONY,
+    OBJ_EVENT_GFX_SE_PIERS,
+    OBJ_EVENT_GFX_SE_MARNIE,
+    OBJ_EVENT_GFX_SE_RAIHAN,
+    OBJ_EVENT_GFX_SE_AVERY,
+    OBJ_EVENT_GFX_SE_KLARA,
+    OBJ_EVENT_GFX_SE_KATY,
+    OBJ_EVENT_GFX_SE_BRASSIUS,
+    OBJ_EVENT_GFX_SE_IONO,
+    OBJ_EVENT_GFX_SE_KOFU,
+    OBJ_EVENT_GFX_SE_LARRY,
+    OBJ_EVENT_GFX_SE_RYME,
+    OBJ_EVENT_GFX_SE_TULIP,
+    OBJ_EVENT_GFX_SE_GRUSHA,
+    // Super Emerald: Geeta, Paldea's Champion (Terastallization)
+    OBJ_EVENT_GFX_SE_GEETA,
+    // Super Emerald: Zinnia (Hoenn, after the League)
+    OBJ_EVENT_GFX_SE_ZINNIA,
+    // Super Emerald: Dreamer trainer class
+    OBJ_EVENT_GFX_SE_DREAMER,
+    OBJ_EVENT_GFX_SE_RECEPTIONIST_COUNTER,
     // Super Emerald: Sinnoh end
     NUM_OBJ_EVENT_GFX,
 };
@@ -939,8 +986,7 @@ enum
 #define OBJ_EVENT_GFX_MON_BASE OBJ_EVENT_MON // HnS map data
 // Super Emerald: HnS end (tags)
 // Super Emerald: Sinnoh begin (tags)
-#define OBJ_EVENT_PAL_TAG_SINNOH_AARON           0x1200
-#define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_F   0x1201
+// 0x1200 and 0x1201 are used by weather sprite palettes.
 #define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_M   0x1202
 #define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_SNOW_F 0x1203
 #define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_SNOW_M 0x1204
@@ -1058,6 +1104,50 @@ enum
 #define OBJ_EVENT_PAL_TAG_SE_WULFRIC              0x1274
 #define OBJ_EVENT_PAL_TAG_SE_KRIS                 0x1275
 #define OBJ_EVENT_PAL_TAG_SE_HONEY_TREE           0x1276
+#define OBJ_EVENT_PAL_TAG_SE_KUKUI                 0x1277
+#define OBJ_EVENT_PAL_TAG_SE_BURNET                0x1278
+#define OBJ_EVENT_PAL_TAG_SE_HAU                   0x1279
+#define OBJ_EVENT_PAL_TAG_SE_MALLOW                0x127A
+#define OBJ_EVENT_PAL_TAG_SE_LANA                  0x127B
+#define OBJ_EVENT_PAL_TAG_SE_OLIVIA                0x127C
+#define OBJ_EVENT_PAL_TAG_SE_MINA                  0x127D
+#define OBJ_EVENT_PAL_TAG_SE_GLADION               0x127E
+#define OBJ_EVENT_PAL_TAG_SE_LUSAMINE              0x127F
+#define OBJ_EVENT_PAL_TAG_SE_HOP                   0x1280
+#define OBJ_EVENT_PAL_TAG_SE_LEON                  0x1281
+#define OBJ_EVENT_PAL_TAG_SE_MAGNOLIA              0x1282
+#define OBJ_EVENT_PAL_TAG_SE_ILIMA                    0x1283
+#define OBJ_EVENT_PAL_TAG_SE_KIAWE                    0x1284
+#define OBJ_EVENT_PAL_TAG_SE_SOPHOCLES                0x1285
+#define OBJ_EVENT_PAL_TAG_SE_MOLAYNE                  0x1286
+#define OBJ_EVENT_PAL_TAG_SE_KAHILI                   0x1287
+#define OBJ_EVENT_PAL_TAG_SE_MILO                     0x1288
+#define OBJ_EVENT_PAL_TAG_SE_NESSA                    0x1289
+#define OBJ_EVENT_PAL_TAG_SE_KABU                     0x128A
+#define OBJ_EVENT_PAL_TAG_SE_BEA                      0x128B
+#define OBJ_EVENT_PAL_TAG_SE_ALLISTER                 0x128C
+#define OBJ_EVENT_PAL_TAG_SE_OPAL                     0x128D
+#define OBJ_EVENT_PAL_TAG_SE_BEDE                     0x128E
+#define OBJ_EVENT_PAL_TAG_SE_GORDIE                   0x128F
+#define OBJ_EVENT_PAL_TAG_SE_MELONY                   0x1290
+#define OBJ_EVENT_PAL_TAG_SE_PIERS                    0x1291
+#define OBJ_EVENT_PAL_TAG_SE_MARNIE                   0x1292
+#define OBJ_EVENT_PAL_TAG_SE_RAIHAN                   0x1293
+#define OBJ_EVENT_PAL_TAG_SE_AVERY                    0x1294
+#define OBJ_EVENT_PAL_TAG_SE_KLARA                    0x1295
+#define OBJ_EVENT_PAL_TAG_SE_KATY                     0x1296
+#define OBJ_EVENT_PAL_TAG_SE_BRASSIUS                 0x1297
+#define OBJ_EVENT_PAL_TAG_SE_IONO                     0x1298
+#define OBJ_EVENT_PAL_TAG_SE_KOFU                     0x1299
+#define OBJ_EVENT_PAL_TAG_SE_LARRY                    0x129A
+#define OBJ_EVENT_PAL_TAG_SE_RYME                     0x129B
+#define OBJ_EVENT_PAL_TAG_SE_TULIP                    0x129C
+#define OBJ_EVENT_PAL_TAG_SE_GRUSHA                   0x129D
+#define OBJ_EVENT_PAL_TAG_SE_GEETA                      0x129E
+#define OBJ_EVENT_PAL_TAG_SINNOH_AARON                  0x129F
+#define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_F          0x12A0
+#define OBJ_EVENT_PAL_TAG_SE_ZINNIA                     0x12A1
+#define OBJ_EVENT_PAL_TAG_SE_DREAMER                    0x12A2
 // Super Emerald: Sinnoh end (tags)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

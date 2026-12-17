@@ -140,8 +140,10 @@ enum PartyBattleOrder
 #define UNION_ROOM_KB_ROW_COUNT 10
 #define SAVED_TRENDS_COUNT 5
 #define PYRAMID_BAG_ITEMS_COUNT 10
-#define ROAMER_COUNT 3 // Number of maximum concurrent active roamers
-#define ROAMER_COUNT_SAVE1 1 // Super Emerald: roamer[] keeps its old size; the rest live in roamerExt[] at the end of SaveBlock1
+#define ROAMER_COUNT_SAVE1 1
+#define LEGACY_ROAMER_COUNT 3 // Hoenn and Johto; retain their original SaveBlock1 slots.
+#define SINNOH_ROAMER_COUNT 2 // Dedicated slots appended to SaveBlock3.
+#define ROAMER_COUNT (LEGACY_ROAMER_COUNT + SINNOH_ROAMER_COUNT)
 
 enum BagCounts
 {
@@ -150,6 +152,13 @@ enum BagCounts
     BAG_POKEBALLS_COUNT = 16,
     BAG_TMHM_COUNT = 64,
     BAG_BERRIES_COUNT = 46,
+    SE_BAG_ITEMS_PRIMARY_COUNT = 80, // Keep these arrays at their existing save offsets.
+    SE_BAG_KEYITEMS_PRIMARY_COUNT = 64,
+    SE_BAG_ITEMS_COUNT = SE_BAG_ITEMS_PRIMARY_COUNT + BAG_ITEMS_COUNT,
+    SE_BAG_KEYITEMS_COUNT = SE_BAG_KEYITEMS_PRIMARY_COUNT + BAG_KEYITEMS_COUNT,
+    SE_BAG_POKEBALLS_COUNT = 32,
+    SE_BAG_BERRIES_COUNT = 72,
+    SE_BAG_TMHM_COUNT = 120, // Super Emerald: the TM/HM pocket lives in SaveBlock3 (all TMs and HMs fit)
 };
 
 // Number of facilities for Ranking Hall.

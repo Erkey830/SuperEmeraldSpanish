@@ -156,6 +156,9 @@ gSpecials::
 	def_special SE_WonderTradeUsesBattles
 	def_special SE_WonderTradeToggleClockMode
 	def_special SE_WonderTradeCheckMon
+	def_special SE_TraitCheckMon
+	def_special SE_TraitSetNature
+	def_special SE_TraitSwapGender
 	def_special SE_WonderTradeCreate
 	def_special SE_WonderTradeDone
 	def_special SE_WonderTradeBufferReceived
@@ -246,12 +249,23 @@ gSpecials::
 	def_special SE_SetSinnohElevatorFloor
 	def_special SE_UseSinnohTowerData
 	def_special SE_UseHoennTowerData
+	def_special SE_UseDmaxTowerData
+	def_special SE_UseNormalTowerSlot
+	def_special SE_SetTowerFormat
+	def_special SE_SetDomeFormat
+	def_special SE_ViewTowerRecords
+	def_special SE_EndViewTowerRecords
+	def_special SE_ViewDomeRecords
+	def_special SE_EndViewDomeRecords
+	def_special SE_ResumeChallengeFormat
+	def_special SE_GiveLeagueRibbon
 	def_special SE_GetDailyType
 	def_special SE_SetDailyTypeDone
 	def_special SE_CheckPartyHasType
 	def_special SE_EnterPwt
 	def_special SE_LeavePwt
 	def_special SE_PwtBufferCupName
+	def_special SE_PwtBufferFormatInfo
 	def_special SE_PwtGetCupPrize
 	def_special SE_PwtEnterWholeParty
 	def_special SE_SetContestHallStaffGfx
@@ -259,6 +273,7 @@ gSpecials::
 	def_special SE_PwtSetCupPrizeReceived
 	def_special SE_PwtIsEightTrainerTourney
 	def_special SE_PwtCupHasEnoughTrainers
+	def_special SE_PwtAlolaCupOpen
 	def_special DoLotteryCornerComputerEffect
 	def_special EndLotteryCornerComputerEffect
 	def_special ChooseMonForMoveRelearner, waitstate=1
@@ -688,11 +703,25 @@ gSpecials::
 	def_special SinnohTrophyGardenPick
 	def_special SinnohHoneyTreeMon
 	def_special SinnohMarshBinoculars
-	def_special SinnohHoneyReady
+	def_special SinnohHoneyState
 	def_special SinnohHoneySlather
 	def_special SinnohDayOfWeek
 	def_special SinnohBattlegroundSelect
 	def_special SE_DojoSelectLeaders
+	def_special SE_ZQ_ChooseKukuiCrystal
+	def_special SE_ZQ_PickPrimaCrystal
+	def_special SE_ZQ_MarkPrimaCrystal
+	def_special SE_ZQ_CheckPractice
+	def_special SE_ZQ_CountTrials
+	def_special SE_ZQ_SensorsChecked
+	def_special SE_TERA_ShardItem
+	def_special SE_TERA_BufferTeraType
+	def_special SE_TERA_SetTeraType
+	def_special SE_TERA_CannotChange
+	def_special SE_ZQ_PartyKnowsMoveType
+	def_special SE_HotelSelectGuests
+	def_special SE_HotelGuestBattledToday
+	def_special SE_HotelGuestSetBattled
 	def_special SinnohBattlegroundMsgSet
 	def_special SinnohMaidTarget
 	def_special SinnohAddBattleTurns
@@ -714,3 +743,15 @@ gSpecials::
 	def_special SE_QuickFly
 	def_special SeBufferStarterMegaStone
 	def_special SeShipRouteOpen
+	def_special SinnohHoneyClear
+	def_special SE_ZQ_UpdateKiaweVents
+	def_special SE_ResetContestCondition
+	def_special SE_CountPlates
+
+	def_special SE_StartLisiaTourContest
+	def_special SE_IsLisiaTourContest
+	def_special SE_FinishLisiaTourContest
+
+	def_special SE_StartSinnohRoamer
+	def_special SE_TryHyperTraining
+	def_special SE_BufferHiddenPowerType

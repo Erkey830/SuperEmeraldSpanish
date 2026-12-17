@@ -541,6 +541,63 @@ SlateportCity_Pokemart_PowerTMs:
 	.2byte ITEM_TM_SECRET_POWER
 	pokemartlistend
 
+SlateportCity_EventScript_EvolutionClerk::
+	lock
+	faceplayer
+	goto_if_unset FLAG_BADGE05_GET, SlateportCity_EventScript_EvolutionClerkClosed
+	message gText_HowMayIServeYou
+	waitmessage
+	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_EventScript_EvolutionClerkFull
+	pokemart SlateportCity_Pokemart_EvolutionAfterNorman
+	goto SlateportCity_EventScript_EvolutionClerkDone
+
+SlateportCity_EventScript_EvolutionClerkFull:
+	pokemart SlateportCity_Pokemart_EvolutionFull
+SlateportCity_EventScript_EvolutionClerkDone:
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+SlateportCity_EventScript_EvolutionClerkClosed:
+	msgbox SlateportCity_Text_EvolutionClerkClosed, MSGBOX_DEFAULT
+	release
+	end
+
+SlateportCity_Text_EvolutionClerkClosed:
+	.string "I sell items that help Pokémon\n"
+	.string "evolve.\p"
+	.string "Come back with the Balance Badge,\n"
+	.string "and I'll show you my stock.$"
+
+	.align 2
+@ The full stock includes all the evolution items sold on Celadon Dept. Store 4F.
+SlateportCity_Pokemart_EvolutionFull:
+	.2byte ITEM_MOON_STONE
+	.2byte ITEM_SUN_STONE
+	.2byte ITEM_METAL_COAT
+	.2byte ITEM_DRAGON_SCALE
+	.2byte ITEM_RAZOR_CLAW
+	.2byte ITEM_RAZOR_FANG
+	.2byte ITEM_BLACK_AUGURITE
+	.2byte ITEM_PEAT_BLOCK
+SlateportCity_Pokemart_EvolutionAfterNorman:
+	.2byte ITEM_LINKING_CORD
+	.2byte ITEM_FIRE_STONE
+	.2byte ITEM_THUNDER_STONE
+	.2byte ITEM_WATER_STONE
+	.2byte ITEM_LEAF_STONE
+	.2byte ITEM_SHINY_STONE
+	.2byte ITEM_DUSK_STONE
+	.2byte ITEM_DAWN_STONE
+	.2byte ITEM_ICE_STONE
+	.2byte ITEM_UPGRADE
+	.2byte ITEM_DUBIOUS_DISC
+	.2byte ITEM_ELECTIRIZER
+	.2byte ITEM_MAGMARIZER
+	.2byte ITEM_PROTECTOR
+	.2byte ITEM_REAPER_CLOTH
+	pokemartlistend
+
 @ Scene with Capt Sterns interview and Team Aqua announcing plans to steal Submarine
 SlateportCity_EventScript_CaptStern::
 	lockall
@@ -1138,11 +1195,11 @@ SlateportCity_Text_CaptainsACelebrity:
 	.string "The CAPTAIN's a celebrity!$"
 
 SlateportCity_Text_BigSmileForCamera:
-	.string "Ty: Okay, Capt. Stern, a big smile\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Ty:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Okay, Capt. Stern, a big smile\n"
 	.string "for the camera!$"
 
 SlateportCity_Text_MostInvaluableExperience:
-	.string "Gabby: I see, I see. You've had a most\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gabby:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I see, I see. You've had a most\n"
 	.string "invaluable experience…$"
 
 SlateportCity_Text_SternMoveAheadWithExploration:
@@ -1162,7 +1219,7 @@ SlateportCity_Text_SternWhewFirstInterview:
 	.string "TV. That was nerve-wracking.$"
 
 SlateportCity_Text_OhPlayerWeMadeDiscovery:
-	.string "Oh! {PLAYER}{KUN}!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Capt. Stern:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh! {PLAYER}{KUN}!\n"
 	.string "You're looking great!\p"
 	.string "We made a huge discovery on our last\n"
 	.string "seafloor exploration.\p"
@@ -1189,12 +1246,12 @@ SlateportCity_Text_SternWhatWasAllThat:
 	.string "Where did it come from?$"
 
 SlateportCity_Text_FromHarborTryingToTakeSub:
-	.string "It's from the HARBOR!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Capt. Stern:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It's from the HARBOR!\p"
 	.string "The submarine!\n"
 	.string "They're trying to take it!$"
 
 SlateportCity_Text_PleaseComeWithMe:
-	.string "{PLAYER}{KUN}!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Capt. Stern:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}{KUN}!\n"
 	.string "Please, come with me!$"
 
 SlateportCity_Text_BattleTentSign:

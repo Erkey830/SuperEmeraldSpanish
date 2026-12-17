@@ -1,42 +1,82 @@
 CelesticTown_Ruins_sinnoh_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SE_Coronet_OnTransition
 	.byte 0
+
+SE_Coronet_OnTransition:
+	setflag FLAG_SE_HIDE_CORONET_CYNTHIA
+	goto_if_unset FLAG_SE_SINNOH_LEAGUE_CLEARED, SE_Coronet_TransitionEnd
+	goto_if_lt VAR_SE_GALACTIC_QUEST, 9, SE_Coronet_TransitionEnd
+	clearflag FLAG_SE_HIDE_CORONET_CYNTHIA
+SE_Coronet_TransitionEnd:
+	end
+
+SE_EventScript_CoronetCynthia::
+	lock
+	faceplayer
+	goto_if_set FLAG_SE_CORONET_COMPLETED, SE_Coronet_CynthiaAfter
+	goto_if_unset FLAG_SE_CORONET_STARTED, SE_Coronet_CynthiaIntro
+	goto_if_unset FLAG_SE_CORONET_PILLAR_NOTE, SE_Coronet_CynthiaPillar
+	goto_if_unset FLAG_SE_CORONET_CAVE_NOTE, SE_Coronet_CynthiaCave
+	msgbox SE_Coronet_Text_CynthiaConclusion, MSGBOX_DEFAULT
+	setflag FLAG_SE_CORONET_COMPLETED
+	release
+	end
+
+SE_Coronet_CynthiaIntro:
+	msgbox SE_Coronet_Text_CynthiaIntro, MSGBOX_DEFAULT
+	setflag FLAG_SE_CORONET_STARTED
+	release
+	end
+
+SE_Coronet_CynthiaPillar:
+	msgbox SE_Coronet_Text_CynthiaPillar, MSGBOX_DEFAULT
+	release
+	end
+
+SE_Coronet_CynthiaCave:
+	msgbox SE_Coronet_Text_CynthiaCave, MSGBOX_DEFAULT
+	release
+	end
+
+SE_Coronet_CynthiaAfter:
+	goto SE_EventScript_PlatesCynthia
+
+SE_Coronet_Text_CynthiaIntro:
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Cynthia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Looker has closed his case,\n"
+	.string "but Cyrus left us with a question.\p"
+	.string "Why did he choose Spear Pillar?\p"
+	.string "My grandmother noticed the same sign\n"
+	.string "in this painting and in two other\l"
+	.string "places: the altar on Mt. Coronet,\l"
+	.string "and the stones in Turnback Cave.\p"
+	.string "Could you read them both? The Journal\n"
+	.string "will help you keep track.$"
+
+SE_Coronet_Text_CynthiaPillar:
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Cynthia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Look at the altar high up\n"
+	.string "on Spear Pillar, on Mt. Coronet.$"
+
+SE_Coronet_Text_CynthiaCave:
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Cynthia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Check the stones in the\n"
+	.string "deepest room of Turnback Cave, near\n"
+	.string "Sendoff Spring.$"
+
+SE_Coronet_Text_CynthiaConclusion:
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Cynthia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The altar speaks of two\n"
+	.string "forces holding the world together.\p"
+	.string "The cave remembers a third, on the\n"
+	.string "other side. See the same shape here?\p"
+	.string "Cyrus read the altar as instructions.\n"
+	.string "I think the people who carved it\n"
+	.string "meant it as a warning.\p"
+	.string "I'll make sure both accounts stay\n"
+	.string "here in Celestic. Thank you.$"
 
 CelesticTown_Ruins_EventScript_SNElder::
 	call CelesticTown_Ruins_EventScript_SNCharm
 	lock
 	faceplayer
-	goto_if_set FLAG_SN_RECEIVED_HM_SURF, CelesticTown_Ruins_EventScript_SNElderDone
-	msgbox CelesticTown_Ruins_Text_SNElder1, MSGBOX_DEFAULT
-	giveitem ITEM_HM_SURF
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_SN_RECEIVED_HM_SURF
-	msgbox CelesticTown_Ruins_Text_SNElder2, MSGBOX_DEFAULT
-	release
-	end
-
-CelesticTown_Ruins_Text_SNElder2::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Elder:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} If a Pokémon learns SURF, it\n"
-	.string "can carry you across water and the\l"
-	.string "sea. Please, use it well.$"
-
-CelesticTown_Ruins_Text_SNElder1::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Elder:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That cave painting isn't\n"
-	.string "protected simply because it's old.\p"
-	.string "We've preserved it because we value\n"
-	.string "the memories that it represents.\p"
-	.string "A strange man once came here who\n"
-	.string "failed to understand that.\p"
-	.string "He wanted to change the world…\n"
-	.string "What need is there to change it?\p"
-	.string "The time and space of Sinnoh are\n"
-	.string "filled with the memories of\l"
-	.string "countless people and Pokémon.\p"
-	.string "Oh, yes. You came all the way from\n"
-	.string "Hoenn, didn't you? Take this.\p"
-	.string "It belonged to my granddaughter,\n"
-	.string "but she doesn't use it anymore.$"
-
-CelesticTown_Ruins_EventScript_SNElderDone::
+	@ Super Emerald: HMs are only found in Hoenn, so the elder no longer gives SURF
 	msgbox CelesticTown_Ruins_Text_PtNpc1_0, MSGBOX_DEFAULT
 	release
 	end

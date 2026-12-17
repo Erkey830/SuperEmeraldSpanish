@@ -614,31 +614,6 @@ gStdScripts_End::
 	.include "data/maps/MtMoon_B1F_Frlg/scripts.inc"
 	.include "data/maps/MtMoon_B2F_Frlg/scripts.inc"
 	.include "data/maps/SSAnne_Exterior_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_1F_Corridor_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_2F_Corridor_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_3F_Corridor_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_B1F_Corridor_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_Deck_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_Kitchen_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_CaptainsOffice_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_1F_Room1_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_1F_Room2_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_1F_Room3_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_1F_Room4_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_1F_Room5_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_1F_Room7_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_2F_Room1_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_2F_Room2_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_2F_Room3_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_2F_Room4_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_2F_Room5_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_2F_Room6_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_B1F_Room1_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_B1F_Room2_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_B1F_Room3_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_B1F_Room4_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_B1F_Room5_Frlg/scripts.inc"
-	.include "data/maps/SSAnne_1F_Room6_Frlg/scripts.inc"
 	.include "data/maps/UndergroundPath_NorthEntrance_Frlg/scripts.inc"
 	.include "data/maps/UndergroundPath_NorthSouthTunnel_Frlg/scripts.inc"
 	.include "data/maps/UndergroundPath_SouthEntrance_Frlg/scripts.inc"
@@ -2356,10 +2331,22 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/se_navel_rock.inc" @ Super Emerald
 	.include "data/scripts/se_quests.inc" @ Super Emerald
 	.include "data/scripts/se_quests2.inc" @ Super Emerald
+	.include "data/scripts/se_zquest.inc" @ Super Emerald
+	.include "data/scripts/se_dynamax.inc" @ Super Emerald
+	.include "data/scripts/se_bpshop.inc" @ Super Emerald
+	.include "data/scripts/se_formats.inc" @ Super Emerald
 	.include "data/scripts/se_quick_menu.inc" @ Super Emerald
 	.include "data/scripts/se_quests3.inc" @ Super Emerald
 	.include "data/scripts/se_quests4.inc" @ Super Emerald: villain bases after the story
 	.include "data/scripts/se_pwt.inc" @ Super Emerald
+	.include "data/scripts/se_visitors.inc" @ Super Emerald
+	.include "data/scripts/se_tera.inc" @ Super Emerald
+	.include "data/scripts/se_contest_condition.inc"
+	.include "data/scripts/se_gamecorner.inc" @ Super Emerald
+	.include "data/scripts/se_hoenn_story.inc" @ Super Emerald
+	.include "data/scripts/se_zinnia.inc" @ Super Emerald
+	.include "data/scripts/se_plates.inc" @ Super Emerald
+	.include "data/scripts/se_dreamers.inc" @ Super Emerald
 	.include "data/scripts/se_battle_tower_sinnoh.inc" @ Super Emerald
 	.include "data/scripts/se_elevators.inc" @ Super Emerald
 	.include "data/scripts/se_ships.inc" @ Super Emerald

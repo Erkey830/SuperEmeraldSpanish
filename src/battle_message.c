@@ -7,6 +7,7 @@
 #include "battle_message.h"
 #include "battle_partner.h"
 #include "battle_setup.h"
+#include "se_battle_presentation.h"
 #include "battle_special.h"
 #include "battle_z_move.h"
 #include "data.h"
@@ -35,6 +36,7 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/opponents.h"
+#include "constants/rgb.h"
 #include "constants/species.h"
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
@@ -3865,6 +3867,12 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     struct TextPrinterTemplate printerTemplate;
     u8 speed;
 
+    if (windowId == B_WIN_ACTION_MENU && SE_UseBattleCommandButtons())
+        return;
+
+    bool32 hasMovePanel = FALSE;
+    bool32 hasActionPrompt = FALSE;
+    bool32 hasMessageFrame = (windowId & ~B_WIN_COPYTOVRAM) == B_WIN_MSG && SE_UseBattleCommandButtons();
     if (windowId & B_WIN_COPYTOVRAM)
     {
         windowId &= ~B_WIN_COPYTOVRAM;
@@ -3872,7 +3880,9 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     }
     else
     {
-        FillWindowPixelBuffer(windowId, textInfo[windowId].fillValue);
+        FillWindowPixelBuffer(windowId, hasMessageFrame ? PIXEL_FILL(SE_BATTLE_MESSAGE_FILL_COLOR) : textInfo[windowId].fillValue);
+        hasMovePanel = SE_DrawBattleMovePanel(windowId);
+        hasActionPrompt = windowId == B_WIN_ACTION_PROMPT && SE_DrawBattleActionPrompt();
         copyToVram = TRUE;
     }
 
@@ -3887,6 +3897,52 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     printerTemplate.letterSpacing = textInfo[windowId].letterSpacing;
     printerTemplate.lineSpacing = textInfo[windowId].lineSpacing;
     printerTemplate.color = textInfo[windowId].color;
+    if (hasMessageFrame)
+    {
+        printerTemplate.x = printerTemplate.currentX = 1;
+        printerTemplate.color.background = SE_BATTLE_MESSAGE_FILL_COLOR;
+        printerTemplate.color.accent = SE_BATTLE_MESSAGE_FILL_COLOR;
+        printerTemplate.color.shadow = 3;
+    }
+    if (hasMovePanel)
+    {
+        printerTemplate.color.background = TEXT_COLOR_TRANSPARENT;
+        printerTemplate.color.accent = TEXT_COLOR_TRANSPARENT;
+    }
+    if (hasActionPrompt)
+    {
+        printerTemplate.x = printerTemplate.currentX = 9;
+        printerTemplate.y = printerTemplate.currentY = 8;
+        printerTemplate.color.foreground = 1;
+        printerTemplate.color.background = TEXT_COLOR_TRANSPARENT;
+        printerTemplate.color.accent = TEXT_COLOR_TRANSPARENT;
+        printerTemplate.color.shadow = 3;
+    }
+    if (hasMovePanel)
+    {
+        printerTemplate.y = printerTemplate.currentY = 4;
+        if (windowId == B_WIN_MOVE_TYPE)
+        {
+            printerTemplate.y = printerTemplate.currentY = 6;
+            printerTemplate.color.foreground = 14;
+            printerTemplate.color.shadow = SE_BATTLE_TYPE_BADGE_SHADOW_COLOR;
+            printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, 42);
+            printerTemplate.x = printerTemplate.currentX =
+                11 + GetStringCenterAlignXOffsetWithLetterSpacing(printerTemplate.fontId, text, 42, printerTemplate.letterSpacing);
+        }
+        else if (windowId == B_WIN_PP || windowId == B_WIN_PP_REMAINING)
+        {
+            const s32 width = WindowWidthPx(windowId);
+            printerTemplate.fontId = FONT_NARROW;
+            printerTemplate.y = printerTemplate.currentY = 2;
+            const s32 textWidth = GetStringWidth(printerTemplate.fontId, text, printerTemplate.letterSpacing);
+            const s32 freeSpace = max(0, width - textWidth);
+            if (windowId == B_WIN_PP)
+                printerTemplate.x = printerTemplate.currentX = min(7, freeSpace);
+            else
+                printerTemplate.x = printerTemplate.currentX = max(0, freeSpace - 6);
+        }
+    }
 
     if (B_WIN_MOVE_NAME_1 <= windowId && windowId <= B_WIN_MOVE_NAME_4)
     {
@@ -3894,7 +3950,17 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         // B_WIN_MOVE_NAME_1 and B_WIN_MOVE_NAME_3 are 16 wide for
         // Z-move details.
         if (gBattleStruct->zmove.viewing && windowId == B_WIN_MOVE_NAME_1)
-            printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 16 * TILE_WIDTH);
+        {
+            if (SE_UseBattleCommandButtons())
+                printerTemplate.x = printerTemplate.currentX = TILE_WIDTH;
+            printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 16 * TILE_WIDTH - printerTemplate.x);
+        }
+        else if (hasMovePanel)
+        {
+            printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, 9 * TILE_WIDTH);
+            printerTemplate.x = printerTemplate.currentX =
+                GetStringCenterAlignXOffsetWithLetterSpacing(printerTemplate.fontId, text, 11 * TILE_WIDTH, printerTemplate.letterSpacing);
+        }
         else
             printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 8 * TILE_WIDTH);
     }
@@ -3937,15 +4003,34 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
 
     if (copyToVram)
     {
-        PutWindowTilemap(windowId);
+        if (hasMovePanel && B_WIN_MOVE_NAME_1 <= windowId && windowId <= B_WIN_MOVE_NAME_4)
+            PutWindowRectTilemapOverridePalette(windowId, 0, 0, 11, 3, GetWindowAttribute(windowId, WINDOW_PALETTE_NUM));
+        else
+            PutWindowTilemap(windowId);
         CopyWindowToVram(windowId, COPYWIN_FULL);
     }
 }
 
+void BattlePutMovePpOnWindow(enum BattlerId battler, u8 currentPP, u8 maxPP)
+{
+    enum StringConvertMode mode = SE_UseBattleCommandButtons() ? STR_CONV_MODE_LEFT_ALIGN : STR_CONV_MODE_RIGHT_ALIGN;
+    SetPPNumbersPaletteInMoveSelection(battler);
+    u8 *text = ConvertIntToDecimalStringN(gDisplayedStringBattle, currentPP, mode, 2);
+    *text++ = CHAR_SLASH;
+    ConvertIntToDecimalStringN(text, maxPP, mode, 2);
+    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
+}
+
 void SetPPNumbersPaletteInMoveSelection(enum BattlerId battler)
 {
+    static const u16 sModernPpPalette[] = {
+        RGB(19, 13, 3), RGB(29, 24, 15),
+        RGB(19, 8, 2),  RGB(30, 21, 14),
+        RGB(20, 3, 5),  RGB(30, 20, 23),
+        RGB(7, 7, 10),  RGB(25, 24, 26),
+    };
     struct ChooseMoveStruct *chooseMoveStruct = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
-    const u16 *palPtr = gPPTextPalette;
+    const u16 *palPtr = SE_UseBattleCommandButtons() ? sModernPpPalette : gPPTextPalette;
     u8 var;
 
     if (!gBattleStruct->zmove.viewing)

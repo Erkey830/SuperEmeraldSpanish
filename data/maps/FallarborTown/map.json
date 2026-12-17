@@ -140,14 +140,6 @@
     },
     {
       "type": "sign",
-      "x": 15,
-      "y": 7,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Common_EventScript_ShowPokemonCenterSign"
-    },
-    {
-      "type": "sign",
       "x": 6,
       "y": 8,
       "elevation": 0,
@@ -192,11 +184,8 @@
       "y": 15,
       "elevation": 3,
       "item": "ITEM_NUGGET",
-      "flag": "FLAG_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET",
-      "quantity": 1,
-      "underfoot": false
+      "flag": "FLAG_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET"
     }
   ],
-  "floor_number": 0,
   "region": "REGION_HOENN"
 }

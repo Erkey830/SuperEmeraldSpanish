@@ -23,6 +23,16 @@
 #define FLAG_SE_HIDE_LUNAR_WING              0x3219
 #define FLAG_SE_HEARD_NORMAN_EPILOGUE        0x321A
 #define FLAG_SE_LOOKER_OVAL_CHARM_PENDING    0x321B
+// Cynthia's investigation after Looker's last case.
+#define FLAG_SE_CORONET_STARTED              0x321C
+#define FLAG_SE_CORONET_PILLAR_NOTE          0x321D
+#define FLAG_SE_CORONET_CAVE_NOTE            0x321E
+#define FLAG_SE_CORONET_COMPLETED            0x321F
+#define FLAG_SE_HIDE_CORONET_CYNTHIA         0x3233
+#define FLAG_SE_PLATES_STARTED               0x3234 // Cynthia asked for the 17 Plates (gave the Pixie Plate)
+#define FLAG_SE_PLATES_REWARD                0x3235 // the Plates resonated in the Hall of Origin
+#define FLAG_SE_MESPRIT_ROAMING              0x3236
+#define FLAG_SE_CRESSELIA_ROAMING            0x3237
 // Navel Rock (Mystic Ticket): Solgaleo at the summit, Lunala in the lower chamber. New flags, so saves that
 // already finished the old Ho-Oh/Lugia encounters there still meet both.
 #define FLAG_SE_CAUGHT_SOLGALEO              0x3208
@@ -79,6 +89,11 @@
 #define FLAG_DAILY_SE_SINNOH_LEAGUE              0x3251
 #define FLAG_DAILY_SE_RIVAL_ORO                  0x3252
 #define FLAG_DAILY_SE_RIVAL_LUCAS                0x3253
+#define FLAG_DAILY_SE_HOTEL_GUEST_0              0x3254 // Pokémon Mansion Hotel terrace slot 0
+#define FLAG_DAILY_SE_HOTEL_GUEST_1              0x3255 // Pokémon Mansion Hotel terrace slot 1
+#define FLAG_DAILY_SE_HOTEL_GUEST_2              0x3256 // Pokémon Mansion Hotel terrace slot 2
+#define FLAG_DAILY_SE_HOTEL_GUEST_3              0x3257 // Pokémon Mansion Hotel terrace slot 3
+#define FLAG_DAILY_SE_HOTEL_GUEST_4              0x3258 // Pokémon Mansion Hotel terrace slot 4
 
 // Celebi event at the Ilex Forest shrine (GS Ball from the Ruins of Alph)
 #define FLAG_SE_GS_BALL_PLACED                   0x3260
@@ -99,7 +114,7 @@
 #define FLAG_SE_ITEM_PAL_PARK_GALARICA_WREATH 0x326C
 #define FLAG_SE_ITEM_PAL_PARK_ICE_STONE       0x326D
 #define FLAG_SE_ITEM_PAL_PARK_RAZOR_CLAW      0x326E
-// Static legendaries: hidden until the Sinnoh League is cleared (see event_object_movement.c)
+// Static legendary encounter flags. The unlock depends on the encounter map (see SE_ShouldHideLegend).
 #define FLAG_SE_LEGENDS_START                    0x3280
 #define FLAG_SE_LEG_VICTINI              0x3280
 #define FLAG_SE_LEG_KELDEO               0x3281
@@ -200,6 +215,8 @@
 #define FLAG_SE_SINNOH_TOWER             0x32DA // set while in Sinnoh's Battle Tower: Palmer is the Frontier Brain and warps lead to the Sinnoh maps
 #define FLAG_SE_TOWER_DATA_SINNOH        0x32DC // the Battle Tower records loaded in the save are Sinnoh's (Hoenn's are in VAR_SE_TOWER_DATA)
 #define FLAG_SE_HEARTHOME_CONTEST        0x32DB // set in Hearthome's contest lobby: Sinnoh opponents, return there after the contest
+#define FLAG_SE_LISIA_TOUR_LILYCOVE      0x2665
+#define FLAG_SE_LISIA_TOUR_DONE          0x2666
 
 #define FLAG_SE_EEVEE_FAN_VAPOREON   0x32DD // Celadon Condominiums Eevee fan (Kanto): shown
 #define FLAG_SE_EEVEE_FAN_JOLTEON    0x32DE // Celadon Condominiums Eevee fan (Kanto): shown
@@ -212,7 +229,14 @@
 #define FLAG_SE_EEVEE_FAN_DONE       0x32E5 // Eevee fan: all eight shown, Ability Patch given
 #define FLAG_SE_SUNYSHORE_GYM_BARRIERS 0x32E6 // Sunyshore Gym barriers state (was shared with Mauville's FLAG_MAUVILLE_GYM_BARRIERS_STATE)
 #define FLAG_SE_DOME_DATA_PWT        0x32E7 // the Battle Dome records loaded in the save are the PWT's (Hoenn's are in VAR_SE_DOME_DATA)
-#define FLAG_SE_PWT_PRIZE_KANTO      0x32E8 // 0x32E8-0x32EE: first-win prize of each PWT cup received (SE_PWT_CUP_* order)
+#define FLAG_SE_PWT_PRIZE_KANTO      0x32E8 // 0x32E8 and 0x32EB-0x32EE: first-win prize of the Kanto, Sinnoh, Kalos,
+                                            // Champions and World cups received (SE_PWT_CUP_* order). 0x32E9 and 0x32EA
+                                            // were shared with FLAG_SE_AUTO_RUN/INFINITE_REPEL: Johto and Hoenn moved below.
+#define FLAG_SE_PWT_PRIZE_JOHTO      0x2660 // (Johto extended block, see flags_se_sevii.h)
+#define FLAG_SE_PWT_PRIZE_HOENN      0x2661
+#define FLAG_SE_PWT_PRIZE_GALAR      0x2662
+#define FLAG_SE_PWT_PRIZE_PALDEA     0x2663
+#define FLAG_SE_PWT_PRIZE_ALOLA      0x2664
 
 // Super Emerald: villain bases after the story (second block of side-quest objects, never set;
 // shown at their quest stage, see sSEQuestObjects in event_object_movement.c)

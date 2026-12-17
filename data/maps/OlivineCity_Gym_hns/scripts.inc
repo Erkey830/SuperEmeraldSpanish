@@ -3,7 +3,7 @@ OlivineCity_Gym_hns_MapScripts::
 
 
 OlivineCity_Gym_Text_JasmineSteelTypeIntro::
-	.string "…Thank you for your help at the\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jasmine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} …Thank you for your help at the\n"
 	.string "LIGHTHOUSE…\p"
 	.string "But this is different.\n"
 	.string "Please allow me to introduce myself.\p"
@@ -89,7 +89,9 @@ OlivineCity_Gym_EventScript_Statue::
 	end
 
 OlivineCity_Gym_Text_GymStatue::
-	.string "Olivine City POKéMON GYM$"
+	.string "Olivine City POKéMON GYM\p"
+	.string "Jasmine's Certified Trainers:\n"
+	.string "Gold$"
 
 OlivineCity_Gym_EventScript_Statue2::
 	msgbox OlivineCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
@@ -100,4 +102,4 @@ OlivineCity_Gym_EventScript_Statue2::
 OlivineCity_Gym_Text_GymStatueCertified::
 	.string "Olivine City POKéMON GYM\p"
 	.string "Jasmine's Certified Trainers:\n"
-	.string "{PLAYER}$"
+	.string "Gold, {PLAYER}$"

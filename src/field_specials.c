@@ -6052,3 +6052,41 @@ void SE_QuickFly(void)
     FadeScreen(FADE_TO_BLACK, 0);
     CreateTask(Task_SeQuickFly, 8);
 }
+
+bool8 SE_ResetContestCondition(void)
+{
+    static const enum MonData attributes[] = {
+        MON_DATA_COOL, MON_DATA_BEAUTY, MON_DATA_CUTE,
+        MON_DATA_SMART, MON_DATA_TOUGH, MON_DATA_SHEEN,
+    };
+    u8 zero = 0;
+    u16 slot = gSpecialVar_0x8004;
+
+    if (slot >= gPartiesCount[B_TRAINER_PLAYER])
+        return FALSE;
+
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+        return FALSE;
+
+    for (u32 i = 0; i < ARRAY_COUNT(attributes); i++)
+        SetMonData(mon, attributes[i], &zero);
+
+    return TRUE;
+}
+
+bool8 SE_BufferHiddenPowerType(void)
+{
+    u32 slot = gSpecialVar_0x8004;
+    if (slot >= gPartiesCount[B_TRAINER_PLAYER])
+        return FALSE;
+
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+    if (GetMonData(mon, MON_DATA_IS_EGG))
+        return FALSE;
+
+    enum Type type = CheckDynamicMoveType(mon, MOVE_HIDDEN_POWER, B_BATTLER_0, MON_OUTSIDE_BATTLE);
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, gTypesInfo[type].name);
+    return TRUE;
+}

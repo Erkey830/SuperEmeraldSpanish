@@ -19,6 +19,7 @@
 #include "util.h"
 #include "item_icon.h"
 #include "pokemon_icon.h"
+#include "unbound_start_menu.h"
 #include "constants/field_specials.h"
 #include "constants/items.h"
 #include "constants/script_menu.h"
@@ -106,6 +107,19 @@ static const struct ListMenuTemplate sScriptableListMenuTemplate =
     .fontId = FONT_NORMAL,
 };
 
+static void Task_HandleQuickMenuCarousel(u8 taskId)
+{
+    u8 result = Usm_HandleQuickInput();
+    if (result == MENU_ACTION_NONE)
+        return;
+
+    PlaySE(SE_SELECT);
+    Usm_Close();
+    gSpecialVar_Result = result;
+    ScriptContext_Enable();
+    DestroyTask(taskId);
+}
+
 bool8 ScriptMenu_MultichoiceDynamic(u8 left, u8 top, u8 argc, struct ListMenuItem *items, bool8 ignoreBPress, u8 maxBeforeScroll, u32 initialRow, u32 callbackSet)
 {
     if (FuncIsActiveTask(Task_HandleMultichoiceInput) == TRUE)
@@ -116,6 +130,23 @@ bool8 ScriptMenu_MultichoiceDynamic(u8 left, u8 top, u8 argc, struct ListMenuIte
     else
     {
         gSpecialVar_Result = 0xFF;
+        if (callbackSet == DYN_MULTICHOICE_CB_SE_QUICK_MENU)
+        {
+            bool32 canFly = FALSE;
+            for (u32 i = 0; i < argc; i++)
+                canFly |= items[i].id == SE_QUICK_MENU_FLY;
+            if (Usm_OpenQuick(canFly))
+            {
+                CreateTask(Task_HandleQuickMenuCarousel, 80);
+                if (FuncIsActiveTask(Task_HandleQuickMenuCarousel))
+                {
+                    FreeListMenuItems(items, argc);
+                    return TRUE;
+                }
+                Usm_Close();
+            }
+            callbackSet = DYN_MULTICHOICE_CB_NONE;
+        }
         DrawMultichoiceMenuDynamic(left, top, argc, items, ignoreBPress, initialRow, maxBeforeScroll, callbackSet);
         return TRUE;
     }

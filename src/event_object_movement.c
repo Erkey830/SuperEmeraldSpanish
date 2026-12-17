@@ -623,6 +623,48 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_SEViola, OBJ_EVENT_PAL_TAG_SE_VIOLA},
     {gObjectEventPal_SEWulfric, OBJ_EVENT_PAL_TAG_SE_WULFRIC},
     {gObjectEventPal_SEKris, OBJ_EVENT_PAL_TAG_SE_KRIS},
+    {gObjectEventPal_SEKukui, OBJ_EVENT_PAL_TAG_SE_KUKUI},
+    {gObjectEventPal_SEBurnet, OBJ_EVENT_PAL_TAG_SE_BURNET},
+    {gObjectEventPal_SEHau, OBJ_EVENT_PAL_TAG_SE_HAU},
+    {gObjectEventPal_SEMallow, OBJ_EVENT_PAL_TAG_SE_MALLOW},
+    {gObjectEventPal_SELana, OBJ_EVENT_PAL_TAG_SE_LANA},
+    {gObjectEventPal_SEOlivia, OBJ_EVENT_PAL_TAG_SE_OLIVIA},
+    {gObjectEventPal_SEMina, OBJ_EVENT_PAL_TAG_SE_MINA},
+    {gObjectEventPal_SEGladion, OBJ_EVENT_PAL_TAG_SE_GLADION},
+    {gObjectEventPal_SELusamine, OBJ_EVENT_PAL_TAG_SE_LUSAMINE},
+    {gObjectEventPal_SEHop, OBJ_EVENT_PAL_TAG_SE_HOP},
+    {gObjectEventPal_SELeon, OBJ_EVENT_PAL_TAG_SE_LEON},
+    {gObjectEventPal_SEMagnolia, OBJ_EVENT_PAL_TAG_SE_MAGNOLIA},
+    {gObjectEventPal_SEIlima, OBJ_EVENT_PAL_TAG_SE_ILIMA},
+    {gObjectEventPal_SEKiawe, OBJ_EVENT_PAL_TAG_SE_KIAWE},
+    {gObjectEventPal_SESophocles, OBJ_EVENT_PAL_TAG_SE_SOPHOCLES},
+    {gObjectEventPal_SEMolayne, OBJ_EVENT_PAL_TAG_SE_MOLAYNE},
+    {gObjectEventPal_SEKahili, OBJ_EVENT_PAL_TAG_SE_KAHILI},
+    {gObjectEventPal_SEMilo, OBJ_EVENT_PAL_TAG_SE_MILO},
+    {gObjectEventPal_SENessa, OBJ_EVENT_PAL_TAG_SE_NESSA},
+    {gObjectEventPal_SEKabu, OBJ_EVENT_PAL_TAG_SE_KABU},
+    {gObjectEventPal_SEBea, OBJ_EVENT_PAL_TAG_SE_BEA},
+    {gObjectEventPal_SEAllister, OBJ_EVENT_PAL_TAG_SE_ALLISTER},
+    {gObjectEventPal_SEOpal, OBJ_EVENT_PAL_TAG_SE_OPAL},
+    {gObjectEventPal_SEBede, OBJ_EVENT_PAL_TAG_SE_BEDE},
+    {gObjectEventPal_SEGordie, OBJ_EVENT_PAL_TAG_SE_GORDIE},
+    {gObjectEventPal_SEMelony, OBJ_EVENT_PAL_TAG_SE_MELONY},
+    {gObjectEventPal_SEPiers, OBJ_EVENT_PAL_TAG_SE_PIERS},
+    {gObjectEventPal_SEMarnie, OBJ_EVENT_PAL_TAG_SE_MARNIE},
+    {gObjectEventPal_SERaihan, OBJ_EVENT_PAL_TAG_SE_RAIHAN},
+    {gObjectEventPal_SEAvery, OBJ_EVENT_PAL_TAG_SE_AVERY},
+    {gObjectEventPal_SEKlara, OBJ_EVENT_PAL_TAG_SE_KLARA},
+    {gObjectEventPal_SEKaty, OBJ_EVENT_PAL_TAG_SE_KATY},
+    {gObjectEventPal_SEBrassius, OBJ_EVENT_PAL_TAG_SE_BRASSIUS},
+    {gObjectEventPal_SEIono, OBJ_EVENT_PAL_TAG_SE_IONO},
+    {gObjectEventPal_SEKofu, OBJ_EVENT_PAL_TAG_SE_KOFU},
+    {gObjectEventPal_SELarry, OBJ_EVENT_PAL_TAG_SE_LARRY},
+    {gObjectEventPal_SERyme, OBJ_EVENT_PAL_TAG_SE_RYME},
+    {gObjectEventPal_SETulip, OBJ_EVENT_PAL_TAG_SE_TULIP},
+    {gObjectEventPal_SEGrusha, OBJ_EVENT_PAL_TAG_SE_GRUSHA},
+    {gObjectEventPal_SEGeeta, OBJ_EVENT_PAL_TAG_SE_GEETA},
+    {gObjectEventPal_SEZinnia, OBJ_EVENT_PAL_TAG_SE_ZINNIA},
+    {gObjectEventPal_SEDreamer, OBJ_EVENT_PAL_TAG_SE_DREAMER},
     {gObjectEventPal_SEHoneyTree, OBJ_EVENT_PAL_TAG_SE_HONEY_TREE},
 // Super Emerald: Sinnoh end
 // Super Emerald: HnS begin
@@ -749,7 +791,6 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NpcGreenReflection,    OBJ_EVENT_PAL_TAG_NPC_GREEN_REFLECTION},
     {gObjectEventPal_NpcWhiteReflection,    OBJ_EVENT_PAL_TAG_NPC_WHITE_REFLECTION},
     {gObjectEventPal_Meteorite,             OBJ_EVENT_PAL_TAG_METEORITE},
-    {gObjectEventPal_SSAnne,                OBJ_EVENT_PAL_TAG_SS_ANNE},
     {gObjectEventPal_Seagallop,             OBJ_EVENT_PAL_TAG_SEAGALLOP},
 #endif // IS_FRLG
 #if OW_FOLLOWERS_POKEBALLS
@@ -3121,7 +3162,29 @@ static const struct { u16 flag; u16 var; u8 minStage; u8 maxStage; u16 reqFlag; 
     { FLAG_SE_QUEST_CYRUS,          VAR_SE_GALACTIC_QUEST, 7, 7, FLAG_SE_SINNOH_LEAGUE_CLEARED },
 };
 
-// Super Emerald: the National Dex legendaries only show up once the Sinnoh League is cleared
+bool32 SE_ZQ_IsObjectHidden(u16 flagId);
+bool32 SE_DMAX_IsObjectHidden(u16 flagId);
+bool32 SE_TERA_IsObjectHidden(u16 flagId);
+bool32 SE_HOENN_IsObjectHidden(u16 flagId);
+
+// Continuing a save rebuilds active sprites from the save before normal map spawning.
+void SE_RemoveHiddenSavedLegends(void)
+{
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *obj = &gObjectEvents[i];
+        if (!obj->active || obj->localId == 0 || obj->localId > OBJECT_EVENT_TEMPLATES_COUNT)
+            continue;
+
+        const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(obj->mapGroup, obj->mapNum);
+        const struct ObjectEventTemplate *template = GetObjectEventTemplateByLocalIdAndMap(obj->localId, obj->mapNum, obj->mapGroup);
+        // An older save in adjacent Route 21 can retain the Cinnabar object.
+        if ((header->regionMapSectionId == MAPSEC_CINNABAR_ISLAND && obj->graphicsId == OBJ_EVENT_GFX_SPECIES(RESHIRAM))
+         || (template != NULL && SE_ShouldHideLegend(template->flagId, header->regionMapSectionId)))
+            obj->active = FALSE;
+    }
+}
+
 static bool32 IsObjectTemplateHidden(u16 flagId)
 {
     if ((flagId >= FLAG_SE_QUEST_OBJ_START && flagId <= FLAG_SE_QUEST_OBJ_END)
@@ -3139,12 +3202,20 @@ static bool32 IsObjectTemplateHidden(u16 flagId)
             }
         }
     }
+    // Super Emerald: Kukui's expedition in Sevii
+    if (flagId >= FLAG_SE_ZOBJ_START && flagId <= FLAG_SE_ZOBJ_END)
+        return SE_ZQ_IsObjectHidden(flagId);
+    if (flagId >= FLAG_SE_DOBJ_START && flagId <= FLAG_SE_DOBJ_END)
+        return SE_DMAX_IsObjectHidden(flagId);
+    // Super Emerald: Geeta and Terastallization in Johto
+    if (flagId >= FLAG_SE_TOBJ_START && flagId <= FLAG_SE_TOBJ_END)
+        return SE_TERA_IsObjectHidden(flagId);
+    // Super Emerald: new Hoenn story scenes
+    if (flagId >= FLAG_SE_HOBJ_START && flagId <= FLAG_SE_HOBJ_END)
+        return SE_HOENN_IsObjectHidden(flagId);
     if (flagId == FLAG_SE_QUEST_JASMINE_LIGHTHOUSE)
         return !FlagGet(FLAG_JOHTO_BADGE6_GET);
-    if (FlagGet(flagId))
-        return TRUE;
-    if (((flagId >= FLAG_SE_LEGENDS_START && flagId <= FLAG_SE_LEGENDS_END) || flagId == FLAG_SE_LEG_NAGANADEL)
-     && !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED))
+    if (FlagGet(flagId) || SE_ShouldHideLegend(flagId, gMapHeader.regionMapSectionId))
         return TRUE;
     // Super Emerald: the Mega Stones fall over Hoenn when Steven gives the Mega Ring
     if (flagId >= FLAG_SFR_ITEM_ABOMASITE && flagId <= FLAG_SFR_ITEM_VENUSAURITE && VarGet(VAR_SE_MEGA_RING_STATE) < 2)
@@ -3500,6 +3571,22 @@ static void SetObjectEventDynamicGraphicsId(struct ObjectEvent *objectEvent)
 {
     if (objectEvent->graphicsId >= OBJ_EVENT_GFX_VARS && objectEvent->graphicsId <= OBJ_EVENT_GFX_VAR_F)
         objectEvent->graphicsId = VarGetObjectEventGraphicsId(objectEvent->graphicsId - OBJ_EVENT_GFX_VARS);
+}
+
+// Map load can change a graphics variable before the saved sprites are rebuilt.
+void RefreshSavedVariableObjectGraphics(void)
+{
+    const struct WarpData *location = &gSaveBlock1Ptr->location;
+
+    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *template = &gMapHeader.events->objectEvents[i];
+        u8 objectEventId;
+        if (template->graphicsId >= OBJ_EVENT_GFX_VARS
+         && template->graphicsId <= OBJ_EVENT_GFX_VAR_F
+         && !TryGetObjectEventIdByLocalIdAndMap(template->localId, location->mapNum, location->mapGroup, &objectEventId))
+            gObjectEvents[objectEventId].graphicsId = VarGetObjectEventGraphicsId(template->graphicsId - OBJ_EVENT_GFX_VARS);
+    }
 }
 
 void SetObjectInvisibility(u8 localId, u8 mapNum, u8 mapGroup, bool8 invisible)
@@ -9875,11 +9962,7 @@ static void UpdateObjectEventOffscreen(struct ObjectEvent *objectEvent, struct S
     x2 = x + graphicsInfo->width;
     y2 = y + graphicsInfo->height;
 
-    s32 minX = -16;
-    if (objectEvent->graphicsId == OBJ_EVENT_GFX_SS_ANNE)
-        minX = -32;
-
-    if (x >= DISPLAY_WIDTH + 16 || x2 < minX)
+    if (x >= DISPLAY_WIDTH + 16 || x2 < -16)
         objectEvent->offScreen = TRUE;
 
     if (y >= DISPLAY_HEIGHT + 16 || y2 < -16)
