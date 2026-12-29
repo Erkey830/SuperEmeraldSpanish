@@ -3,8 +3,8 @@
 @ (FLAG_SE_CAUGHT_/DEFEATED_SOLGALEO/LUNALA), so a save that already finished the old HO-OH/LUGIA
 @ encounters here still meets both. The object hide flags (FLAG_HIDE_HO_OH / FLAG_HIDE_LUGIA) are
 @ only temporary: every map entry recomputes them. The same scripts serve the Emerald maps
-@ (NavelRock_Top/Bottom, from LILYCOVE) and the FRLG ones (NavelRock_Summit/Base_Frlg, by
-@ SEAGALLOP from VERMILION); each map passes its own walk length in VAR_0x8009.
+@ (NavelRock_Top/Bottom, reachable from LILYCOVE) and the retained FRLG maps
+@ (NavelRock_Summit/Base_Frlg). Each map passes its own walk length in VAR_0x8009.
 
 SE_EventScript_NavelSolgaleoState::
 	setvar VAR_TEMP_1, 1
@@ -78,8 +78,8 @@ SE_EventScript_NavelSolgaleo::
 	releaseall
 	end
 
+@ Knocked out: it flies away and is back the next time you enter, like the other legends
 SE_EventScript_NavelSolgaleoDefeated::
-	setflag FLAG_SE_DEFEATED_SOLGALEO
 	goto SE_EventScript_LegendFled
 	end
 
@@ -124,8 +124,8 @@ SE_EventScript_NavelLunala::
 	releaseall
 	end
 
+@ Knocked out: it flies away and is back the next time you enter, like the other legends
 SE_EventScript_NavelLunalaDefeated::
-	setflag FLAG_SE_DEFEATED_LUNALA
 	goto SE_EventScript_LegendFled
 	end
 

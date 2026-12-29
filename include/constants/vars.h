@@ -278,8 +278,8 @@
 #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
 #define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
 #define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
-#define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
-#define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
+#define VAR_SE_DEXNAV_FISH_SPECIES                        0x40FE // Super Emerald: species registered in the DexNav to fish for
+#define VAR_SE_DEXNAV_FISH_MAP                            0x40FF // Super Emerald: map (group << 8 | num) where that species is fished for
 
 #ifdef SFR_GEN_VARS
 #define VARS_END                                         0x40FF
@@ -422,7 +422,9 @@
 #define VAR_SE_DOME_DATA_END          0x5034
 #define VAR_SE_PWT_CUP                0x5035 // Pokemon World Tournament: chosen cup (SE_PWT_CUP_*)
 #define VAR_SE_MAPVIEW_VERSION        0x5036 // Super Emerald: version of the map data the saved screen (mapView) was taken from
-#define SE_MAPVIEW_VERSION            7      // redraw Cape Brink and the Route 228/229 connection on older saves
+#define SE_MAPVIEW_VERSION            8      // redraw the repaired Blackthorn, Route 45 and Lake of Rage cliffs
+#define VAR_BUG_CONTEST_SPORT_BALLS   0x5037 // Sport Balls owned before the loan, plus one (0 = unknown)
+#define VAR_BUG_CONTEST_GATE          0x5038 // 0 legacy/none, 1 south entrance, 2 side entrance
 
 #define VAR_SE_SINNOH_STATE_VERSION   0x5040 // Super Emerald: bump SE_SINNOH_STATE_VERSION when the Sinnoh state changes
 #define SE_SINNOH_STATE_VERSION       5
@@ -462,6 +464,8 @@
 #define VAR_SN_HONEY_PENDING          0x506C // 21 tree bits over two variables: slathered today
 #define VAR_SN_HONEY_READY            0x506E // 21 tree bits over two variables: ready to check
 #define VAR_SE_QUICK_MENU_ORDER       0x5070 // five quick menu icons, three bits per position
+#define VAR_SE_LEAF_QUEST             0x5071 // Leaf, the Kanto rival: battles won (0 none, 1 Vermilion, 2 Indigo Plateau, 3 Pallet Town)
+#define VAR_SE_KANTO_STARTER          0x5072 // Prof. Oak's Kanto starter: 1 Bulbasaur, 2 Charmander, 3 Squirtle (0 = unknown, older save)
 #define VAR_SE_DMAX_TOWER_DATA        0x5064 // 0x5064-0x5068: Sinnoh Battle Tower Dynamax challenge records (swapped with the singles slot)
 
 #define SPECIAL_VARS_START            0x8000

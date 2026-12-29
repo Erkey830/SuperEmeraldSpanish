@@ -77,6 +77,7 @@ gSpecials::
 	def_special DoTrainerApproach, waitstate=1
 	def_special PlayTrainerEncounterMusic
 	def_special ShouldTryRematchBattle
+	def_special SE_TrainerWantsRematch
 	def_special IsTrainerReadyForRematch
 	def_special BattleSetup_StartRematchBattle, waitstate=1
 	def_special ShowPokemonStorageSystemPC, waitstate=1
@@ -153,6 +154,7 @@ gSpecials::
 	def_special SE_RydelGiveCombinedBike
 	def_special SE_GetPlayerBikeKind
 	def_special SE_WonderTradeState
+	def_special SE_LetLastTalkedLegendReturn
 	def_special SE_WonderTradeUsesBattles
 	def_special SE_WonderTradeToggleClockMode
 	def_special SE_WonderTradeCheckMon
@@ -707,7 +709,6 @@ gSpecials::
 	def_special SinnohHoneySlather
 	def_special SinnohDayOfWeek
 	def_special SinnohBattlegroundSelect
-	def_special SE_DojoSelectLeaders
 	def_special SE_ZQ_ChooseKukuiCrystal
 	def_special SE_ZQ_PickPrimaCrystal
 	def_special SE_ZQ_MarkPrimaCrystal
@@ -755,3 +756,8 @@ gSpecials::
 	def_special SE_StartSinnohRoamer
 	def_special SE_TryHyperTraining
 	def_special SE_BufferHiddenPowerType
+	def_special SE_CanReceivePlatesRewards
+	def_special SE_IsCosplayPikachu
+	def_special SE_ChangePikachuCostume
+	def_special SE_CanReceiveGenesectDrives
+	def_special SE_CanReceiveElmMegaStones

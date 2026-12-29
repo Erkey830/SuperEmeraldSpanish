@@ -35,6 +35,8 @@
 #define FLAG_COMPLETED_HOOH_PUZZLE           0x2724
 #define FLAG_SYS_BUG_CONTEST_MODE            0x2725 // in the Bug-Catching Contest
 #define FLAG_DAILY_BUG_CONTEST_COMPLETED     0x2726 // cleared every day
+#define FLAG_SE_HEARD_SAFARI_EXPANSION       0x2727 // Elm told the player about the new Safari Zone area
+#define FLAG_SE_RECEIVED_ZYGARDE_CUBE        0x2728 // got the Zygarde Cube after catching Zygarde
 
 // Johto Fly destinations
 #define FLAG_SE_VISITED_NEW_BARK_TOWN        0x2730
@@ -84,6 +86,7 @@
 
 // Regions the player has set foot in (set on every map load; the trainer card only lets you
 // browse the badges of these regions, Hoenn always)
+#define FLAG_SE_ZERO_HIDDEN_ITEMS_RECOVERED  0x27E0
 #define FLAG_SE_VISITED_KANTO                0x27F0
 #define FLAG_SE_VISITED_JOHTO                0x27F1
 #define FLAG_SE_VISITED_SINNOH               0x27F2

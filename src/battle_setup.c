@@ -4,10 +4,12 @@ void SE_CountCompletedBattle(void);
 #include "data.h"
 #include "main.h"
 #include "battle.h"
+#include "battle_ai_util.h"
 #include "battle_frontier.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
+#include "se_rematch.h"
 #include "battle_special.h"
 #include "battle_partner.h"
 #include "battle_tower.h"
@@ -30,6 +32,7 @@ void SE_CountCompletedBattle(void);
 #include "item.h"
 #include "load_save.h"
 #include "malloc.h"
+#include "party_menu.h"
 #include "metatile_behavior.h"
 #include "mirage_tower.h"
 #include "palette.h"
@@ -452,8 +455,38 @@ void DoStandardWildBattle_Debug(void)
     //TryUpdateGymLeaderRematchFromWild();
 }
 
+static bool32 IsEncounterSacrificeMove(enum Move move)
+{
+    return move == MOVE_LUNAR_DANCE || IsSelfSacrificeEffect(move);
+}
+
+static void ReplaceEncounterSacrificeMoves(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(GetMonData(mon, MON_DATA_SPECIES));
+    u32 level = GetMonData(mon, MON_DATA_LEVEL);
+
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        if (!IsEncounterSacrificeMove(GetMonData(mon, MON_DATA_MOVE1 + slot)))
+            continue;
+
+        // Keep the most recent eligible level-up move that is not already known.
+        enum Move replacement = MOVE_NONE;
+        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END && learnset[i].level <= level; i++)
+        {
+            enum Move move = learnset[i].move;
+            if (learnset[i].level != 0 && !IsEncounterSacrificeMove(move) && !MonKnowsMove(mon, move))
+                replacement = move;
+        }
+        if (replacement != MOVE_NONE)
+            SetMonMoveSlot(mon, replacement, slot);
+    }
+}
+
 void BattleSetup_StartRoamerBattle(void)
 {
+    ReplaceEncounterSacrificeMoves();
     LockPlayerFieldControls();
     FreezeObjectEvents();
     StopPlayerAvatar();
@@ -592,6 +625,7 @@ void StartMarowakBattle(void)
 
 void BattleSetup_StartLatiBattle(void)
 {
+    ReplaceEncounterSacrificeMoves();
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
     gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
@@ -604,6 +638,7 @@ void BattleSetup_StartLatiBattle(void)
 
 void BattleSetup_StartLegendaryBattle(void)
 {
+    ReplaceEncounterSacrificeMoves();
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
     gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
@@ -1896,6 +1931,10 @@ s32 FirstBattleTrainerIdToRematchTableId(const struct RematchTrainer *table, u16
 {
     s32 i;
 
+    // Super Emerald: gRematchTable also covers the trainers outside Hoenn (se_rematch.c)
+    if (table == gRematchTable)
+        return FindRematchIndexByFirstTrainer(trainerId);
+
     for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
         if (table[i].trainerIds[0] == trainerId)
@@ -1908,6 +1947,9 @@ s32 FirstBattleTrainerIdToRematchTableId(const struct RematchTrainer *table, u16
 s32 TrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId)
 {
     s32 i, j;
+
+    if (table == gRematchTable)
+        return FindRematchIndexByAnyTrainer(trainerId);
 
     for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
@@ -1926,6 +1968,8 @@ s32 TrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId)
 // This applies to the Elite Four and Victory Road Wally (if he's not been defeated yet)
 static inline bool32 IsRematchForbidden(s32 rematchTableId)
 {
+    if (IsSeRematchIndex(rematchTableId))
+        return IsSeRematchLocked(rematchTableId);
     if (rematchTableId >= REMATCH_ELITE_FOUR_ENTRIES)
         return TRUE;
     else if (rematchTableId == REMATCH_WALLY_VR)
@@ -1938,10 +1982,11 @@ static void SetRematchIdForTrainer(const struct RematchTrainer *table, u32 table
 {
 #if FREE_MATCH_CALL == FALSE
     s32 i;
+    const struct RematchTrainer *entry = (table == gRematchTable) ? GetRematchEntry(tableId) : &table[tableId];
 
     for (i = 1; i < REMATCHES_COUNT; i++)
     {
-        u16 trainerId = table[tableId].trainerIds[i];
+        u16 trainerId = entry->trainerIds[i];
 
         if (trainerId == 0)
             break;
@@ -1949,18 +1994,19 @@ static void SetRematchIdForTrainer(const struct RematchTrainer *table, u32 table
             break;
     }
 
-    gSaveBlock1Ptr->trainerRematches[tableId] = i;
+    SetRematchState(tableId, i);
 #endif //FREE_MATCH_CALL
 }
 
 static inline bool32 DoesCurrentMapMatchRematchTrainerMap(s32 i, const struct RematchTrainer *table, u16 mapGroup, u16 mapNum)
 {
-    return table[i].mapGroup == mapGroup && table[i].mapNum == mapNum;
+    const struct RematchTrainer *entry = (table == gRematchTable) ? GetRematchEntry(i) : &table[i];
+    return entry->mapGroup == mapGroup && entry->mapNum == mapNum;
 }
 
 bool32 TrainerIsMatchCallRegistered(s32 i)
 {
-    return FlagGet(TRAINER_REGISTERED_FLAGS_START + i);
+    return IsRematchIndexRegistered(i);
 }
 
 #if FREE_MATCH_CALL == FALSE
@@ -1971,12 +2017,17 @@ static bool32 UpdateRandomTrainerRematches(const struct RematchTrainer *table, u
     if (CheckBagHasItem(ITEM_VS_SEEKER, 1) && I_VS_SEEKER_CHARGING != 0)
         return FALSE;
 
-    for (i = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
+    // Super Emerald: the normal Hoenn trainers, then the ones outside Hoenn
+    for (i = 0; i < REMATCH_TOTAL_ENTRIES; i++)
     {
+        if (i == REMATCH_SPECIAL_TRAINER_START)
+            i = SE_REMATCH_START;
+        if (i >= REMATCH_TOTAL_ENTRIES)
+            break;
         if (!DoesCurrentMapMatchRematchTrainerMap(i,table,mapGroup,mapNum) || IsRematchForbidden(i))
             continue; // Only check permitted trainers within the current map.
 
-        if (gSaveBlock1Ptr->trainerRematches[i] != 0)
+        if (GetRematchState(i) != 0)
         {
             // Trainer already wants a rematch. Don't bother updating it.
             return TRUE;
@@ -1995,7 +2046,7 @@ static bool32 UpdateRandomTrainerRematches(const struct RematchTrainer *table, u
 
 void UpdateRematchIfDefeated(s32 rematchTableId)
 {
-    if (HasTrainerBeenFought(gRematchTable[rematchTableId].trainerIds[0]) == TRUE)
+    if (HasTrainerBeenFought(GetRematchEntry(rematchTableId)->trainerIds[0]) == TRUE)
         SetRematchIdForTrainer(gRematchTable, rematchTableId);
 }
 
@@ -2005,10 +2056,8 @@ static bool8 IsFirstTrainerIdReadyForRematch(const struct RematchTrainer *table,
 
     if (tableId == -1)
         return FALSE;
-    if (tableId >= MAX_REMATCH_ENTRIES)
-        return FALSE;
 #if FREE_MATCH_CALL == FALSE
-    if (gSaveBlock1Ptr->trainerRematches[tableId] == 0)
+    if (GetRematchState(tableId) == 0)
         return FALSE;
 #endif //FREE_MATCH_CALL
 
@@ -2021,10 +2070,8 @@ static bool8 IsTrainerReadyForRematch_(const struct RematchTrainer *table, u16 t
 
     if (tableId == -1)
         return FALSE;
-    if (tableId >= MAX_REMATCH_ENTRIES)
-        return FALSE;
 #if FREE_MATCH_CALL == FALSE
-    if (gSaveBlock1Ptr->trainerRematches[tableId] == 0)
+    if (GetRematchState(tableId) == 0)
         return FALSE;
 #endif //FREE_MATCH_CALL
 
@@ -2040,7 +2087,7 @@ u16 GetRematchTrainerIdFromTable(const struct RematchTrainer *table, u16 firstBa
     if (tableId == -1)
         return FALSE;
 
-    trainerEntry = &table[tableId];
+    trainerEntry = (table == gRematchTable) ? GetRematchEntry(tableId) : &table[tableId];
     for (i = 1; i < REMATCHES_COUNT; i++)
     {
         if (trainerEntry->trainerIds[i] == 0) // previous entry was this trainer's last one
@@ -2061,7 +2108,7 @@ static u16 GetLastBeatenRematchTrainerIdFromTable(const struct RematchTrainer *t
     if (tableId == -1)
         return FALSE;
 
-    trainerEntry = &table[tableId];
+    trainerEntry = (table == gRematchTable) ? GetRematchEntry(tableId) : &table[tableId];
     for (i = 1; i < REMATCHES_COUNT; i++)
     {
         if (trainerEntry->trainerIds[i] == 0) // previous entry was this trainer's last one
@@ -2079,7 +2126,7 @@ static void ClearTrainerWantRematchState(const struct RematchTrainer *table, u16
     s32 tableId = TrainerIdToRematchTableId(table, firstBattleTrainerId);
 
     if (tableId != -1)
-        gSaveBlock1Ptr->trainerRematches[tableId] = 0;
+        SetRematchState(tableId, 0);
 #endif //FREE_MATCH_CALL
 }
 
@@ -2126,12 +2173,12 @@ static bool8 WasSecondRematchWon(const struct RematchTrainer *table, u16 firstBa
 
     if (tableId == -1)
         return FALSE;
-    if (!HasTrainerBeenFought(table[tableId].trainerIds[1]))
+    if (!HasTrainerBeenFought(((table == gRematchTable) ? GetRematchEntry(tableId) : &table[tableId])->trainerIds[1]))
         return FALSE;
 #if FREE_MATCH_CALL == FALSE
     if (I_VS_SEEKER_CHARGING)
     {
-        if (gSaveBlock1Ptr->trainerRematches[tableId] == 0)
+        if (GetRematchState(tableId) == 0)
             return FALSE;
     }
 #endif
@@ -2249,9 +2296,10 @@ void ShouldTryGetTrainerScript(void)
 
 u16 CountMaxPossibleRematch(u16 trainerId)
 {
+    const struct RematchTrainer *entry = GetRematchEntry(trainerId);
     for (u32 i = 1; i < REMATCHES_COUNT; i++)
     {
-        if (gRematchTable[trainerId].trainerIds[i] == 0)
+        if (entry->trainerIds[i] == 0)
             return i;
     }
     return REMATCHES_COUNT - 1;
@@ -2259,14 +2307,15 @@ u16 CountMaxPossibleRematch(u16 trainerId)
 
 u16 CountBattledRematchTeams(u16 trainerId)
 {
-    if (HasTrainerBeenFought(gRematchTable[trainerId].trainerIds[0]) != TRUE)
+    const struct RematchTrainer *entry = GetRematchEntry(trainerId);
+    if (HasTrainerBeenFought(entry->trainerIds[0]) != TRUE)
         return 0;
 
     for (u32 i = 1; i < REMATCHES_COUNT; i++)
     {
-        if (gRematchTable[trainerId].trainerIds[i] == 0)
+        if (entry->trainerIds[i] == 0)
             return i;
-        if (!HasTrainerBeenFought(gRematchTable[trainerId].trainerIds[i]))
+        if (!HasTrainerBeenFought(entry->trainerIds[i]))
             return i;
     }
 

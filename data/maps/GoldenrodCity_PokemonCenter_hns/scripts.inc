@@ -63,7 +63,7 @@ GoldenrodCity_PokemonCenter_GameboyKidText2::
 
 GoldenrodCity_PokemonCenter_LinkNpc_Text_Intro::
 	.string "LINK CORNER\p"
-	.string "SELECT LINK type.$"
+	.string "The link terminal is out of service.$"
 
 SE_J_GoldenrodCity_PokemonCenter_hns_GoldenrodCity_PokemonCenter_EventScript_LinkNpc::
 	msgbox GoldenrodCity_PokemonCenter_LinkNpc_Text_Intro, MSGBOX_NPC
@@ -74,9 +74,9 @@ GoldenrodCity_PokemonCenter_EventScript_LinkExplainerNpc::
 	end
 
 GoldenrodCity_PokemonCenter_Text_LinkExplainer::
-	.string "You can use this machine to trade\n"
-	.string "or battle with other local players.\p"
-	.string "Isn't technology wonderful?$"
+	.string "This terminal used to connect local\n"
+	.string "players for trades and battles.\p"
+	.string "It's out of service these days.$"
 
 @ Super Emerald: the Psychic changes a party Pokémon's nature (like a mint) or gender. Free.
 GoldenrodCity_PokemonCenter_EventScript_TraitPsychic::
@@ -171,15 +171,17 @@ GoldenrodCity_PokemonCenter_EventScript_TraitBye:
 GoldenrodCity_PokemonCenter_Text_TraitIntro:
 	.string "I can see into a Pokémon's heart…\n"
 	.string "and gently reshape it.\p"
-	.string "I can change its nature or its\n"
-	.string "gender, free of charge.\p"
+	.string "I can adjust how its stats grow,\n"
+	.string "just like a mint, or change its\l"
+	.string "gender. It's free of charge.\p"
 	.string "Shall I try with one of yours?$"
 
 GoldenrodCity_PokemonCenter_Text_TraitWhichMon:
 	.string "Which Pokémon?$"
 
 GoldenrodCity_PokemonCenter_Text_TraitWhat:
-	.string "{STR_VAR_1} has a {STR_VAR_2} nature.\n"
+	.string "{STR_VAR_1}'s stats grow as if it\n"
+	.string "had a {STR_VAR_2} nature.\p"
 	.string "What should I change?$"
 
 GoldenrodCity_PokemonCenter_Text_OptNature:
@@ -189,20 +191,20 @@ GoldenrodCity_PokemonCenter_Text_OptGender:
 	.string "Gender$"
 
 GoldenrodCity_PokemonCenter_Text_TraitWhichNature:
-	.string "Which nature should it have?$"
+	.string "Which nature should guide its stats?$"
 
 GoldenrodCity_PokemonCenter_Text_TraitNatureDone:
 	.string "Hmmm… Haaa!\p"
-	.string "{STR_VAR_1}'s nature is now\n"
-	.string "{STR_VAR_2}!$"
+	.string "{STR_VAR_1}'s stats now grow as if it\n"
+	.string "had a {STR_VAR_2} nature!$"
 
 GoldenrodCity_PokemonCenter_Text_TraitGenderDone:
 	.string "Hmmm… Haaa!\p"
 	.string "{STR_VAR_1} is now {STR_VAR_2}!$"
 
 GoldenrodCity_PokemonCenter_Text_TraitSameNature:
-	.string "{STR_VAR_1} already has a\n"
-	.string "{STR_VAR_2} nature.$"
+	.string "{STR_VAR_1}'s stats already grow as\n"
+	.string "if it had a {STR_VAR_2} nature.$"
 
 GoldenrodCity_PokemonCenter_Text_TraitOneGender:
 	.string "{STR_VAR_1}'s kind has only one\n"

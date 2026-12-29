@@ -244,7 +244,8 @@ bool32 SE_ShouldHideLegend(u16 flagId, mapsec_u16_t mapSection)
     switch (flagId)
     {
     case FLAG_HIDE_MOLTRES:
-        return mapSection == MAPSEC_MT_SILVER && !FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED);
+        return mapSection == MAPSEC_MT_SILVER
+            && (!FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED) || FlagGet(FLAG_FOUGHT_MOLTRES));
     case FLAG_SN_HIDE_REGISTEEL:
         return mapSection == MAPSEC_IRON_RUINS && !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
     case FLAG_SN_HIDE_REGIROCK:
@@ -275,7 +276,8 @@ bool32 SE_ShouldHideLegend(u16 flagId, mapsec_u16_t mapSection)
     case FLAG_SE_LEG_IRON_CROWN:
     case FLAG_SE_LEG_RAGING_BOLT:
     case FLAG_SE_LEG_GOUGING_FIRE:
-        return FlagGet(flagId) || !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
+        return FlagGet(flagId) || !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);    case FLAG_SE_LEG_GENESECT: // Cinnabar Pokémon Lab, after the Kanto League rematch
+        return FlagGet(flagId) || !FlagGet(FLAG_SE_KANTO_CHAMPION);
     }
 
     if (flagId < FLAG_SE_LEGENDS_START || flagId > FLAG_SE_LEGENDS_END)
@@ -297,4 +299,18 @@ bool32 SE_ShouldHideLegend(u16 flagId, mapsec_u16_t mapSection)
         break;
     }
     return !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
+}
+
+// A static legend that fled or was knocked out vanishes for now, but
+// removeobject also set its flag, which would hide it for good. Clear the flag
+// so it is back the next time the map loads.
+void SE_LetLastTalkedLegendReturn(void)
+{
+    u16 flagId = GetObjectEventFlagIdByLocalIdAndMap(gSpecialVar_LastTalked,
+                                                     gSaveBlock1Ptr->location.mapNum,
+                                                     gSaveBlock1Ptr->location.mapGroup);
+    if ((flagId >= FLAG_SE_LEGENDS_START && flagId <= FLAG_SE_LEGENDS_END)
+     || (flagId >= FLAG_SE_LEG_ARTICUNO_GALAR && flagId <= FLAG_SE_LEG_MOLTRES_GALAR)
+     || flagId == FLAG_SE_LEG_GENESECT)
+        FlagClear(flagId);
 }

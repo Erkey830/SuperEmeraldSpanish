@@ -126,7 +126,6 @@ Route35_EventScript_RegisterIrwin::
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox Route35_Text_IrwinRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_IRWIN_HNS
 	release
 	end
 
@@ -182,7 +181,6 @@ Route35_EventScript_RegisterArnie::
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox Route35_Text_ArnieRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_ARNIE_HNS
 	release
 	end
 
@@ -198,6 +196,7 @@ Route35_Text_BugCatcherArnieSeen::
 	.string "appear there.$"
 
 SE_J_Route35_hns_Route35_EventScript_Item_Payback::
+	finditem ITEM_TM_PAYBACK
 	end
 
 Route35_EventScript_Item_Nugget::

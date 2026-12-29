@@ -266,17 +266,17 @@
       "elevation": 4,
       "item": "ITEM_ULTRA_BALL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE230_ULTRA_BALL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
       "type": "hidden_item",
       "x": 38,
       "y": 4,
-      "elevation": 3,
+      "elevation": 4,
       "item": "ITEM_WATER_STONE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE230_WATER_STONE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ],

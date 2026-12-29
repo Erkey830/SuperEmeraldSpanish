@@ -67,12 +67,13 @@
 #define MAX_AREA_MARKERS 32 // Maximum number of circular spot highlights
 
 #define LABEL_WINDOW_BG 1
-#define NUM_LABEL_WINDOWS 2
+#define NUM_LABEL_WINDOWS 3
 
 enum PokedexAreaLabels
 {
     DEX_AREA_LABEL_TIME_OF_DAY,
-    DEX_AREA_LABEL_AREA_UNKNOWN
+    DEX_AREA_LABEL_AREA_UNKNOWN,
+    DEX_AREA_LABEL_REGION
 };
 
 struct OverworldArea
@@ -115,6 +116,56 @@ struct
 } static EWRAM_DATA *sPokedexAreaScreen = NULL;
 
 EWRAM_DATA u8 gAreaTimeOfDay = 0;
+static EWRAM_DATA enum RegionMapType sAreaRegion = REGION_MAP_HOENN;
+// Super Emerald: set when L/R changed the region, so a time of day change
+// can keep the map on screen instead of reloading it
+static EWRAM_DATA bool8 sAreaRegionChanged = FALSE;
+
+static const struct
+{
+    enum RegionMapType type;
+    u16 visitedFlags[3];
+    const u8 *label;
+} sAreaRegions[] =
+{
+    {REGION_MAP_HOENN, {0}, COMPOUND_STRING("L/R Hoenn")},
+    {REGION_MAP_JOHTO, {FLAG_SE_VISITED_OLIVINE_CITY, FLAG_SE_VISITED_NEW_BARK_TOWN}, COMPOUND_STRING("L/R Johto")},
+    {REGION_MAP_KANTO, {FLAG_WORLD_MAP_VERMILION_CITY, FLAG_WORLD_MAP_PALLET_TOWN}, COMPOUND_STRING("L/R Kanto")},
+    {REGION_MAP_SEVII123, {FLAG_WORLD_MAP_ONE_ISLAND, FLAG_WORLD_MAP_TWO_ISLAND, FLAG_WORLD_MAP_THREE_ISLAND}, COMPOUND_STRING("L/R Sevii 1-3")},
+    {REGION_MAP_SEVII45, {FLAG_WORLD_MAP_FOUR_ISLAND, FLAG_WORLD_MAP_FIVE_ISLAND}, COMPOUND_STRING("L/R Sevii 4-5")},
+    {REGION_MAP_SEVII67, {FLAG_WORLD_MAP_SIX_ISLAND, FLAG_WORLD_MAP_SEVEN_ISLAND}, COMPOUND_STRING("L/R Sevii 6-7")},
+    {REGION_MAP_SINNOH, {FLAG_SE_VISITED_CANALAVE_CITY_SINNOH, FLAG_SE_VISITED_TWINLEAF_TOWN_SINNOH}, COMPOUND_STRING("L/R Sinnoh")},
+};
+
+static const u8 *GetAreaRegionLabel(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sAreaRegions); i++)
+        if (sAreaRegions[i].type == sAreaRegion)
+            return sAreaRegions[i].label;
+    return sAreaRegions[0].label;
+}
+
+static bool32 CycleAreaRegion(bool32 forward)
+{
+    u32 start;
+    for (start = 0; start < ARRAY_COUNT(sAreaRegions); start++)
+        if (sAreaRegions[start].type == sAreaRegion)
+            break;
+
+    for (u32 step = 1; step < ARRAY_COUNT(sAreaRegions); step++)
+    {
+        u32 i = (start + (forward ? step : ARRAY_COUNT(sAreaRegions) - step)) % ARRAY_COUNT(sAreaRegions);
+        bool32 visited = sAreaRegions[i].type == REGION_MAP_HOENN || sAreaRegions[i].type == GetPlayerRegionMapType();
+        for (u32 j = 0; j < ARRAY_COUNT(sAreaRegions[i].visitedFlags) && !visited; j++)
+            visited = sAreaRegions[i].visitedFlags[j] != 0 && FlagGet(sAreaRegions[i].visitedFlags[j]);
+        if (visited)
+        {
+            sAreaRegion = sAreaRegions[i].type;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
 
 static void FindMapsWithMon(enum Species);
 static void BuildAreaGlowTilemap(void);
@@ -122,6 +173,7 @@ static void SetAreaHasMon(u16, u16);
 static void SetSpecialMapHasMon(u16, u16);
 static mapsec_u16_t GetRegionMapSectionId(u8, u8);
 static bool8 MapHasSpecies(const struct WildEncounterTypes *, u32, enum Species);
+static const struct WildPokemonInfo *GetAreaMonsInfo(const struct WildEncounterTypes *, u32 tableOffset);
 static bool8 MonListHasSpecies(const struct WildPokemonInfo *, enum Species, u16);
 static void DoAreaGlow(void);
 static void Task_ShowPokedexAreaScreen(u8 taskId);
@@ -245,6 +297,17 @@ static const struct WindowTemplate sTimeOfDayWindowLabelTemplates[] =
         .height = 2,
         .paletteNum = 0,
         .baseBlock = 0x240
+    },
+
+    [DEX_AREA_LABEL_REGION] =
+    {
+        .bg = LABEL_WINDOW_BG,
+        .tilemapLeft = 1,
+        .tilemapTop = 18,
+        .width = 11,
+        .height = 2,
+        .paletteNum = 0,
+        .baseBlock = 0x254
     }
 };
 
@@ -270,7 +333,7 @@ static bool8 DrawAreaGlow(void)
     case 3:
         if (!FreeTempTileDataBuffersIfPossible())
         {
-            CpuCopy32(sAreaGlow_Pal, &gPlttBufferUnfaded[BG_PLTT_ID(GLOW_PALETTE)], sizeof(sAreaGlow_Pal));
+            LoadPalette(sAreaGlow_Pal, BG_PLTT_ID(GLOW_PALETTE), sizeof(sAreaGlow_Pal));
             sPokedexAreaScreen->drawAreaGlowState++;
         }
         return TRUE;
@@ -287,7 +350,6 @@ static bool8 DrawAreaGlow(void)
 
 static void FindMapsWithMon(enum Species species)
 {
-    enum RegionMapType currentRegionMapType;
     u16 i;
     struct Roamer *roamer;
 
@@ -313,7 +375,7 @@ static void FindMapsWithMon(enum Species species)
     // up to allow handling others.
     for (i = 0; sFeebasData[i][0] != NUM_SPECIES; i++)
     {
-        if (species == sFeebasData[i][0])
+        if (species == sFeebasData[i][0] && sAreaRegion == REGION_MAP_HOENN)
         {
             switch (sFeebasData[i][1])
             {
@@ -331,16 +393,15 @@ static void FindMapsWithMon(enum Species species)
         }
     }
 
-    currentRegionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
     // Add regular species to the area map
     for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
     {
         u32 headerSectionId = Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum)->regionMapSectionId;
 
-        if (GetRegionMapType(headerSectionId) != currentRegionMapType)
+        if (GetRegionMapType(headerSectionId) != sAreaRegion)
             continue;
 
-        if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], headerSectionId, species))
+        if (MapHasSpecies(gWildMonHeaders[i].encounterTypes, headerSectionId, species))
         {
             switch (gWildMonHeaders[i].mapGroup)
             {
@@ -371,10 +432,12 @@ static void FindMapsWithMon(enum Species species)
         if (species == roamer->species && IsRoamerActive(i) && sPokedexAreaScreen->numOverworldAreas < MAX_AREA_HIGHLIGHTS)
         {
             // This is a roamer's species, show where this roamer is currently
-            struct OverworldArea *roamerLocation = &sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas];
-            GetRoamerLocation(i, &roamerLocation->mapGroup, &roamerLocation->mapNum);
-            roamerLocation->regionMapSectionId = Overworld_GetMapHeaderByGroupAndId(roamerLocation->mapGroup, roamerLocation->mapNum)->regionMapSectionId;
-            sPokedexAreaScreen->numOverworldAreas++;
+            u8 mapGroup, mapNum;
+            GetRoamerLocation(i, &mapGroup, &mapNum);
+            if (mapGroup >= MAP_GROUPS_COUNT || mapNum == 0xFF)
+                continue;
+            if (GetRegionMapType(GetRegionMapSectionId(mapGroup, mapNum)) == sAreaRegion)
+                SetAreaHasMon(mapGroup, mapNum);
         }
     }
 }
@@ -435,7 +498,19 @@ static mapsec_u16_t GetRegionMapSectionId(u8 mapGroup, u8 mapNum)
     return Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId;
 }
 
-static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSectionId, enum Species species)
+// Super Emerald: like the overworld (ChooseWildMonTimeOfDay), a table that is empty
+// for the selected time of day falls back to OW_TIME_OF_DAY_FALLBACK. Without this,
+// maps with a single encounter table only showed their Pokémon in the morning.
+static const struct WildPokemonInfo *GetAreaMonsInfo(const struct WildEncounterTypes *types, u32 tableOffset)
+{
+    const struct WildPokemonInfo *info = *(const struct WildPokemonInfo *const *)((const u8 *)&types[gAreaTimeOfDay] + tableOffset);
+
+    if (info == NULL && !OW_TIME_OF_DAY_DISABLE_FALLBACK)
+        info = *(const struct WildPokemonInfo *const *)((const u8 *)&types[OW_TIME_OF_DAY_FALLBACK] + tableOffset);
+    return info;
+}
+
+static bool8 MapHasSpecies(const struct WildEncounterTypes *types, u32 headerSectionId, enum Species species)
 {
     // If this is a header for Altering Cave, skip it if it's not the current Altering Cave encounter set
     if (headerSectionId == MAPSEC_ALTERING_CAVE)
@@ -445,19 +520,14 @@ static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSect
             return FALSE;
     }
 
-    if (MonListHasSpecies(info->landMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
+    if (MonListHasSpecies(GetAreaMonsInfo(types, offsetof(struct WildEncounterTypes, landMonsInfo)), species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
         return TRUE;
-    if (MonListHasSpecies(info->waterMonsInfo, species, NUM_WATER_MONS_ENCOUNTER_SLOTS))
+    if (MonListHasSpecies(GetAreaMonsInfo(types, offsetof(struct WildEncounterTypes, waterMonsInfo)), species, NUM_WATER_MONS_ENCOUNTER_SLOTS))
         return TRUE;
-// When searching the fishing encounters, this incorrectly uses the size of the land encounters.
-// As a result it's reading out of bounds of the fishing encounters tables.
-#ifdef BUGFIX
-    if (MonListHasSpecies(info->fishingMonsInfo, species, NUM_FISHING_MONS_ENCOUNTER_SLOTS))
-#else
-    if (MonListHasSpecies(info->fishingMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
-#endif
+    // Super Emerald: always use the fishing table size (vanilla read past it unless BUGFIX)
+    if (MonListHasSpecies(GetAreaMonsInfo(types, offsetof(struct WildEncounterTypes, fishingMonsInfo)), species, NUM_FISHING_MONS_ENCOUNTER_SLOTS))
         return TRUE;
-    if (MonListHasSpecies(info->rockSmashMonsInfo, species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
+    if (MonListHasSpecies(GetAreaMonsInfo(types, offsetof(struct WildEncounterTypes, rockSmashMonsInfo)), species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
         return TRUE;
     return FALSE;
 }
@@ -679,14 +749,21 @@ static void ShowEncounterInfoLabel(void)
     int stringXPos = GetStringCenterAlignXOffset(FONT_NORMAL, gText_TimeOfDay, 64);
 
     PrintAreaLabelText(gText_TimeOfDay, DEX_AREA_LABEL_TIME_OF_DAY, stringXPos);
+    PrintAreaLabelText(GetAreaRegionLabel(), DEX_AREA_LABEL_REGION, 0);
 }
 
 static void ShowAreaUnknownLabel(void)
 {
     static const u8 gText_AreaUnknown[] = _("AREA UNKNOWN");
+    static const u8 sText_NoLabel[] = _("");
     int stringXPos = GetStringCenterAlignXOffset(FONT_NORMAL, gText_AreaUnknown, 80);
 
-    PrintAreaLabelText(gText_AreaUnknown, DEX_AREA_LABEL_AREA_UNKNOWN, stringXPos);
+    // Super Emerald: the label windows are the bottom bar, so when the species
+    // has areas print an empty label instead of leaving a hole in the bar
+    if (ShouldShowAreaUnknownLabel())
+        PrintAreaLabelText(gText_AreaUnknown, DEX_AREA_LABEL_AREA_UNKNOWN, stringXPos);
+    else
+        PrintAreaLabelText(sText_NoLabel, DEX_AREA_LABEL_AREA_UNKNOWN, 0);
 }
 
 static void ClearAreaWindowLabel(enum PokedexAreaLabels labelId)
@@ -723,6 +800,9 @@ void DisplayPokedexAreaScreen(enum Species species, u8 *screenSwitchState, enum 
     sPokedexAreaScreen->screenSwitchState = screenSwitchState;
     sPokedexAreaScreen->areaState = areaState;
     gAreaTimeOfDay = timeOfDay;
+    if (areaState != DEX_UPDATE_AREA_SCREEN)
+        sAreaRegion = GetPlayerRegionMapType();
+    SetRegionMapViewType(sAreaRegion);
     screenSwitchState[0] = 0;
 
     if (sPokedexAreaScreen->areaState == DEX_UPDATE_AREA_SCREEN)
@@ -746,12 +826,15 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
         break;
     case 1:
         SetBgAttribute(3, BG_ATTR_CHARBASEINDEX, 3);
-        LoadPokedexAreaMapGfx();
+        LoadPokedexAreaMapGfx(sAreaRegion);
         StringFill(sPokedexAreaScreen->charBuffer, CHAR_SPACE, 16);
         break;
     case 2:
         if (TryShowPokedexAreaMap() == TRUE)
             return;
+        // Super Emerald: TryShowPokedexAreaMap shows the map at full brightness
+        // before the fade in starts, which flashed it. It is shown in case 10.
+        HideBg(3);
         PokedexAreaMapChangeBgY(-8);
         break;
     case 3:
@@ -763,7 +846,8 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
         break;
     case 5:
         ShowRegionMapForPokedexAreaScreen(&sPokedexAreaScreen->regionMap);
-        CreateRegionMapPlayerIcon(1, 1);
+        if (!IsRegionMapShowingOtherRegion())
+            CreateRegionMapPlayerIcon(1, 1);
         PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(0, -8);
         break;
     case 6:
@@ -787,14 +871,13 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
         {
             AddTimeOfDayLabels();
             ShowEncounterInfoLabel();
-            if (ShouldShowAreaUnknownLabel())
-                ShowAreaUnknownLabel();
+            ShowAreaUnknownLabel();
             DoScheduledBgTilemapCopiesToVram();
         }
         if (POKEDEX_PLUS_HGSS)
             LoadHGSSScreenSelectBarSubmenu();
         ShowBg(2);
-        ShowBg(3); // TryShowPokedexAreaMap will have done this already
+        ShowBg(3);
         SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
         break;
     case 11:
@@ -811,23 +894,33 @@ static void Task_UpdatePokedexAreaScreen(u8 taskId)
     switch (gTasks[taskId].tState)
     {
     case 0:
-        ClearAreaWindowLabel(DEX_AREA_LABEL_TIME_OF_DAY);
-        ClearAreaWindowLabel(DEX_AREA_LABEL_AREA_UNKNOWN);
+        // Super Emerald: the labels stay on screen until they are reprinted in
+        // case 5, and the map is only reloaded (hidden) when the region changed
         ResetSpriteData();
         FreeAllSpritePalettes();
         ResetDrawAreaGlowState();
         HideBg(2);
         HideBg(0);
+        if (sAreaRegionChanged)
+            HideBg(3);
         break;
     case 1:
-        SetBgAttribute(3, BG_ATTR_CHARBASEINDEX, 3);
-        LoadPokedexAreaMapGfx();
-        PokedexAreaMapChangeBgY(-8);
+        if (sAreaRegionChanged)
+        {
+            SetBgAttribute(3, BG_ATTR_CHARBASEINDEX, 3);
+            LoadPokedexAreaMapGfx(sAreaRegion);
+            PokedexAreaMapChangeBgY(-8);
+        }
         StringFill(sPokedexAreaScreen->charBuffer, CHAR_SPACE, 16);
         break;
     case 2:
-        if (TryShowPokedexAreaMap() == TRUE)
-            return;
+        if (sAreaRegionChanged)
+        {
+            if (TryShowPokedexAreaMap() == TRUE)
+                return;
+            HideBg(3);
+            sAreaRegionChanged = FALSE;
+        }
         break;
     case 3:
         if (DrawAreaGlow())
@@ -835,7 +928,8 @@ static void Task_UpdatePokedexAreaScreen(u8 taskId)
         break;
     case 4:
         ShowRegionMapForPokedexAreaScreen(&sPokedexAreaScreen->regionMap);
-        CreateRegionMapPlayerIcon(1, 1);
+        if (!IsRegionMapShowingOtherRegion())
+            CreateRegionMapPlayerIcon(1, 1);
         PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(0, -8);
         CreateAreaMarkerSprites();
         break;
@@ -844,9 +938,9 @@ static void Task_UpdatePokedexAreaScreen(u8 taskId)
         StartAreaGlow();
         AddTimeOfDayLabels();
         ShowEncounterInfoLabel();
-        if (ShouldShowAreaUnknownLabel())
-            ShowAreaUnknownLabel();
+        ShowAreaUnknownLabel();
         ShowBg(2);
+        ShowBg(3);
         SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
         break;
     case 6:
@@ -874,14 +968,28 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         if (JOY_NEW(B_BUTTON))
         {
             gTasks[taskId].data[1] = 1;
+            sPokedexAreaScreen->areaState = DEX_SHOW_AREA_SCREEN;
             PlaySE(SE_DEX_PAGE);
         }
-        else if (JOY_NEW(DPAD_LEFT) || (JOY_NEW(L_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
+        else if (JOY_NEW(L_BUTTON | R_BUTTON))
+        {
+            if (!CycleAreaRegion(JOY_NEW(R_BUTTON)))
+            {
+                PlaySE(SE_FAILURE);
+                return;
+            }
+            gTasks[taskId].data[1] = 3;
+            sPokedexAreaScreen->areaState = DEX_UPDATE_AREA_SCREEN;
+            sAreaRegionChanged = TRUE;
+            PlaySE(SE_DEX_PAGE);
+        }
+        else if (JOY_NEW(DPAD_LEFT))
         {
             gTasks[taskId].data[1] = 1;
+            sPokedexAreaScreen->areaState = DEX_SHOW_AREA_SCREEN;
             PlaySE(SE_DEX_PAGE);
         }
-        else if (JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
+        else if (JOY_NEW(DPAD_RIGHT))
         {
             if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(sPokedexAreaScreen->species), FLAG_GET_CAUGHT))
             {
@@ -889,6 +997,7 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
                 return;
             }
             gTasks[taskId].data[1] = 2;
+            sPokedexAreaScreen->areaState = DEX_SHOW_AREA_SCREEN;
             PlaySE(SE_DEX_PAGE);
         }
         else if (JOY_NEW(DPAD_UP) && OW_TIME_OF_DAY_ENCOUNTERS == TRUE)
@@ -920,15 +1029,28 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         if (gPaletteFade.active)
             return;
         DestroyAreaScreenSprites();
+        if (sPokedexAreaScreen->areaState == DEX_UPDATE_AREA_SCREEN)
+        {
+            // Super Emerald: the area screen is redrawn in place (time of day or
+            // region change): keep the map and the bottom bar on screen
+            sPokedexAreaScreen->screenSwitchState[0] = gTasks[taskId].data[1];
+            ClearRegionMapViewType();
+            DestroyTask(taskId);
+            FREE_AND_SET_NULL(sPokedexAreaScreen);
+            return;
+        }
         if (OW_TIME_OF_DAY_ENCOUNTERS)
         {
             ClearAreaWindowLabel(DEX_AREA_LABEL_TIME_OF_DAY);
             ClearAreaWindowLabel(DEX_AREA_LABEL_AREA_UNKNOWN);
+            ClearAreaWindowLabel(DEX_AREA_LABEL_REGION);
             RemoveAllWindowsOnBg(LABEL_WINDOW_BG);
         }
 
         sPokedexAreaScreen->screenSwitchState[0] = gTasks[taskId].data[1];
+        sAreaRegionChanged = FALSE;
         ResetPokedexAreaMapBg();
+        ClearRegionMapViewType();
         DestroyTask(taskId);
         FREE_AND_SET_NULL(sPokedexAreaScreen);
         return;
@@ -939,6 +1061,7 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
 
 static void ResetPokedexAreaMapBg(void)
 {
+    HideBg(3);
     SetBgAttribute(3, BG_ATTR_CHARBASEINDEX, 0);
     SetBgAttribute(3, BG_ATTR_PALETTEMODE, 0);
 }

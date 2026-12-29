@@ -186,6 +186,10 @@ void SE_MoveItemPockets(void)
     gSaveBlock1Ptr->seItemPocketsMoved = TRUE;
 }
 
+// The TM/HM migration empties these slots before the player can use the Bag.
+STATIC_ASSERT(SE_BAG_POKEBALLS_COUNT - BAG_POKEBALLS_COUNT + SE_BAG_BERRIES_COUNT - BAG_BERRIES_COUNT
+              <= BAG_TMHM_COUNT, BagExtensionFitsLegacyTMHM);
+
 void SetBagItemsPointers(void)
 {
     InitializeBagPocket(POCKET_ITEMS, SE_BAG_ITEMS_PRIMARY_COUNT, gSaveBlock1Ptr->seItems);
@@ -197,9 +201,6 @@ void SetBagItemsPointers(void)
     InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->bag.pokeBalls);
     InitializeBagPocket(POCKET_TM_HM, SE_BAG_TMHM_COUNT, gSaveBlock3Ptr->seTMsHMs); // Super Emerald
     InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->bag.berries);
-    // The TM/HM migration empties these slots before the player can use the Bag.
-    STATIC_ASSERT(SE_BAG_POKEBALLS_COUNT - BAG_POKEBALLS_COUNT + SE_BAG_BERRIES_COUNT - BAG_BERRIES_COUNT
-                  <= BAG_TMHM_COUNT, BagExtensionFitsLegacyTMHM);
     gBagPockets[POCKET_POKE_BALLS].extraSlots = gSaveBlock1Ptr->bag.TMsHMs;
     gBagPockets[POCKET_POKE_BALLS].capacity = SE_BAG_POKEBALLS_COUNT;
     gBagPockets[POCKET_BERRIES].extraSlots = gSaveBlock1Ptr->bag.TMsHMs + SE_BAG_POKEBALLS_COUNT - BAG_POKEBALLS_COUNT;
@@ -350,6 +351,22 @@ u32 GetFreeSpaceForItemInBag(enum Item itemId)
         return GetFreeSpaceForMachineOrBerry(&gBagPockets[id], itemId);
 
     return BagPocket_GetFreeSpaceForItem(&gBagPockets[id], itemId);
+}
+
+// All items in the bundle are distinct, with one of each in the Items pocket.
+bool32 CheckBagHasSpaceForItemBundle(const enum Item *items, u32 count)
+{
+    u32 emptySlots = 0;
+    for (u32 slot = 0; slot < gBagPockets[POCKET_ITEMS].capacity; slot++)
+        emptySlots += GetBagItemId(POCKET_ITEMS, slot) == ITEM_NONE;
+
+    // Each item sees the same empty slots. Only count items that cannot
+    // be added to an existing stack.
+    u32 neededSlots = 0;
+    for (u32 i = 0; i < count; i++)
+        neededSlots += GetFreeSpaceForItemInBag(items[i]) == emptySlots * MAX_BAG_ITEM_CAPACITY;
+
+    return emptySlots >= neededSlots;
 }
 
 static inline bool32 NONNULL CheckSlotAndUpdateCount(struct BagPocket *pocket, enum Item itemId, u32 pocketPos, u32 *nextPocketPos, u16 *count, u16 *tempPocketSlotQuantities)

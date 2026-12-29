@@ -58,6 +58,7 @@ SFR_EventScript_BrockRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_BROCK_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_BROCK_REMATCH, SFR_Text_BrockRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_BROCK_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -80,6 +81,7 @@ SFR_EventScript_MistyRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_MISTY_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_MISTY_REMATCH, SFR_Text_MistyRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_MISTY_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -101,6 +103,7 @@ SFR_EventScript_LtSurgeRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_LT_SURGE_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_LT_SURGE_REMATCH, SFR_Text_LtSurgeRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_LT_SURGE_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -121,6 +124,7 @@ SFR_EventScript_ErikaRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_ERIKA_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_ERIKA_REMATCH, SFR_Text_ErikaRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_ERIKA_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -141,6 +145,7 @@ SFR_EventScript_KogaRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_KOGA_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_KOGA_REMATCH, SFR_Text_KogaRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_KOGA_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -163,6 +168,7 @@ SFR_EventScript_SabrinaRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_SABRINA_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_SABRINA_REMATCH, SFR_Text_SabrinaRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_SABRINA_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -184,6 +190,7 @@ SFR_EventScript_BlaineRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_BLAINE_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_BLAINE_REMATCH, SFR_Text_BlaineRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_BLAINE_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -204,6 +211,7 @@ SFR_EventScript_BlueRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SE_BLUE_REMATCH
 	trainerbattle_no_intro TRAINER_SE_BLUE_REMATCH, SE_Text_BlueRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SE_BLUE_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -227,7 +235,7 @@ SFR_Text_KantoRematchDecline:
 	.string "Come back whenever you're ready.$"
 
 SFR_Text_KantoRematchAfter:
-	.string "That was a great battle!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}{STR_VAR_3}:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That was a great battle!\n"
 	.string "Come challenge me again anytime.$"
 
 @ ---------------------------------------------------------------------------
@@ -907,6 +915,7 @@ SE_EventScript_OakConfirmKantoStarter::
 	msgbox SFR_Text_OakSoYouWant, MSGBOX_YESNO
 	hidemonpic
 	goto_if_eq VAR_RESULT, NO, SE_EventScript_VermilionOakChoose
+	call SE_EventScript_LeafStoreStarter
 	givemon VAR_0x8004, 45, ITEM_EVERSTONE
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, SE_EventScript_OakKantoStarterParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, SE_EventScript_OakKantoStarterPC
@@ -951,7 +960,7 @@ SE_EventScript_OakKantoStarterEnd::
 	waitmovement 0
 	removeobject LOCALID_VERMILION_SE_OAK
 	setflag FLAG_SE_HIDE_VERMILION_OAK
-	releaseall
+	goto SE_EventScript_LeafVermilionScene
 	end
 
 SE_EventScript_VermilionOakBill::
@@ -1071,258 +1080,6 @@ SE_Text_SeaCottageBillAfterPass:
 	.string "Show it to the crew at Vermilion's\n"
 	.string "port and they'll take you to every\l"
 	.string "one of the Sevii Islands!$"
-
-@ ---------------------------------------------------------------------------
-@ Saffron City Dojo: four Gym Leaders of Kanto and Johto come to train each day
-@ (after the Kanto League rematch). Each one can be battled once a day, with the rematch team.
-SE_SaffronDojo_OnLoad::
-	special SE_DojoSelectLeaders
-	end
-
-SE_EventScript_DojoSlot0::
-	lock
-	faceplayer
-	copyvar VAR_0x8008, VAR_TEMP_4
-	goto SE_EventScript_DojoLeader
-
-SE_EventScript_DojoSlot1::
-	lock
-	faceplayer
-	copyvar VAR_0x8008, VAR_TEMP_5
-	goto SE_EventScript_DojoLeader
-
-SE_EventScript_DojoSlot2::
-	lock
-	faceplayer
-	copyvar VAR_0x8008, VAR_TEMP_6
-	goto SE_EventScript_DojoLeader
-
-SE_EventScript_DojoSlot3::
-	lock
-	faceplayer
-	copyvar VAR_0x8008, VAR_TEMP_7
-	goto SE_EventScript_DojoLeader
-
-SE_EventScript_DojoLeader::
-	goto_if_ne VAR_TEMP_8, VAR_DAYS, SE_EventScript_DojoChangeover
-	switch VAR_0x8008
-	case 0, SE_EventScript_DojoBrock
-	case 1, SE_EventScript_DojoMisty
-	case 2, SE_EventScript_DojoLtSurge
-	case 3, SE_EventScript_DojoErika
-	case 4, SE_EventScript_DojoKoga
-	case 5, SE_EventScript_DojoSabrina
-	case 6, SE_EventScript_DojoBlaine
-	case 7, SE_EventScript_DojoBlue
-	case 8, SE_EventScript_DojoFalkner
-	case 9, SE_EventScript_DojoBugsy
-	case 10, SE_EventScript_DojoWhitney
-	case 11, SE_EventScript_DojoMorty
-	case 12, SE_EventScript_DojoChuck
-	case 13, SE_EventScript_DojoJasmine
-	case 14, SE_EventScript_DojoPryce
-	case 15, SE_EventScript_DojoClair
-	release
-	end
-
-SE_EventScript_DojoChangeover::
-	msgbox SE_Text_DojoChangeover, MSGBOX_DEFAULT
-	release
-	end
-
-SE_Text_DojoChangeover::
-	.string "My training for the day is done.\n"
-	.string "Step outside and come back to meet\l"
-	.string "today's group.$"
-
-SE_EventScript_DojoBrock::
-	goto_if_set FLAG_DAILY_SE_DOJO_BROCK, SE_EventScript_DojoDoneToday
-	msgbox SFR_Text_BrockRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SFR_BROCK_REMATCH
-	trainerbattle_no_intro TRAINER_SFR_BROCK_REMATCH, SFR_Text_BrockRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_BROCK
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoMisty::
-	goto_if_set FLAG_DAILY_SE_DOJO_MISTY, SE_EventScript_DojoDoneToday
-	msgbox SFR_Text_MistyRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SFR_MISTY_REMATCH
-	trainerbattle_no_intro TRAINER_SFR_MISTY_REMATCH, SFR_Text_MistyRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_MISTY
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoLtSurge::
-	goto_if_set FLAG_DAILY_SE_DOJO_LT_SURGE, SE_EventScript_DojoDoneToday
-	msgbox SFR_Text_LtSurgeRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SFR_LT_SURGE_REMATCH
-	trainerbattle_no_intro TRAINER_SFR_LT_SURGE_REMATCH, SFR_Text_LtSurgeRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_LT_SURGE
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoErika::
-	goto_if_set FLAG_DAILY_SE_DOJO_ERIKA, SE_EventScript_DojoDoneToday
-	msgbox SFR_Text_ErikaRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SFR_ERIKA_REMATCH
-	trainerbattle_no_intro TRAINER_SFR_ERIKA_REMATCH, SFR_Text_ErikaRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_ERIKA
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoKoga::
-	goto_if_set FLAG_DAILY_SE_DOJO_KOGA, SE_EventScript_DojoDoneToday
-	msgbox SFR_Text_KogaRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SFR_KOGA_REMATCH
-	trainerbattle_no_intro TRAINER_SFR_KOGA_REMATCH, SFR_Text_KogaRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_KOGA
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoSabrina::
-	goto_if_set FLAG_DAILY_SE_DOJO_SABRINA, SE_EventScript_DojoDoneToday
-	msgbox SFR_Text_SabrinaRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SFR_SABRINA_REMATCH
-	trainerbattle_no_intro TRAINER_SFR_SABRINA_REMATCH, SFR_Text_SabrinaRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_SABRINA
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoBlaine::
-	goto_if_set FLAG_DAILY_SE_DOJO_BLAINE, SE_EventScript_DojoDoneToday
-	msgbox SFR_Text_BlaineRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SFR_BLAINE_REMATCH
-	trainerbattle_no_intro TRAINER_SFR_BLAINE_REMATCH, SFR_Text_BlaineRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_BLAINE
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoBlue::
-	goto_if_set FLAG_DAILY_SE_DOJO_BLUE, SE_EventScript_DojoDoneToday
-	msgbox SE_Text_BlueRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SE_BLUE_REMATCH
-	trainerbattle_no_intro TRAINER_SE_BLUE_REMATCH, SE_Text_BlueRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_BLUE
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoFalkner::
-	goto_if_set FLAG_DAILY_SE_DOJO_FALKNER, SE_EventScript_DojoDoneToday
-	msgbox SE_Text_FalknerRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SE_LEADER_FALKNER_REMATCH
-	trainerbattle_no_intro TRAINER_SE_LEADER_FALKNER_REMATCH, SE_Text_FalknerRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_FALKNER
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoBugsy::
-	goto_if_set FLAG_DAILY_SE_DOJO_BUGSY, SE_EventScript_DojoDoneToday
-	msgbox SE_Text_BugsyRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SE_LEADER_BUGSY_REMATCH
-	trainerbattle_no_intro TRAINER_SE_LEADER_BUGSY_REMATCH, SE_Text_BugsyRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_BUGSY
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoWhitney::
-	goto_if_set FLAG_DAILY_SE_DOJO_WHITNEY, SE_EventScript_DojoDoneToday
-	msgbox SE_Text_WhitneyRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SE_LEADER_WHITNEY_REMATCH
-	trainerbattle_no_intro TRAINER_SE_LEADER_WHITNEY_REMATCH, SE_Text_WhitneyRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_WHITNEY
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoMorty::
-	goto_if_set FLAG_DAILY_SE_DOJO_MORTY, SE_EventScript_DojoDoneToday
-	msgbox SE_Text_MortyRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SE_LEADER_MORTY_REMATCH
-	trainerbattle_no_intro TRAINER_SE_LEADER_MORTY_REMATCH, SE_Text_MortyRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_MORTY
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoChuck::
-	goto_if_set FLAG_DAILY_SE_DOJO_CHUCK, SE_EventScript_DojoDoneToday
-	msgbox SE_Text_ChuckRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SE_LEADER_CHUCK_REMATCH
-	trainerbattle_no_intro TRAINER_SE_LEADER_CHUCK_REMATCH, SE_Text_ChuckRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_CHUCK
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoJasmine::
-	goto_if_set FLAG_DAILY_SE_DOJO_JASMINE, SE_EventScript_DojoDoneToday
-	msgbox SE_Text_JasmineRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SE_LEADER_JASMINE_REMATCH
-	trainerbattle_no_intro TRAINER_SE_LEADER_JASMINE_REMATCH, SE_Text_JasmineRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_JASMINE
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoPryce::
-	goto_if_set FLAG_DAILY_SE_DOJO_PRYCE, SE_EventScript_DojoDoneToday
-	msgbox SE_Text_PryceRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SE_LEADER_PRYCE_REMATCH
-	trainerbattle_no_intro TRAINER_SE_LEADER_PRYCE_REMATCH, SE_Text_PryceRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_PRYCE
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoClair::
-	goto_if_set FLAG_DAILY_SE_DOJO_CLAIR, SE_EventScript_DojoDoneToday
-	msgbox SE_Text_ClairRematch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
-	cleartrainerflag TRAINER_SE_LEADER_CLAIR_REMATCH
-	trainerbattle_no_intro TRAINER_SE_LEADER_CLAIR_REMATCH, SE_Text_ClairRematchDefeat
-	setflag FLAG_DAILY_SE_DOJO_CLAIR
-	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SE_EventScript_DojoDoneToday::
-	msgbox SE_Text_DojoDoneToday, MSGBOX_DEFAULT
-	release
-	end
-
-SE_Text_DojoAfter:
-	.string "What a battle! I'll keep training\n"
-	.string "here. Come back tomorrow!$"
-
-SE_Text_DojoDoneToday:
-	.string "That was a great battle today.\p"
-	.string "Let's have another one tomorrow!$"
 
 @ ---------------------------------------------------------------------------
 @ Rivals: Oro waits outside the Indigo Plateau (after the Kanto League) and Lucas at the

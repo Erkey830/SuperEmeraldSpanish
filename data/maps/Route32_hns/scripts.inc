@@ -12,8 +12,9 @@ Route32_EventScript_BaldingMan::
 	end
 
 Route32_Text_CooltrainerM_Experiences::
-	.string "Your experiences in Violet City\n"
-	.string "should be useful for your journey.$"
+	.string "VIOLET CITY is just up the road.\p"
+	.string "The trainers there can teach you\n"
+	.string "a thing or two about Pokémon.$"
 
 Route32_Text_RoarIntro::
 	.string "WROOOOAR! PEOPLE RUN WHEN I\n"
@@ -99,7 +100,6 @@ Route32_EventScript_RegisterLiz::
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox Route32_Text_LizRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_LIZ_HNS
 	release
 	end
 
@@ -165,7 +165,6 @@ Route32_EventScript_RegisterRalph::
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox Route32_Text_RalphRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_RALPH_HNS
 	release
 	end
 

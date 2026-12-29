@@ -370,7 +370,17 @@
       "elevation": 0,
       "item": "ITEM_PROTEIN",
       "flag": "FLAG_HIDDEN_ITEM_MT_SILVER_MOUNTAINSIDE_PROTEIN",
-      "quantity": 0,
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 21,
+      "y": 42,
+      "elevation": 3,
+      "item": "ITEM_SKARMORITE",
+      "flag": "FLAG_SE_HIDDEN_MEGA_SKARMORITE",
+      "quantity": 1,
       "underfoot": false
     }
   ]

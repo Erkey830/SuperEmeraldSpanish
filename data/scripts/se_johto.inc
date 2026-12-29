@@ -271,6 +271,9 @@ SE_Text_OlivineNeighborAgain:
 @ Johto Gym Leaders (Super Emerald teams, HGSS-era Gym badges)
 SE_EventScript_JohtoLeader_Falkner::
 	trainerbattle_single TRAINER_SE_LEADER_FALKNER, SE_Text_FalknerIntro, SE_Text_FalknerDefeat, SE_EventScript_FalknerDefeated, NO_MUSIC
+	setvar VAR_0x8004, TRAINER_SE_LEADER_FALKNER
+	specialvar VAR_RESULT, SE_TrainerWantsRematch
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_LeaderRematch_FALKNER
 	goto_if_unset FLAG_SE_RECEIVED_JOHTO_TM1, SE_EventScript_FalknerGiveTM
 	msgbox SE_Text_FalknerPost, MSGBOX_DEFAULT
 	release
@@ -306,6 +309,9 @@ SE_Text_ReceivedFalknerBadge:
 
 SE_EventScript_JohtoLeader_Bugsy::
 	trainerbattle_single TRAINER_SE_LEADER_BUGSY, SE_Text_BugsyIntro, SE_Text_BugsyDefeat, SE_EventScript_BugsyDefeated, NO_MUSIC
+	setvar VAR_0x8004, TRAINER_SE_LEADER_BUGSY
+	specialvar VAR_RESULT, SE_TrainerWantsRematch
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_LeaderRematch_BUGSY
 	goto_if_unset FLAG_SE_RECEIVED_JOHTO_TM2, SE_EventScript_BugsyGiveTM
 	msgbox SE_Text_BugsyPost, MSGBOX_DEFAULT
 	release
@@ -341,6 +347,9 @@ SE_Text_ReceivedBugsyBadge:
 
 SE_EventScript_JohtoLeader_Whitney::
 	trainerbattle_single TRAINER_SE_LEADER_WHITNEY, SE_Text_WhitneyIntro, SE_Text_WhitneyDefeat, SE_EventScript_WhitneyDefeated, NO_MUSIC
+	setvar VAR_0x8004, TRAINER_SE_LEADER_WHITNEY
+	specialvar VAR_RESULT, SE_TrainerWantsRematch
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_LeaderRematch_WHITNEY
 	goto_if_unset FLAG_SE_RECEIVED_JOHTO_TM3, SE_EventScript_WhitneyGiveTM
 	msgbox SE_Text_WhitneyPost, MSGBOX_DEFAULT
 	release
@@ -376,6 +385,9 @@ SE_Text_ReceivedWhitneyBadge:
 
 SE_EventScript_JohtoLeader_Morty::
 	trainerbattle_single TRAINER_SE_LEADER_MORTY, SE_Text_MortyIntro, SE_Text_MortyDefeat, SE_EventScript_MortyDefeated, NO_MUSIC
+	setvar VAR_0x8004, TRAINER_SE_LEADER_MORTY
+	specialvar VAR_RESULT, SE_TrainerWantsRematch
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_LeaderRematch_MORTY
 	goto_if_unset FLAG_SE_RECEIVED_JOHTO_TM4, SE_EventScript_MortyGiveTM
 	goto SE_EventScript_MortyPostOrWing
 	end
@@ -427,6 +439,9 @@ SE_Text_ReceivedMortyBadge:
 
 SE_EventScript_JohtoLeader_Chuck::
 	trainerbattle_single TRAINER_SE_LEADER_CHUCK, SE_Text_ChuckIntro, SE_Text_ChuckDefeat, SE_EventScript_ChuckDefeated, NO_MUSIC
+	setvar VAR_0x8004, TRAINER_SE_LEADER_CHUCK
+	specialvar VAR_RESULT, SE_TrainerWantsRematch
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_LeaderRematch_CHUCK
 	goto_if_unset FLAG_SE_RECEIVED_JOHTO_TM5, SE_EventScript_ChuckGiveTM
 	msgbox SE_Text_ChuckPost, MSGBOX_DEFAULT
 	release
@@ -462,6 +477,9 @@ SE_Text_ReceivedChuckBadge:
 
 SE_EventScript_JohtoLeader_Jasmine::
 	trainerbattle_single TRAINER_SE_LEADER_JASMINE, SE_Text_JasmineIntro, SE_Text_JasmineDefeat, SE_EventScript_JasmineDefeated, NO_MUSIC
+	setvar VAR_0x8004, TRAINER_SE_LEADER_JASMINE
+	specialvar VAR_RESULT, SE_TrainerWantsRematch
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_LeaderRematch_JASMINE
 	goto_if_unset FLAG_SE_RECEIVED_JOHTO_TM6, SE_EventScript_JasmineGiveTM
 	goto SE_EventScript_JasminePostOrWing
 	end
@@ -528,6 +546,9 @@ SE_Text_ReceivedJasmineBadge:
 
 SE_EventScript_JohtoLeader_Pryce::
 	trainerbattle_single TRAINER_SE_LEADER_PRYCE, SE_Text_PryceIntro, SE_Text_PryceDefeat, SE_EventScript_PryceDefeated, NO_MUSIC
+	setvar VAR_0x8004, TRAINER_SE_LEADER_PRYCE
+	specialvar VAR_RESULT, SE_TrainerWantsRematch
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_LeaderRematch_PRYCE
 	goto_if_unset FLAG_SE_RECEIVED_JOHTO_TM7, SE_EventScript_PryceGiveTM
 	msgbox SE_Text_PrycePost, MSGBOX_DEFAULT
 	release
@@ -563,6 +584,9 @@ SE_Text_ReceivedPryceBadge:
 
 SE_EventScript_JohtoLeader_Clair::
 	trainerbattle_single TRAINER_SE_LEADER_CLAIR, SE_Text_ClairIntro, SE_Text_ClairDefeat, SE_EventScript_ClairDefeated, NO_MUSIC
+	setvar VAR_0x8004, TRAINER_SE_LEADER_CLAIR
+	specialvar VAR_RESULT, SE_TrainerWantsRematch
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_LeaderRematch_CLAIR
 	goto_if_unset FLAG_SE_RECEIVED_JOHTO_TM8, SE_EventScript_ClairGiveTM
 	msgbox SE_Text_ClairPost, MSGBOX_DEFAULT
 	release
@@ -726,6 +750,17 @@ SE_EventScript_LeagueCleared::
 	call_if_set FLAG_SE_KANTO_COMPLETE, SE_EventScript_KantoLeagueCleared
 	setflag FLAG_SE_JOHTO_LEAGUE_CLEARED
 	setflag FLAG_SE_HIDE_KANTO_GATE_GUARD
+	setflag FLAG_SAFARI_ZONE_WEST_EXPANSION @ the Safari Zone workers leave
+	return
+
+@ Super Emerald: the Safari Zone's new area (Paldea Pokémon) opens after the JOHTO LEAGUE.
+@ Also run on entering the Safari Zone, for saves that beat the League before this existed.
+SE_JohtoSafari_OnTransitionExpansion::
+	call_if_set FLAG_SE_JOHTO_LEAGUE_CLEARED, SE_JohtoSafari_OpenExpansion
+	end
+
+SE_JohtoSafari_OpenExpansion::
+	setflag FLAG_SAFARI_ZONE_WEST_EXPANSION
 	return
 
 SE_EventScript_KantoLeagueCleared::
@@ -1087,13 +1122,15 @@ SE_EventScript_Lugia::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SE_EventScript_LugiaRan
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, SE_EventScript_LugiaEnd
 	setflag FLAG_SE_LUGIA_DONE
+	goto Common_EventScript_RemoveStaticPokemon
 SE_EventScript_LugiaEnd:
 	release
 	end
 
+@ Knocked out: it flies away and is back the next time you enter the map
 SE_EventScript_LugiaDefeated::
-	setflag FLAG_SE_LUGIA_DONE
-	goto Common_EventScript_RemoveStaticPokemon
+	setvar VAR_0x8004, SPECIES_LUGIA
+	goto Common_EventScript_LegendaryFlewAway
 	end
 
 SE_EventScript_LugiaRan::
@@ -1119,13 +1156,15 @@ SE_EventScript_HoOh::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SE_EventScript_HoOhRan
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, SE_EventScript_HoOhEnd
 	setflag FLAG_SE_HO_OH_DONE
+	goto Common_EventScript_RemoveStaticPokemon
 SE_EventScript_HoOhEnd:
 	release
 	end
 
+@ Knocked out: it flies away and is back the next time you enter the map
 SE_EventScript_HoOhDefeated::
-	setflag FLAG_SE_HO_OH_DONE
-	goto Common_EventScript_RemoveStaticPokemon
+	setvar VAR_0x8004, SPECIES_HO_OH
+	goto Common_EventScript_LegendaryFlewAway
 	end
 
 SE_EventScript_HoOhRan::
@@ -1151,13 +1190,15 @@ SE_EventScript_Suicune::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SE_EventScript_SuicuneRan
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, SE_EventScript_SuicuneEnd
 	setflag FLAG_SE_SUICUNE_DONE
+	goto Common_EventScript_RemoveStaticPokemon
 SE_EventScript_SuicuneEnd:
 	release
 	end
 
+@ Knocked out: it flies away and is back the next time you enter the map
 SE_EventScript_SuicuneDefeated::
-	setflag FLAG_SE_SUICUNE_DONE
-	goto Common_EventScript_RemoveStaticPokemon
+	setvar VAR_0x8004, SPECIES_SUICUNE
+	goto Common_EventScript_LegendaryFlewAway
 	end
 
 SE_EventScript_SuicuneRan::
@@ -1663,6 +1704,7 @@ SE_EventScript_FalknerRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SE_LEADER_FALKNER_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_FALKNER_REMATCH, SE_Text_FalknerRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_FALKNER_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1681,6 +1723,7 @@ SE_EventScript_BugsyRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SE_LEADER_BUGSY_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_BUGSY_REMATCH, SE_Text_BugsyRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_BUGSY_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1699,6 +1742,7 @@ SE_EventScript_WhitneyRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SE_LEADER_WHITNEY_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_WHITNEY_REMATCH, SE_Text_WhitneyRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_WHITNEY_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1717,6 +1761,7 @@ SE_EventScript_MortyRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SE_LEADER_MORTY_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_MORTY_REMATCH, SE_Text_MortyRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_MORTY_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1735,6 +1780,7 @@ SE_EventScript_ChuckRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SE_LEADER_CHUCK_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_CHUCK_REMATCH, SE_Text_ChuckRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_CHUCK_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1753,6 +1799,7 @@ SE_EventScript_JasmineRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SE_LEADER_JASMINE_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_JASMINE_REMATCH, SE_Text_JasmineRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_JASMINE_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1771,6 +1818,7 @@ SE_EventScript_PryceRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SE_LEADER_PRYCE_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_PRYCE_REMATCH, SE_Text_PryceRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_PRYCE_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1789,6 +1837,7 @@ SE_EventScript_ClairRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SE_LEADER_CLAIR_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_CLAIR_REMATCH, SE_Text_ClairRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_CLAIR_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end

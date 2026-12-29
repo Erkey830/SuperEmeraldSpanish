@@ -14,6 +14,7 @@
 #include "tv.h"
 #include "wild_encounter.h"
 #include "config/fishing.h"
+#include "dexnav.h"
 
 static void Task_Fishing(u8);
 static bool32 Fishing_Init(struct Task *);
@@ -274,6 +275,10 @@ static bool32 Fishing_CheckForBite(struct Task *task)
     if (!bite)
         bite = Fishing_RollForBite(task->tFishingRod, firstMonHasSuctionOrSticky);
 
+    // Super Emerald: the species registered in the DexNav's fishing view always bites
+    if (!bite)
+        bite = DexNav_IsFishingTarget(task->tFishingRod);
+
     if (!bite)
         task->tStep = FISHING_NOT_EVEN_NIBBLE;
 
@@ -308,20 +313,14 @@ static bool32 Fishing_ChangeMinigame(struct Task *task)
     return TRUE;
 }
 
-// We have a bite. Now, wait for the player to press A, or the timer to expire.
+// We have a bite. Now, wait for the player to press A.
+// Super Emerald: no time limit (vanilla gave 30-36 frames, which is a few frames
+// when playing at high speed). The dots rounds and the A presses are kept.
 static bool32 Fishing_WaitForA(struct Task *task)
 {
-    const s16 reelTimeouts[3] = {
-        [OLD_ROD]   = 36,
-        [GOOD_ROD]  = 33,
-        [SUPER_ROD] = 30
-    };
-
     AlignFishingAnimationFrames();
     task->tFrameCounter++;
-    if (task->tFrameCounter >= reelTimeouts[task->tFishingRod])
-        task->tStep = FISHING_GOT_AWAY;
-    else if (JOY_NEW(A_BUTTON))
+    if (JOY_NEW(A_BUTTON))
         task->tStep = FISHING_CHECK_MORE_DOTS;
     return FALSE;
 }

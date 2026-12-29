@@ -369,56 +369,56 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_PYRAMID_KING] = { _("Pyramid King") },
     [TRAINER_CLASS_RS_PROTAG] = { _("{PKMN} Trainer") },
 
-    [TRAINER_CLASS_YOUNGSTER_FRLG] =       { _("YOUNGSTER"), 4 },
-    [TRAINER_CLASS_BUG_CATCHER_FRLG] =     { _("BUG CATCHER"), 3 },
-    [TRAINER_CLASS_LASS_FRLG] =            { _("LASS"), 4 },
-    [TRAINER_CLASS_SAILOR_FRLG] =          { _("SAILOR"), 8 },
-    [TRAINER_CLASS_CAMPER_FRLG] =          { _("CAMPER"), 5 },
-    [TRAINER_CLASS_PICNICKER_FRLG] =       { _("PICNICKER"), 5 },
-    [TRAINER_CLASS_POKEMANIAC_FRLG] =      { _("POKéMANIAC"), 12 },
-    [TRAINER_CLASS_SUPER_NERD_FRLG] =      { _("SUPER NERD"), 6 },
-    [TRAINER_CLASS_HIKER_FRLG] =           { _("HIKER"), 9 },
-    [TRAINER_CLASS_BIKER_FRLG] =           { _("BIKER"), 5 },
-    [TRAINER_CLASS_BURGLAR_FRLG] =         { _("BURGLAR"), 22 },
-    [TRAINER_CLASS_ENGINEER_FRLG] =        { _("ENGINEER"), 12 },
-    [TRAINER_CLASS_FISHERMAN_FRLG] =       { _("FISHERMAN"), 9, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_DIVE : BALL_LURE },
-    [TRAINER_CLASS_SWIMMER_M_FRLG] =       { _("SWIMMER♂"), 1 },
-    [TRAINER_CLASS_CUE_BALL_FRLG] =        { _("CUE BALL"), 6 },
-    [TRAINER_CLASS_GAMER_FRLG] =           { _("GAMER"), 18 },
-    [TRAINER_CLASS_BEAUTY_FRLG] =          { _("BEAUTY"), 18 },
-    [TRAINER_CLASS_SWIMMER_F_FRLG] =       { _("SWIMMER♀"), 1, BALL_DIVE },
-    [TRAINER_CLASS_PSYCHIC_FRLG] =         { _("PSYCHIC"), 5 },
-    [TRAINER_CLASS_ROCKER_FRLG] =          { _("ROCKER"), 6 },
-    [TRAINER_CLASS_JUGGLER_FRLG] =         { _("JUGGLER"), 10 },
-    [TRAINER_CLASS_TAMER_FRLG] =           { _("TAMER"), 10 },
-    [TRAINER_CLASS_BIRD_KEEPER_FRLG] =     { _("BIRD KEEPER"), 6 },
-    [TRAINER_CLASS_BLACK_BELT_FRLG] =      { _("BLACK BELT"), 6, BALL_ULTRA },
-    [TRAINER_CLASS_RIVAL_EARLY_FRLG] =     { _("RIVAL"), 4 },
-    [TRAINER_CLASS_SCIENTIST_FRLG] =       { _("SCIENTIST"), 12 },
-    [TRAINER_CLASS_BOSS_FRLG] =            { _("BOSS"), 25 },
-    [TRAINER_CLASS_LEADER_FRLG] =          { _("LEADER"), 25 },
-    [TRAINER_CLASS_TEAM_ROCKET_FRLG] =     { _("TEAM ROCKET"), 8 },
-    [TRAINER_CLASS_COOLTRAINER_FRLG] =     { _("COOLTRAINER"), 9, BALL_ULTRA },
-    [TRAINER_CLASS_ELITE_FOUR_FRLG] =      { _("ELITE FOUR"), 25, BALL_ULTRA },
-    [TRAINER_CLASS_GENTLEMAN_FRLG] =       { _("GENTLEMAN"), 18, BALL_LUXURY },
-    [TRAINER_CLASS_RIVAL_LATE_FRLG] =      { _("RIVAL"), 9 },
-    [TRAINER_CLASS_CHAMPION_FRLG] =        { _("CHAMPION"), 25 },
-    [TRAINER_CLASS_CHANNELER_FRLG] =       { _("CHANNELER"), 8 },
-    [TRAINER_CLASS_TWINS_FRLG] =           { _("TWINS"), 3 },
-    [TRAINER_CLASS_COOL_COUPLE_FRLG] =     { _("COOL COUPLE"), 6 },
-    [TRAINER_CLASS_YOUNG_COUPLE_FRLG] =    { _("YOUNG COUPLE"), 7 },
-    [TRAINER_CLASS_CRUSH_KIN_FRLG] =       { _("CRUSH KIN"), 6 },
-    [TRAINER_CLASS_SIS_AND_BRO_FRLG] =     { _("SIS AND BRO"), 1 },
-    [TRAINER_CLASS_PKMN_PROF_FRLG] =       { _("{PKMN} PROF."), 25 },
-    [TRAINER_CLASS_PLAYER_FRLG] =          { _("{PKMN} TRAINER"), 1 },
-    [TRAINER_CLASS_CRUSH_GIRL_FRLG] =      { _("CRUSH GIRL"), 6 },
-    [TRAINER_CLASS_TUBER_FRLG] =           { _("TUBER"), 1 },
-    [TRAINER_CLASS_PKMN_BREEDER_FRLG] =    { _("{PKMN} BREEDER"), 7, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_HEAL : BALL_FRIEND },
-    [TRAINER_CLASS_PKMN_RANGER_FRLG] =     { _("{PKMN} RANGER"), 9 },
-    [TRAINER_CLASS_AROMA_LADY_FRLG] =      { _("AROMA LADY"), 7 },
-    [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("RUIN MANIAC"), 12 },
-    [TRAINER_CLASS_LADY_FRLG] =            { _("LADY"), 50 },
-    [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
+    [TRAINER_CLASS_YOUNGSTER_FRLG] =       { _("Youngster"), 4 },
+    [TRAINER_CLASS_BUG_CATCHER_FRLG] =     { _("Bug Catcher"), 3 },
+    [TRAINER_CLASS_LASS_FRLG] =            { _("Lass"), 4 },
+    [TRAINER_CLASS_SAILOR_FRLG] =          { _("Sailor"), 8 },
+    [TRAINER_CLASS_CAMPER_FRLG] =          { _("Camper"), 5 },
+    [TRAINER_CLASS_PICNICKER_FRLG] =       { _("Picnicker"), 5 },
+    [TRAINER_CLASS_POKEMANIAC_FRLG] =      { _("PokéManiac"), 12 },
+    [TRAINER_CLASS_SUPER_NERD_FRLG] =      { _("Super Nerd"), 6 },
+    [TRAINER_CLASS_HIKER_FRLG] =           { _("Hiker"), 9 },
+    [TRAINER_CLASS_BIKER_FRLG] =           { _("Biker"), 5 },
+    [TRAINER_CLASS_BURGLAR_FRLG] =         { _("Burglar"), 22 },
+    [TRAINER_CLASS_ENGINEER_FRLG] =        { _("Engineer"), 12 },
+    [TRAINER_CLASS_FISHERMAN_FRLG] =       { _("Fisherman"), 9, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_DIVE : BALL_LURE },
+    [TRAINER_CLASS_SWIMMER_M_FRLG] =       { _("Swimmer♂"), 1 },
+    [TRAINER_CLASS_CUE_BALL_FRLG] =        { _("Cue Ball"), 6 },
+    [TRAINER_CLASS_GAMER_FRLG] =           { _("Gamer"), 18 },
+    [TRAINER_CLASS_BEAUTY_FRLG] =          { _("Beauty"), 18 },
+    [TRAINER_CLASS_SWIMMER_F_FRLG] =       { _("Swimmer♀"), 1, BALL_DIVE },
+    [TRAINER_CLASS_PSYCHIC_FRLG] =         { _("Psychic"), 5 },
+    [TRAINER_CLASS_ROCKER_FRLG] =          { _("Rocker"), 6 },
+    [TRAINER_CLASS_JUGGLER_FRLG] =         { _("Juggler"), 10 },
+    [TRAINER_CLASS_TAMER_FRLG] =           { _("Tamer"), 10 },
+    [TRAINER_CLASS_BIRD_KEEPER_FRLG] =     { _("Bird Keeper"), 6 },
+    [TRAINER_CLASS_BLACK_BELT_FRLG] =      { _("Black Belt"), 6, BALL_ULTRA },
+    [TRAINER_CLASS_RIVAL_EARLY_FRLG] =     { _("Rival"), 4 },
+    [TRAINER_CLASS_SCIENTIST_FRLG] =       { _("Scientist"), 12 },
+    [TRAINER_CLASS_BOSS_FRLG] =            { _("Boss"), 25 },
+    [TRAINER_CLASS_LEADER_FRLG] =          { _("Leader"), 25 },
+    [TRAINER_CLASS_TEAM_ROCKET_FRLG] =     { _("Team Rocket"), 8 },
+    [TRAINER_CLASS_COOLTRAINER_FRLG] =     { _("CoolTrainer"), 9, BALL_ULTRA },
+    [TRAINER_CLASS_ELITE_FOUR_FRLG] =      { _("Elite Four"), 25, BALL_ULTRA },
+    [TRAINER_CLASS_GENTLEMAN_FRLG] =       { _("Gentleman"), 18, BALL_LUXURY },
+    [TRAINER_CLASS_RIVAL_LATE_FRLG] =      { _("Rival"), 9 },
+    [TRAINER_CLASS_CHAMPION_FRLG] =        { _("Champion"), 25 },
+    [TRAINER_CLASS_CHANNELER_FRLG] =       { _("Channeler"), 8 },
+    [TRAINER_CLASS_TWINS_FRLG] =           { _("Twins"), 3 },
+    [TRAINER_CLASS_COOL_COUPLE_FRLG] =     { _("Cool Couple"), 6 },
+    [TRAINER_CLASS_YOUNG_COUPLE_FRLG] =    { _("Young Couple"), 7 },
+    [TRAINER_CLASS_CRUSH_KIN_FRLG] =       { _("Crush Kin"), 6 },
+    [TRAINER_CLASS_SIS_AND_BRO_FRLG] =     { _("Sis and Bro"), 1 },
+    [TRAINER_CLASS_PKMN_PROF_FRLG] =       { _("{PKMN} Prof."), 25 },
+    [TRAINER_CLASS_PLAYER_FRLG] =          { _("{PKMN} Trainer"), 1 },
+    [TRAINER_CLASS_CRUSH_GIRL_FRLG] =      { _("Crush Girl"), 6 },
+    [TRAINER_CLASS_TUBER_FRLG] =           { _("Tuber"), 1 },
+    [TRAINER_CLASS_PKMN_BREEDER_FRLG] =    { _("{PKMN} Breeder"), 7, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_HEAL : BALL_FRIEND },
+    [TRAINER_CLASS_PKMN_RANGER_FRLG] =     { _("{PKMN} Ranger"), 9 },
+    [TRAINER_CLASS_AROMA_LADY_FRLG] =      { _("Aroma Lady"), 7 },
+    [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("Ruin Maniac"), 12 },
+    [TRAINER_CLASS_LADY_FRLG] =            { _("Lady"), 50 },
+    [TRAINER_CLASS_PAINTER_FRLG] =         { _("Painter"), 4 },
     // Super Emerald: Sinnoh begin
     [TRAINER_CLASS_ACE_TRAINER] = { _("Ace Trainer"), 15 },
     [TRAINER_CLASS_ARTIST] = { _("Artist"), 10 },
@@ -577,10 +577,9 @@ static void CB2_InitBattleInternal(void)
     {
         gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
         ScanlineEffect_Clear();
-        if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
+        if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless && BattleIntroScrollsBackdrop())
         {
-            u32 splitY = GetBattleIntroSplitY();
-            for (i = 0; i < splitY; i++)
+            for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
             {
                 gScanlineEffectRegBuffers[0][i] = 0xF0;
                 gScanlineEffectRegBuffers[1][i] = 0xF0;
@@ -3442,11 +3441,15 @@ static void DoBattleIntro(void)
         {
             gBattleStruct->eventState.beforeFirstTurn = 0;
             gBattleStruct->switchInBattlerCounter = 0;
-            Ai_InitPartyStruct(); // Save mons party counts, and first 2/4 mons on the battlefield.
+            // The Safari player has a ball counter instead of a battling Pokémon.
+            if (!HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
+                Ai_InitPartyStruct();
 
-            // mark all battlers as sent out
             for (battler = 0; battler < gBattlersCount; battler++)
-                GetBattlerPartyState(battler)->sentOut = TRUE;
+            {
+                if (!HasAnyBattleFlags(BATTLE_TYPE_SAFARI) || !IsOnPlayerSide(battler))
+                    GetBattlerPartyState(battler)->sentOut = TRUE;
+            }
 
             InitializeStartingStatus();
             gBattleMainFunc = TryDoEventsBeforeFirstTurn;
@@ -3483,18 +3486,22 @@ static void TryDoEventsBeforeFirstTurn(void)
     {
     case FIRST_TURN_EVENTS_START:
         LoadIndicatorSpritesGfx();
-        // Set invalid mons as absent(for example when starting a double battle with only one Pokémon).
-        if (!HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
+        if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
         {
-            for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+            gBattleTurnCounter = 0;
+            gBattleStruct->eventState.beforeFirstTurn = FIRST_TURN_EVENTS_END;
+            break;
+        }
+
+        // Set invalid mons as absent (for example, in a double battle with only one Pokémon).
+        for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+        {
+            gBattleStruct->monToSwitchIntoId[battler] = PARTY_SLOT_NONE;
+            struct Pokemon *mon = GetBattlerMon(battler);
+            if (!IsBattlerAlive(battler) || gBattleMons[battler].species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
             {
-                gBattleStruct->monToSwitchIntoId[battler] = PARTY_SLOT_NONE; // Included here because switches can happen before during set ups (eg. eject pack)
-                struct Pokemon *mon = GetBattlerMon(battler);
-                if (!IsBattlerAlive(battler) || gBattleMons[battler].species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
-                {
-                    gAbsentBattlerFlags |= 1u << battler;
-                    gBattleStruct->battlerState[battler].notOnField = TRUE;
-                }
+                gAbsentBattlerFlags |= 1u << battler;
+                gBattleStruct->battlerState[battler].notOnField = TRUE;
             }
         }
 
@@ -3563,12 +3570,6 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_SWITCH_IN_EVENTS:
-        // In the Safari Zone the trainer faces the wild Pokémon directly.
-        if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
-        {
-            gBattleStruct->eventState.beforeFirstTurn = FIRST_TURN_EVENTS_END;
-            break;
-        }
         gBattleStruct->eventState.switchIn = 0;
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
             gBattleStruct->battlerState[battler].switchIn = TRUE;
@@ -5498,23 +5499,8 @@ static void ReturnFromBattleToOverworld(void)
 
     if (HasAnyBattleFlags(BATTLE_TYPE_ROAMER))
     {
-        UpdateRoamerHPStatus(&gParties[B_TRAINER_OPPONENT_A][0]);
+        SE_ResolveRoamerBattle(gEncounteredRoamerIndex, &gParties[B_TRAINER_OPPONENT_A][0], gBattleOutcome);
         ZeroEnemyPartyMons();
-
-        if (gEncounteredRoamerIndex >= LEGACY_ROAMER_COUNT)
-            SE_ResolveSinnohRoamerBattle(gEncounteredRoamerIndex, gBattleOutcome);
-        else
-        {
-#ifndef BUGFIX
-            // Bug: When Roar is used by a roamer, gBattleOutcome is B_OUTCOME_PLAYER_TELEPORTED (5),
-            // which deactivates the roamer.
-            if ((gBattleOutcome & B_OUTCOME_WON) || gBattleOutcome == B_OUTCOME_CAUGHT)
-#else
-            if ((gBattleOutcome == B_OUTCOME_WON) || gBattleOutcome == B_OUTCOME_CAUGHT ||
-                gBattleOutcome == B_OUTCOME_DREW)
-#endif
-                SetRoamerInactive(gEncounteredRoamerIndex);
-        }
     }
 
     m4aSongNumStop(SE_LOW_HEALTH);

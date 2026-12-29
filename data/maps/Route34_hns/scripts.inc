@@ -67,7 +67,6 @@ Route34_EventScript_RegisterTodd::
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox Route34_Text_ToddRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_TODD_HNS
 	release
 	end
 
@@ -198,7 +197,6 @@ Route34_EventScript_RegisterGina::
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox Route34_Text_GinaRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_GINA_HNS
 	release
 	end
 
@@ -211,6 +209,7 @@ SE_J_Route34_hns_Route34_EventScript_DaycareMan::
 	end
 
 SE_J_Route34_hns_Route34_EventScript_Item_Embargo::
+	finditem ITEM_TM_EMBARGO
 	end
 
 Route34_EventScript_Sign3::

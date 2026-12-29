@@ -133,7 +133,6 @@ NationalPark_Normal_EventScript_RegisterJack::
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox NationalPark_Normal_Text_JackRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_JACK_HNS
 	release
 	end
 
@@ -202,6 +201,7 @@ NationalPark_Normal_Text_Teacher2::
 	.string "Let me heal your Pokémon for you.$"
 
 SE_J_NationalPark_Normal_hns_NationalPark_Normal_EventScript_TM_Dig::
+	finditem ITEM_TM_DIG
 	end
 
 NationalPark_Normal_EventScript_Item_Soothe_Bell::

@@ -41,6 +41,7 @@ SE_EventScript_HallOfOriginAltar::
 	lockall
 	call SE_EventScript_PlatesResonate
 	goto_if_set FLAG_SE_PLATES_REWARD, SE_EventScript_HallOfOriginAltarDone
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_HallOfOriginAltarDone
 	msgbox SE_Text_HallOfOriginSilent, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -49,30 +50,32 @@ SE_EventScript_HallOfOriginAltarDone::
 	releaseall
 	end
 
-@ Called before the Arceus battle too
+@ Also called before the Arceus battle. VAR_RESULT is TRUE if the altar responded.
 SE_EventScript_PlatesResonate::
-	goto_if_unset FLAG_SE_PLATES_STARTED, Common_EventScript_NopReturn
-	goto_if_set FLAG_SE_PLATES_REWARD, Common_EventScript_NopReturn
+	goto_if_unset FLAG_SE_PLATES_STARTED, SE_EventScript_PlatesResonateSilent
+	goto_if_set FLAG_SE_PLATES_REWARD, SE_EventScript_PlatesResonateSilent
 	special SE_CountPlates
-	goto_if_ne VAR_0x8004, TRUE, Common_EventScript_NopReturn
-	checkitemspace ITEM_ADAMANT_CRYSTAL
-	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_PlatesResonateNoRoom
-	checkitemspace ITEM_LUSTROUS_GLOBE
-	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_PlatesResonateNoRoom
-	checkitemspace ITEM_GRISEOUS_CORE
+	goto_if_ne VAR_0x8004, TRUE, SE_EventScript_PlatesResonateSilent
+	specialvar VAR_RESULT, SE_CanReceivePlatesRewards
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_PlatesResonateNoRoom
 	playse SE_M_HEAL_BELL
 	msgbox SE_Text_PlatesResonate, MSGBOX_DEFAULT
 	waitse
-	setflag FLAG_SE_PLATES_REWARD
 	giveitem ITEM_ADAMANT_CRYSTAL
 	giveitem ITEM_LUSTROUS_GLOBE
 	giveitem ITEM_GRISEOUS_CORE
+	setflag FLAG_SE_PLATES_REWARD
 	msgbox SE_Text_PlatesReturned, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
 	return
 
 SE_EventScript_PlatesResonateNoRoom::
 	msgbox SE_Text_PlatesNoRoom, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+SE_EventScript_PlatesResonateSilent::
+	setvar VAR_RESULT, FALSE
 	return
 
 SE_Text_PlatesCynthiaIntro:
@@ -133,5 +136,6 @@ SE_Text_PlatesReturned:
 
 SE_Text_PlatesNoRoom:
 	.string "The Plates glowed faintly…\n"
-	.string "Make room in your Bag.$"
+	.string "Make room for all three relics\n"
+	.string "in the Items pocket of your Bag.$"
 

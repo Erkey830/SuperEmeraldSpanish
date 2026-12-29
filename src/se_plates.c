@@ -31,3 +31,9 @@ void SE_CountPlates(void)
     gSpecialVar_Result = SE_CountPlatesOwned();
     gSpecialVar_0x8004 = (gSpecialVar_Result == NUM_PLATES);
 }
+
+bool32 SE_CanReceivePlatesRewards(void)
+{
+    static const enum Item rewards[] = {ITEM_ADAMANT_CRYSTAL, ITEM_LUSTROUS_GLOBE, ITEM_GRISEOUS_CORE};
+    return CheckBagHasSpaceForItemBundle(rewards, ARRAY_COUNT(rewards));
+}

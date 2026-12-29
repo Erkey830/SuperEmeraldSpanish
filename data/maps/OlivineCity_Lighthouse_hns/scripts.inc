@@ -62,7 +62,6 @@ OlivineLighthouse_EventScript_RegisterHuey::
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox OlivineLighthouse_Text_HueyRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_HUEY_HNS
 	release
 	end
 
@@ -241,6 +240,7 @@ OlivineLighthouse_EventScript_Item_HyperPotion::
     end
 
 SE_J_OlivineCity_Lighthouse_hns_OlivineLighthouse_EventScript_Item_TMSwagger::
+	finditem ITEM_TM_SWAGGER
 	end
 
 OlivineLighthouse_EventScript_Item_RareCandy::

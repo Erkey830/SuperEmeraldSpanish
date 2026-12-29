@@ -20,6 +20,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
+#include "task.h"
 #include "text.h"
 #include "trig.h"
 #include "unbound_start_menu.h"
@@ -121,9 +122,9 @@ static const union AnimCmd *const sIconAnims[] = {sIdle, sSelected};
 
 static const struct WindowTemplate sWindows[USM_WINDOW_COUNT] = {
     [USM_LABEL] = {.bg = 0, .tilemapLeft = 0, .tilemapTop = 11, .width = 7, .height = 2, .paletteNum = USM_BG_PALETTE, .baseBlock = 0xb0},
-    [USM_CLOCK] = {.bg = 0, .tilemapLeft = 19, .tilemapTop = 11, .width = 11, .height = 2, .paletteNum = USM_BG_PALETTE, .baseBlock = 0xbe},
-    [USM_HINT] = {.bg = 0, .tilemapLeft = 0, .tilemapTop = 18, .width = 8, .height = 2, .paletteNum = USM_BG_PALETTE, .baseBlock = 0xd4},
-    [USM_INFO] = {.bg = 0, .tilemapLeft = 24, .tilemapTop = 18, .width = 6, .height = 2, .paletteNum = USM_BG_PALETTE, .baseBlock = 0xe4},
+    [USM_CLOCK] = {.bg = 0, .tilemapLeft = 15, .tilemapTop = 11, .width = 15, .height = 2, .paletteNum = USM_BG_PALETTE, .baseBlock = 0xbe},
+    [USM_HINT] = {.bg = 0, .tilemapLeft = 0, .tilemapTop = 18, .width = 8, .height = 2, .paletteNum = USM_BG_PALETTE, .baseBlock = 0xdc},
+    [USM_INFO] = {.bg = 0, .tilemapLeft = 24, .tilemapTop = 18, .width = 6, .height = 2, .paletteNum = USM_BG_PALETTE, .baseBlock = 0xec},
 };
 
 struct UsmState
@@ -152,6 +153,9 @@ struct UsmState
 static EWRAM_DATA struct UsmState *sMenu;
 static EWRAM_DATA u8 sLastActionPlusOne;
 static EWRAM_DATA u8 sLastQuickActionPlusOne;
+// Super Emerald: the banner's BG palette is restored a few frames after closing,
+// once the restored tilemap has surely reached VRAM (see Usm_Close)
+static EWRAM_DATA u16 sPendingOldPalette[16];
 
 STATIC_ASSERT(sizeof(gSaveBlock3Ptr->seStartMenuOrder) == MENU_ACTION_COUNT, StartMenuOrderSize);
 
@@ -252,9 +256,15 @@ static void DrawClock(void)
         [WEEKDAY_THU] = COMPOUND_STRING("Thu"), [WEEKDAY_FRI] = COMPOUND_STRING("Fri"),
         [WEEKDAY_SAT] = COMPOUND_STRING("Sat"),
     };
+    static const u8 *const sPeriods[TIMES_OF_DAY_COUNT] = {
+        [TIME_MORNING] = COMPOUND_STRING(" Morning"),
+        [TIME_DAY] = COMPOUND_STRING(" Day"),
+        [TIME_EVENING] = COMPOUND_STRING(" Evening"),
+        [TIME_NIGHT] = COMPOUND_STRING(" Night"),
+    };
     u8 day;
     enum Weekday weekday;
-    u8 buffer[24];
+    u8 buffer[32];
     u8 *end = buffer;
     RtcCalcLocalTime();
     if (RtcGetCalendarDate(&day, &weekday))
@@ -265,6 +275,7 @@ static void DrawClock(void)
         end = StringCopy(end, COMPOUND_STRING(", "));
     }
     FormatDecimalTimeWithoutSeconds(end, gLocalTime.hours, gLocalTime.minutes, TRUE);
+    StringCopy(end + StringLength(end), sPeriods[GetTimeOfDay()]);
     PrintWindow(USM_CLOCK, buffer, -1);
 }
 
@@ -608,6 +619,18 @@ u8 Usm_HandleQuickInput(void)
     return action - MENU_ACTION_COUNT;
 }
 
+#define tDelay data[0]
+static void Task_RestoreBannerPalette(u8 taskId)
+{
+    if (++gTasks[taskId].tDelay < 3)
+        return;
+    // Only if nothing (a message box, another menu) has loaded this palette since
+    if (!memcmp(gPlttBufferUnfaded + BG_PLTT_ID(USM_BG_PALETTE), sBgPalette, sizeof(sPendingOldPalette)))
+        LoadPalette(sPendingOldPalette, BG_PLTT_ID(USM_BG_PALETTE), sizeof(sPendingOldPalette));
+    DestroyTask(taskId);
+}
+#undef tDelay
+
 void Usm_Close(void)
 {
     for (u32 i = 0; i < USM_ICON_COUNT; i++)
@@ -638,7 +661,13 @@ void Usm_Close(void)
             CpuCopy16(sMenu->oldMap[i], map + (USM_BANNER_TOP + i) * 32, sizeof(sMenu->oldMap[i]));
         ScheduleBgCopyTilemapToVram(0);
         ResetPaletteColorMapType(USM_BG_PALETTE);
-        LoadPalette(sMenu->oldPalette, BG_PLTT_ID(USM_BG_PALETTE), sizeof(sMenu->oldPalette));
+        // Super Emerald: restoring the old palette right away could reach the screen
+        // a frame before the restored tilemap (the tilemap copy waits in the DMA
+        // queue when VBlank is busy), drawing the banner with the old colors: a brief
+        // purple flash. Keep the banner colors until the tilemap is back.
+        CpuCopy16(sMenu->oldPalette, sPendingOldPalette, sizeof(sPendingOldPalette));
+        if (FindTaskIdByFunc(Task_RestoreBannerPalette) == TASK_NONE)
+            CreateTask(Task_RestoreBannerPalette, 80);
     }
     if (sMenu->flash)
     {

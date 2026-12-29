@@ -35,7 +35,9 @@ SE_J_NewBarkTown_Lab_hns_NewBarkTown_Lab_EventScript_Elm::
 
 @ Super Emerald: after the JOHTO LEAGUE, ELM passes on PROF. BIRCH's message (CANALAVE TICKET)
 NewBarkTown_Lab_EventScript_ElmBirch::
+	call_if_unset FLAG_SE_RECEIVED_ELM_MEGA_STONES, NewBarkTown_Lab_EventScript_ElmMegaStones
 	call_if_eq VAR_SE_ROCKET_QUEST, 0, NewBarkTown_Lab_EventScript_ElmRocket
+	call_if_unset FLAG_SE_HEARD_SAFARI_EXPANSION, NewBarkTown_Lab_EventScript_ElmSafari
 	goto_if_set FLAG_SE_RECEIVED_CANALAVE_TICKET, NewBarkTown_Lab_EventScript_ElmTalk
 	msgbox NewBarkTown_Lab_Text_ElmBirch, MSGBOX_DEFAULT
 	release
@@ -44,6 +46,50 @@ NewBarkTown_Lab_EventScript_ElmBirch::
 NewBarkTown_Lab_EventScript_ElmRocket::
 	msgbox NewBarkTown_Lab_Text_ElmRocket, MSGBOX_DEFAULT
 	return
+
+@ Super Emerald: the Safari Zone's new area opens after the JOHTO LEAGUE
+NewBarkTown_Lab_EventScript_ElmSafari::
+	msgbox NewBarkTown_Lab_Text_ElmSafari, MSGBOX_DEFAULT
+	setflag FLAG_SE_HEARD_SAFARI_EXPANSION
+	return
+
+NewBarkTown_Lab_Text_ElmSafari:
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Elm:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, Baoba from the\n"
+	.string "Safari Zone called me earlier.\p"
+	.string "The construction work there is\n"
+	.string "finally done! There's a new area\l"
+	.string "with Pokémon from the Paldea region.\p"
+	.string "You should go and see them!$"
+
+@ Super Emerald: Mega Stones for the Johto starters, once per save
+NewBarkTown_Lab_EventScript_ElmMegaStones::
+	msgbox NewBarkTown_Lab_Text_ElmMegaStones, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, SE_CanReceiveElmMegaStones
+	goto_if_eq VAR_RESULT, FALSE, NewBarkTown_Lab_EventScript_ElmMegaStonesNoRoom
+	giveitem ITEM_MEGANIUMITE
+	giveitem ITEM_FERALIGITE
+	setflag FLAG_SE_RECEIVED_ELM_MEGA_STONES
+	msgbox NewBarkTown_Lab_Text_ElmMegaStonesAfter, MSGBOX_DEFAULT
+	return
+
+NewBarkTown_Lab_EventScript_ElmMegaStonesNoRoom::
+	msgbox NewBarkTown_Lab_Text_ElmMegaStonesNoRoom, MSGBOX_DEFAULT
+	return
+
+NewBarkTown_Lab_Text_ElmMegaStones:
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Elm:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I've been studying Mega\n"
+	.string "Evolution in Johto's first partners.\p"
+	.string "These stones react to Meganium and\n"
+	.string "Feraligatr. I'd like you to have them!$"
+
+NewBarkTown_Lab_Text_ElmMegaStonesAfter:
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Elm:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hold one and use your\n"
+	.string "Mega Ring in battle. Tell me how it\l"
+	.string "goes!$"
+
+NewBarkTown_Lab_Text_ElmMegaStonesNoRoom:
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Elm:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your Bag is full! Make\n"
+	.string "some room and come back to see me.$"
 
 NewBarkTown_Lab_Text_ElmRocket:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Elm:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} An officer in Goldenrod\n"

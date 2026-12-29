@@ -538,7 +538,7 @@
       "elevation": 0,
       "item": "ITEM_MAX_ELIXIR",
       "flag": "FLAG_HIDDEN_ITEM_DRAGONSDEN_CAVERN_MAX_ELIXIR",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -548,7 +548,17 @@
       "elevation": 0,
       "item": "ITEM_MAX_POTION",
       "flag": "FLAG_HIDDEN_ITEM_DRAGONSDEN_CAVERN_MAX_POTION",
-      "quantity": 0,
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 18,
+      "elevation": 3,
+      "item": "ITEM_DRAGONINITE",
+      "flag": "FLAG_SE_HIDDEN_MEGA_DRAGONINITE",
+      "quantity": 1,
       "underfoot": false
     }
   ]

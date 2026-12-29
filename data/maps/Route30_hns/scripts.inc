@@ -60,7 +60,7 @@ Route30_EventScript_RematchJoey::
 
 Route30_Text_JoeyPostRematch::
 	.string "I'm checking out my\n"
-	.string "Rattata's moves and devising\l"
+	.string "Raticate's moves and devising\l"
 	.string "some strategies.\p"
 	.string "When I come up with a good\n"
 	.string "one, let's battle!$"
@@ -77,13 +77,12 @@ Route30_EventScript_RegisterJoey::
 	special PlayerFaceTrainerAfterBattle
 	waitmovement 0
 	msgbox Route30_Text_JoeyRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_JOEY_HNS
 	release
 	end
 
 Route30_Text_JoeyRegister::
 	.string "You're pretty good!\p"
-	.string "My Rattata's raring to go,\n"
+	.string "My Raticate's raring to go,\n"
 	.string "just like always.\p"
 	.string "It's the only one I have.\n"
 	.string "I'm going to become a great\l"
