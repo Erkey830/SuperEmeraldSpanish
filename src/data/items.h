@@ -4724,7 +4724,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Fuego."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4744,7 +4744,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Agua."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4764,7 +4764,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Eléctrico."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4784,7 +4784,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Planta."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4804,7 +4804,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Hielo."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4824,7 +4824,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Lucha."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4844,7 +4844,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Veneno."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4864,7 +4864,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Tierra."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4884,7 +4884,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Volador."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4904,7 +4904,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Psíquico."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4924,7 +4924,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Bicho."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4944,7 +4944,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Roca."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4964,7 +4964,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Fantasma."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -4984,7 +4984,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Dragón."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5004,7 +5004,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Siniestro."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5024,7 +5024,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Acero."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5044,7 +5044,7 @@ const struct ItemInfo gItemsInfo[] =
             "Una tableta que aumenta\n"
             "el poder de los movimientos\n"
             "de tipo Hada."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5064,7 +5064,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Cambia ataque Tecno shock\n"
             "de Genesect a tipo Agua."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5082,7 +5082,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Cambia ataque Tecno shock\n"
             "de Genesect a tipo Eléctrico."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5100,7 +5100,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Cambia ataque Tecno shock\n"
             "de Genesect a tipo Fuego."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5118,7 +5118,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Cambia ataque Tecno shock\n"
             "de Genesect a tipo Hielo."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5141,7 +5141,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Fuego. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5162,7 +5162,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Agua. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5183,7 +5183,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Eléctrico. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5204,7 +5204,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Planta. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5225,7 +5225,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Hielo. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5246,7 +5246,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Lucha. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5267,7 +5267,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Veneno. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5288,7 +5288,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Tierra. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5309,7 +5309,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Volador. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5330,7 +5330,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Psíquico. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5351,7 +5351,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Bicho. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5372,7 +5372,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Roca. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5393,7 +5393,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Fantasma. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5414,7 +5414,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Dragón. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5435,7 +5435,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Siniestro. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5456,7 +5456,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Acero. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5477,7 +5477,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un disco con datos del\n"
             "tipo Hada. Cambia\n"
             "el tipo de Silvally."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5530,7 +5530,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un orbe rojo y brillante\n"
             "que se dice contiene un\n"
             "poder ancestral."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5547,7 +5547,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un orbe azul y brillante\n"
             "que se dice contiene un\n"
             "poder ancestral."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5566,7 +5566,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Venusaur megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5584,7 +5584,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Charizard megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5602,7 +5602,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Charizard megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5620,7 +5620,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Blastoise megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5638,7 +5638,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Beedrill megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5656,7 +5656,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Pidgeot megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5674,7 +5674,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Alakazam megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5692,7 +5692,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Slowbro megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5710,7 +5710,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Gengar megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5728,7 +5728,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite a\n"
             "Kangaskhan megaevolucionar\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5746,7 +5746,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Pinsir megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5764,7 +5764,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Gyarados megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5782,7 +5782,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite a\n"
             "Aerodactyl megaevolucionar\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5800,7 +5800,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Mewtwo megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5818,7 +5818,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Mewtwo megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5836,7 +5836,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite a\n"
             "Ampharos megaevolucionar\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5854,7 +5854,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite a\n"
             "Steelix megaevolucionar\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5872,7 +5872,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite a\n"
             "Scizor megaevolucionar\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5890,7 +5890,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite a\n"
             "Heracross megaevolucionar\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5908,7 +5908,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite a\n"
             "Houndoom megaevolucionar\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5926,7 +5926,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Tyranitar megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5944,7 +5944,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Sceptile megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5962,7 +5962,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Blaziken megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5980,7 +5980,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Swampert megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -5998,7 +5998,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Gardevoir megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6016,7 +6016,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Sableye megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6034,7 +6034,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Mawile megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6052,7 +6052,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Aggron megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6070,7 +6070,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Medicham megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6088,7 +6088,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite que\n"
             "Manectric megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6106,7 +6106,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Sharpedo megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6124,7 +6124,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Camerupt megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6142,7 +6142,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Altaria megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6160,7 +6160,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Banette megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6178,7 +6178,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Absol megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6196,7 +6196,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Glalie megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6214,7 +6214,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Salamence megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6232,7 +6232,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite que\n"
             "Metagross megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6250,7 +6250,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Latias megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6268,7 +6268,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Latios megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6286,7 +6286,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Lopunny megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6304,7 +6304,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Garchomp megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6322,7 +6322,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Lucario megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6340,7 +6340,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite que\n"
             "Abomasnow megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6358,7 +6358,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Gallade megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6376,7 +6376,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Audino megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6394,7 +6394,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Diancie megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6412,7 +6412,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Clefable megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6430,7 +6430,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Victreebel megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6448,7 +6448,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Starmie megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6466,7 +6466,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Dragonite megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6484,7 +6484,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Meganium megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6502,7 +6502,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Feraligatr megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6520,7 +6520,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Skarmory megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6538,7 +6538,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Froslass megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6556,7 +6556,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Emboar megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6574,7 +6574,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Excadrill megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6592,7 +6592,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Scolipede megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6610,7 +6610,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Scrafty megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6628,7 +6628,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Eelektross megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6646,7 +6646,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Chandelure megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6664,7 +6664,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Chesnaught megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6682,7 +6682,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Delphox megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6700,7 +6700,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Greninja megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6718,7 +6718,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Pyroar megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6736,7 +6736,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Floette megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6754,7 +6754,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Malamar megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6772,7 +6772,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Barbaracle megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6790,7 +6790,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Dragalge megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6808,7 +6808,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Hawlucha megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6826,7 +6826,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Zygarde megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6844,7 +6844,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Drampa megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6862,7 +6862,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Falinks megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6880,7 +6880,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Heatran megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6898,7 +6898,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Darkrai megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6916,7 +6916,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Zeraora megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6934,7 +6934,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Raichu megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6952,7 +6952,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Raichu megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6970,7 +6970,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Chimecho megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -6988,7 +6988,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Absol megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7006,7 +7006,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Staraptor megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7024,7 +7024,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Garchomp megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7042,7 +7042,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Lucario megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7060,7 +7060,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Golurk megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7078,7 +7078,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Meowstic megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7096,7 +7096,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Crabominable\n"
             "megaevolucione en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7114,7 +7114,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Golisopod megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7132,7 +7132,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Magearna megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7150,7 +7150,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Scovillain megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7168,7 +7168,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Baxcalibur megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7186,7 +7186,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Tatsugiri megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7204,7 +7204,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esta piedra permite\n"
             "que Glimmora megaevolucione\n"
             "en batalla."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7557,7 +7557,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Normal a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7575,7 +7575,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Fuego a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7593,7 +7593,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Agua a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7611,7 +7611,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Eléctrico a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7629,7 +7629,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Planta a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7647,7 +7647,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Hielo a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7665,7 +7665,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Lucha a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7683,7 +7683,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Veneno a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7701,7 +7701,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Tierra a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7719,7 +7719,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Volador a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7737,7 +7737,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Psíquico a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7755,7 +7755,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Bicho a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7773,7 +7773,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Roca a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7791,7 +7791,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Fantasma a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7809,7 +7809,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Dragón a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7827,7 +7827,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Siniestro a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7845,7 +7845,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Acero a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7863,7 +7863,7 @@ const struct ItemInfo gItemsInfo[] =
             "Mejora los movimientos\n"
             "de tipo Hada a\n"
             "movimientos Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7881,7 +7881,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Placaje eléctrico\n"
             "de Pikachu en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7899,7 +7899,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Última baza\n"
             "de Eevee en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7917,7 +7917,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Gigaimpacto\n"
             "de Snorlax en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7935,7 +7935,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Psíquico\n"
             "de Mew en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7953,7 +7953,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Puntada sombría\n"
             "de Decidueye en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7971,7 +7971,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Lariat oscuro\n"
             "de Incineroar en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -7989,7 +7989,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Aria burbuja\n"
             "de Primarina en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -8007,7 +8007,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Roca afilada\n"
             "de Lycanroc en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -8025,7 +8025,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Carantoña\n"
             "de Mimikyu en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -8043,7 +8043,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Fragor escamas\n"
             "de Kommo-o en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -8061,7 +8061,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Furia natural\n"
             "de los Tapus en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -8079,7 +8079,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Meteoimpacto\n"
             "de Solgaleo en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -8097,7 +8097,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Rayo umbrío\n"
             "de Lunala en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -8115,7 +8115,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Robasombra\n"
             "de Marshadow en un\n"
             "movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -8133,7 +8133,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Rayo de\n"
             "Raichu de Alola en\n"
             "un movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -8151,7 +8151,7 @@ const struct ItemInfo gItemsInfo[] =
             "Convierte Rayo de\n"
             "Pikachu con gorra en\n"
             "un movimiento Z."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -8169,7 +8169,7 @@ const struct ItemInfo gItemsInfo[] =
             "Un cristal para transformar\n"
             "a Necrozma fusionado\n"
             "en Ultra-Necrozma."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15152,7 +15152,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15168,7 +15168,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15184,7 +15184,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15200,7 +15200,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15216,7 +15216,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15232,7 +15232,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15248,7 +15248,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15264,7 +15264,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15280,7 +15280,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15296,7 +15296,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15312,7 +15312,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15328,7 +15328,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15344,7 +15344,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15360,7 +15360,7 @@ const struct ItemInfo gItemsInfo[] =
             "Fragmentos que pueden\n"
             "formarse al caer un\n"
             "Pokémon teracristalizado."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15376,7 +15376,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esquirlas que pueden\n"
             "formarse cuando cae\n"
             "un Pokémon Teracristal."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15392,7 +15392,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esquirlas que pueden\n"
             "formarse cuando cae\n"
             "un Pokémon Teracristal."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15408,7 +15408,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esquirlas que pueden\n"
             "formarse cuando cae\n"
             "un Pokémon Teracristal."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15424,7 +15424,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esquirlas que pueden\n"
             "formarse cuando cae\n"
             "un Pokémon Teracristal."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15856,7 +15856,7 @@ const struct ItemInfo gItemsInfo[] =
             "Esquirlas que pueden\n"
             "formarse cuando cae\n"
             "un Pokémon Teracristal."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_SE_GEAR,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,

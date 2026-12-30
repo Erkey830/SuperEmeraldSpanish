@@ -128,6 +128,7 @@ const u8 *const gPocketNamesStringsTable[] =
     [POCKET_TM_HM]      = COMPOUND_STRING("MTs Y MOs"),
     [POCKET_BERRIES]    = COMPOUND_STRING("BAYAS"),
     [POCKET_KEY_ITEMS]  = COMPOUND_STRING("OBJ. CLAVE")
+    [POCKET_SE_GEAR]    = COMPOUND_STRING("BATTLE GEAR"),
 };
 
 const u8 gText_NumberItem_TMBerry[] = _("{NO}{STR_VAR_1}{CLEAR 3}{STR_VAR_2}");
